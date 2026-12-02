@@ -1,0 +1,55 @@
+{
+  "demonstration_only": true,
+  "image_size": [
+    1280,
+    720
+  ],
+  "K": [
+    [
+      900.0,
+      0.0,
+      640.0
+    ],
+    [
+      0.0,
+      900.0,
+      360.0
+    ],
+    [
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "dist": [
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "arm_radius_m": 0.05,
+  "R_base_camera": [
+    [
+      0.0,
+      0.0,
+      1.0
+    ],
+    [
+      -1.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      -1.0,
+      0.0
+    ]
+  ],
+  "t_base_camera_m": [
+    0,
+    0,
+    0
+  ],
+  "note": "Synthetic camera, frontal plane, equal perpendicular arms; never use as real calibration."
+}
