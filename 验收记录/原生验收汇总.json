@@ -1,0 +1,85 @@
+{
+  "date": "2026-12-03",
+  "sim_commit": "7cb65610682e4e8ed74bf958864138d2b225c704",
+  "side": "blue",
+  "native_gazebo": true,
+  "simulator_modified": false,
+  "source_hashes_verified": true,
+  "organizer_approval_received": false,
+  "match_score": 900,
+  "mode_hits": [
+    5,
+    5,
+    5,
+    5
+  ],
+  "penalty": 0,
+  "balls_fired": 23,
+  "modes": {
+    "fixed": {
+      "completed": true,
+      "valid_hits": 5,
+      "final_states": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "sim_time_s": 52.526,
+      "wall_s": 38.14241876700021
+    },
+    "random_fixed": {
+      "completed": true,
+      "valid_hits": 5,
+      "final_states": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "sim_time_s": 56.241,
+      "wall_s": 47.49595401899978
+    },
+    "small": {
+      "completed": true,
+      "valid_hits": 5,
+      "final_states": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "sim_time_s": 60.571,
+      "wall_s": 48.252899017000345
+    },
+    "big": {
+      "completed": true,
+      "valid_hits": 5,
+      "final_states": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "sim_time_s": 264.91,
+      "wall_s": 273.4240969419998
+    }
+  },
+  "tests": {
+    "host_passed": 50,
+    "ubuntu_initial_ran": 43,
+    "ubuntu_initial_passed": 42,
+    "ubuntu_initial_skipped": 1
+  },
+  "limitations": [
+    "蓝方原生四模式，红方仅独立几何/视觉测试",
+    "unlimited弹量，auto_advance=false",
+    "本地Git，远程仓库地址待队伍补充",
+    "比赛命中积分不等于中期70分制评分"
+  ],
+  "all_four_modes_log_crosschecked": true
+}

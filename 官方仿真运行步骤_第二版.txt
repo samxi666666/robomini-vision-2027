@@ -1,0 +1,71 @@
+ROBOMINI 仿真接入与运行步骤（第二版）
+仓库：https://github.com/tianze-dev/robomini_sim
+固定版本：7cb65610682e4e8ed74bf958864138d2b225c704
+状态（2026-12-03）：已完成原生构建、相机/枪口几何核对和蓝方四阶段验收，每模式5个不同靶有效激活；比赛命中积分900，罚分0。原版裁判/模型哈希一致。原生日志、状态与视频独立保存，最终中期评分由赛委评审。
+首版PDF中的“未提供仿真”是接入前状态；后续请以本说明及实际记录为准。
+
+1. 运行平台与依赖
+Ubuntu 24.04、ROS 2 Jazzy、Gazebo Harmonic(gz-sim8)，CPU可渲染。
+本任务使用Mac上的现有Ubuntu 24.04 ARM64 UTM虚拟机，不需要先购买开发板或实体发射架。
+已有Jazzy的软件源后，依赖安装命令：
+sudo apt update
+sudo apt install --no-install-recommends build-essential cmake python3-colcon-common-extensions python3-opencv python3-numpy ros-jazzy-ros-gz mesa-utils
+Gazebo与ROS版本配对参考：https://gazebosim.org/docs/harmonic/ros_installation/
+采用系统Python3，不要给ROS直接混装Mac版requirements.lock.txt。
+
+2. 构建
+在algorithm工程根目录执行（SIM替换成完整的仿真源码绝对路径）：
+bash tools/build_ros.sh /绝对路径/robomini_sim
+脚本使用2个编译任务以适应6GB虚拟机，构建官方插件、官方ROS接口/节点，再构建robomini_aim。
+插件安装仅在仿真源码gz_plugins/install下，不覆盖系统Gazebo库。
+
+3. 启动与检查
+终端1：
+bash tools/run_official.sh /绝对路径/robomini_sim sim blue
+采用headless/CPU、auto_advance=false、unlimited弹量，保持官方裁判原代码。
+
+终端2（先不开火）：
+bash tools/run_official.sh /绝对路径/robomini_sim aim blue fixed
+查看标注、内参、反馈、PnP、绝对角与当前角是否合理。
+
+确认后，关闭终端2中的节点，再启动允许仿真发射的版本：
+bash tools/run_official.sh /绝对路径/robomini_sim fire blue fixed
+红方把blue替换red。所有终端必须使用相同ROS_DOMAIN_ID和GZ_PARTITION，脚本默认27与ruihan_midterm。
+每次启动会生成独立UTC时间与UUID目录，保存events.jsonl与annotated.mp4，不追加拼接旧实验。
+
+4. 四模式分别验收
+先完成固定靶，看到5个不同靶有效命中、target_states全2、score.mode_hits相应增量5。
+再切换仿真模式和算法显式参数，二者必须一致。例如小机关：
+ros2 service call /rune/set_mode robomini_interfaces/srv/SetRuneMode "{mode: small, a: 0.0, omega: 0.0}"
+ros2 param set /robomini_aim rune_mode small
+其余模式名称：fixed、random_fixed、small、big。
+切模式前先关发射：ros2 param set /robomini_aim fire_enabled false
+模式一致、重新识别和拟合就绪后再设true。发射闸门会实时读取此参数。
+模式由操作参数指定；裁判话题只用于记录证据，目标识别与预测不读取目标真值。
+
+5. 录证
+完成阶段时保留官方原始输出。可另开终端录bag：
+ros2 bag record -o evidence_fixed /clock /camera/image_raw /camera/camera_info /vision_to_gimbal /gimbal_to_vision /rune/state /rune/hit /score /vision/debug_image
+同时录制屏幕。节点mp4以固定30fps保存收到的图像，不保证和真实墙钟/仿真时长一致；精确时间看图像header和bag。
+辅助核对：python3 tools/check_evidence.py runs/official/实际会话目录/events.jsonl
+核对器要求同段干净起点、5个不同有效命中、末态五靶active、mode_hits增加5；缺证或跨复位不会累计为通过。
+核对器不是官方认证，不能验证日志真伪，仍需视频/bag匹配及赛方审核。
+
+6. 接口与算法
+输入：/camera/image_raw、/camera/camera_info、/gimbal_to_vision。
+输出：/vision_to_gimbal，发送绝对yaw/pitch(rad)，附速度前馈；mode1跟踪、mode2单次发射请求。
+不把所需增量直接填入绝对目标。丢失或过期时mode1保持当前角并清零前馈，不能把mode0视为停止。
+图像处理、拟合后的时间与最新反馈再次检查，过期或处理延迟变化过大不发射。
+视觉检测四灯/两灯。实际灯条41×20mm，灯中心距靶心47.5mm；默认PnP以该尺寸解算。
+图像灯中心光线与已知静态靶面相交，恢复世界位置；这是场景几何标定，不读取/rune/state.target_angles。
+运动拟合消除换靶72°跳变，只用视觉观测估计方向、变速模型参数与相位。
+弹道使用仿真无空气阻力重力模型，并考虑相机、关节转轴、枪口和球出生点的偏移。
+相机、枪口几何和实际渲染已在原生环境核对；当前模型不能直接照搬到真实乒乓球。
+
+7. 仿真源码已复现的问题
+最后一靶3秒未中时，切换逻辑可能把唯一剩余待激活靶熄灭，pending=None而不能继续；应记录并重启该轮，不能把暗改裁判后的结果写成原版通过。
+counting模式超额球命中账目存在球ID与无ID记录不匹配；本考核演练使用unlimited，不据此声称弹量合规已验证。
+默认直接命中检查不能完整等同比赛反弹判定；实车规则仍以裁判为准。
+auto_advance=true会在第五击立即切换/重置，消息没有stage_completed字段。本流程用false保留完成状态。
+/score.total是比赛命中积分，四模式自主各5靶合计900；不是70分制中期成绩。
+上述问题均针对固定commit。原版源码保留，任何修复都应另存diff并单独报告。

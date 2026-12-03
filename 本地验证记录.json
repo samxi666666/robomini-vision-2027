@@ -1,509 +1,85 @@
 {
-  "date": "2026-12-02",
-  "environment": {
-    "python": "3.12.14",
-    "opencv": "4.14.0",
-    "numpy": "2.3.5"
-  },
-  "unit_tests": {
-    "total": 19,
-    "passed": 19
-  },
-  "rule_figure_check": {
-    "pending": 1,
-    "activated": 1,
-    "source": "规则手册物理第14页图5-1渲染图；不是实拍"
-  },
-  "video_pipeline": {
-    "input": "small_seed7_raw.mp4",
-    "frames": 71,
-    "valid_pose_frames": 70,
-    "max_reprojection_px": 0.36250733584242056,
-    "real_camera_tested": false
-  },
-  "toy_runs": [
-    {
-      "mode": "fixed",
-      "seed": 7,
-      "color": "blue",
-      "synthetic_only": true,
-      "official_pass": false,
-      "completed": true,
-      "toy_hits": 5,
-      "shots": 5,
-      "elapsed_s": 2.1,
-      "valid_pose_frames": 63,
-      "frames": 64,
-      "hits": [
-        {
-          "time_s": 0.21666666666666667,
-          "target": 1,
-          "error_m": 6.308899194478682e-05
-        },
-        {
-          "time_s": 0.6833333333333333,
-          "target": 0,
-          "error_m": 0.00010967890592668538
-        },
-        {
-          "time_s": 1.15,
-          "target": 2,
-          "error_m": 1.9828150344824742e-05
-        },
-        {
-          "time_s": 1.6166666666666665,
-          "target": 3,
-          "error_m": 0.0002043979508828477
-        },
-        {
-          "time_s": 2.0833333333333335,
-          "target": 4,
-          "error_m": 7.845139044824859e-05
-        }
-      ]
-    },
-    {
-      "mode": "random",
-      "seed": 7,
-      "color": "blue",
-      "synthetic_only": true,
-      "official_pass": false,
-      "completed": true,
-      "toy_hits": 5,
-      "shots": 5,
-      "elapsed_s": 2.1,
-      "valid_pose_frames": 63,
-      "frames": 64,
-      "hits": [
-        {
-          "time_s": 0.21666666666666667,
-          "target": 1,
-          "error_m": 6.308899194478682e-05
-        },
-        {
-          "time_s": 0.6833333333333333,
-          "target": 0,
-          "error_m": 0.00010967890592668538
-        },
-        {
-          "time_s": 1.15,
-          "target": 2,
-          "error_m": 1.9828150344824742e-05
-        },
-        {
-          "time_s": 1.6166666666666665,
-          "target": 3,
-          "error_m": 0.0002043979508828477
-        },
-        {
-          "time_s": 2.0833333333333335,
-          "target": 4,
-          "error_m": 7.845139044824859e-05
-        }
-      ]
-    },
-    {
-      "mode": "small",
-      "seed": 7,
-      "color": "blue",
-      "synthetic_only": true,
-      "official_pass": false,
-      "completed": true,
-      "toy_hits": 5,
-      "shots": 5,
-      "elapsed_s": 2.333,
-      "valid_pose_frames": 70,
-      "frames": 71,
-      "hits": [
-        {
-          "time_s": 0.44999999999999996,
-          "target": 1,
-          "error_m": 0.00010611598920439998
-        },
-        {
-          "time_s": 0.9166666666666667,
-          "target": 0,
-          "error_m": 8.248345689165892e-05
-        },
-        {
-          "time_s": 1.3833333333333333,
-          "target": 2,
-          "error_m": 1.926322204161446e-05
-        },
-        {
-          "time_s": 1.8499999999999999,
-          "target": 3,
-          "error_m": 0.00024834804917589606
-        },
-        {
-          "time_s": 2.3166666666666664,
-          "target": 4,
-          "error_m": 0.00015940920244651393
-        }
-      ]
-    },
-    {
-      "mode": "big",
-      "seed": 7,
-      "color": "blue",
-      "synthetic_only": true,
-      "official_pass": false,
-      "completed": true,
-      "toy_hits": 5,
-      "shots": 5,
-      "elapsed_s": 5.533,
-      "valid_pose_frames": 165,
-      "frames": 167,
-      "hits": [
-        {
-          "time_s": 3.65,
-          "target": 0,
-          "error_m": 0.00012982253283848696
-        },
-        {
-          "time_s": 4.116666666666667,
-          "target": 2,
-          "error_m": 0.0001872884072549875
-        },
-        {
-          "time_s": 4.583333333333334,
-          "target": 1,
-          "error_m": 0.0003090998156995933
-        },
-        {
-          "time_s": 5.050000000000001,
-          "target": 4,
-          "error_m": 4.6345172900739487e-07
-        },
-        {
-          "time_s": 5.516666666666667,
-          "target": 3,
-          "error_m": 0.0002292102634741631
-        }
-      ]
-    },
-    {
-      "mode": "fixed",
-      "seed": 11,
-      "color": "red",
-      "synthetic_only": true,
-      "official_pass": false,
-      "completed": true,
-      "toy_hits": 5,
-      "shots": 5,
-      "elapsed_s": 2.1,
-      "valid_pose_frames": 63,
-      "frames": 64,
-      "hits": [
-        {
-          "time_s": 0.21666666666666667,
-          "target": 0,
-          "error_m": 0.00010967890592668538
-        },
-        {
-          "time_s": 0.6833333333333333,
-          "target": 2,
-          "error_m": 1.9828150344824742e-05
-        },
-        {
-          "time_s": 1.15,
-          "target": 1,
-          "error_m": 6.308899194478682e-05
-        },
-        {
-          "time_s": 1.6166666666666665,
-          "target": 3,
-          "error_m": 0.0002043979508828477
-        },
-        {
-          "time_s": 2.0833333333333335,
-          "target": 4,
-          "error_m": 7.845139044824859e-05
-        }
-      ]
-    },
-    {
-      "mode": "random",
-      "seed": 11,
-      "color": "red",
-      "synthetic_only": true,
-      "official_pass": false,
-      "completed": true,
-      "toy_hits": 5,
-      "shots": 5,
-      "elapsed_s": 2.1,
-      "valid_pose_frames": 63,
-      "frames": 64,
-      "hits": [
-        {
-          "time_s": 0.21666666666666667,
-          "target": 0,
-          "error_m": 0.00010967890592668538
-        },
-        {
-          "time_s": 0.6833333333333333,
-          "target": 2,
-          "error_m": 1.9828150344824742e-05
-        },
-        {
-          "time_s": 1.15,
-          "target": 1,
-          "error_m": 6.308899194478682e-05
-        },
-        {
-          "time_s": 1.6166666666666665,
-          "target": 3,
-          "error_m": 0.0002043979508828477
-        },
-        {
-          "time_s": 2.0833333333333335,
-          "target": 4,
-          "error_m": 7.845139044824859e-05
-        }
-      ]
-    },
-    {
-      "mode": "small",
-      "seed": 11,
-      "color": "red",
-      "synthetic_only": true,
-      "official_pass": false,
-      "completed": true,
-      "toy_hits": 5,
-      "shots": 5,
-      "elapsed_s": 2.333,
-      "valid_pose_frames": 70,
-      "frames": 71,
-      "hits": [
-        {
-          "time_s": 0.44999999999999996,
-          "target": 0,
-          "error_m": 0.00021701114790577283
-        },
-        {
-          "time_s": 0.9166666666666667,
-          "target": 2,
-          "error_m": 0.0003056393591376839
-        },
-        {
-          "time_s": 1.3833333333333333,
-          "target": 1,
-          "error_m": 0.0005130712274393981
-        },
-        {
-          "time_s": 1.8499999999999999,
-          "target": 3,
-          "error_m": 0.00024834804917589606
-        },
-        {
-          "time_s": 2.3166666666666664,
-          "target": 4,
-          "error_m": 0.00015940920244651393
-        }
-      ]
-    },
-    {
-      "mode": "big",
-      "seed": 11,
-      "color": "red",
-      "synthetic_only": true,
-      "official_pass": false,
-      "completed": true,
-      "toy_hits": 5,
-      "shots": 5,
-      "elapsed_s": 5.533,
-      "valid_pose_frames": 166,
-      "frames": 167,
-      "hits": [
-        {
-          "time_s": 3.65,
-          "target": 2,
-          "error_m": 9.273436070210655e-05
-        },
-        {
-          "time_s": 4.116666666666667,
-          "target": 0,
-          "error_m": 8.17776974555347e-05
-        },
-        {
-          "time_s": 4.583333333333334,
-          "target": 3,
-          "error_m": 0.00032318469657463403
-        },
-        {
-          "time_s": 5.050000000000001,
-          "target": 4,
-          "error_m": 2.20492638416908e-05
-        },
-        {
-          "time_s": 5.516666666666667,
-          "target": 1,
-          "error_m": 0.00011949038651326896
-        }
-      ]
-    },
-    {
-      "mode": "fixed",
-      "seed": 23,
-      "color": "red",
-      "synthetic_only": true,
-      "official_pass": false,
-      "completed": true,
-      "toy_hits": 5,
-      "shots": 5,
-      "elapsed_s": 2.1,
-      "valid_pose_frames": 63,
-      "frames": 64,
-      "hits": [
-        {
-          "time_s": 0.21666666666666667,
-          "target": 0,
-          "error_m": 0.00010967890592668538
-        },
-        {
-          "time_s": 0.6833333333333333,
-          "target": 1,
-          "error_m": 6.308899194478682e-05
-        },
-        {
-          "time_s": 1.15,
-          "target": 3,
-          "error_m": 0.0002043979508828477
-        },
-        {
-          "time_s": 1.6166666666666665,
-          "target": 4,
-          "error_m": 7.845139044824859e-05
-        },
-        {
-          "time_s": 2.0833333333333335,
-          "target": 2,
-          "error_m": 1.9828150344824742e-05
-        }
-      ]
-    },
-    {
-      "mode": "random",
-      "seed": 23,
-      "color": "red",
-      "synthetic_only": true,
-      "official_pass": false,
-      "completed": true,
-      "toy_hits": 5,
-      "shots": 5,
-      "elapsed_s": 2.1,
-      "valid_pose_frames": 63,
-      "frames": 64,
-      "hits": [
-        {
-          "time_s": 0.21666666666666667,
-          "target": 0,
-          "error_m": 0.00010967890592668538
-        },
-        {
-          "time_s": 0.6833333333333333,
-          "target": 1,
-          "error_m": 6.308899194478682e-05
-        },
-        {
-          "time_s": 1.15,
-          "target": 3,
-          "error_m": 0.0002043979508828477
-        },
-        {
-          "time_s": 1.6166666666666665,
-          "target": 4,
-          "error_m": 7.845139044824859e-05
-        },
-        {
-          "time_s": 2.0833333333333335,
-          "target": 2,
-          "error_m": 1.9828150344824742e-05
-        }
-      ]
-    },
-    {
-      "mode": "small",
-      "seed": 23,
-      "color": "red",
-      "synthetic_only": true,
-      "official_pass": false,
-      "completed": true,
-      "toy_hits": 5,
-      "shots": 5,
-      "elapsed_s": 2.333,
-      "valid_pose_frames": 70,
-      "frames": 71,
-      "hits": [
-        {
-          "time_s": 0.44999999999999996,
-          "target": 0,
-          "error_m": 0.00021701114790577283
-        },
-        {
-          "time_s": 0.9166666666666667,
-          "target": 1,
-          "error_m": 8.867258373235621e-05
-        },
-        {
-          "time_s": 1.3833333333333333,
-          "target": 3,
-          "error_m": 0.0002398640632569201
-        },
-        {
-          "time_s": 1.8499999999999999,
-          "target": 4,
-          "error_m": 0.00016144925137594513
-        },
-        {
-          "time_s": 2.3166666666666664,
-          "target": 2,
-          "error_m": 8.373304511526441e-05
-        }
-      ]
-    },
-    {
-      "mode": "big",
-      "seed": 23,
-      "color": "red",
-      "synthetic_only": true,
-      "official_pass": false,
-      "completed": true,
-      "toy_hits": 5,
-      "shots": 5,
-      "elapsed_s": 5.533,
-      "valid_pose_frames": 166,
-      "frames": 167,
-      "hits": [
-        {
-          "time_s": 3.65,
-          "target": 0,
-          "error_m": 9.946163048576086e-05
-        },
-        {
-          "time_s": 4.116666666666667,
-          "target": 3,
-          "error_m": 0.00013555676974179507
-        },
-        {
-          "time_s": 4.583333333333334,
-          "target": 2,
-          "error_m": 0.0004755896261832656
-        },
-        {
-          "time_s": 5.050000000000001,
-          "target": 4,
-          "error_m": 0.00029066874614511667
-        },
-        {
-          "time_s": 5.516666666666667,
-          "target": 1,
-          "error_m": 0.00019847562858745147
-        }
-      ]
-    }
+  "date": "2026-12-03",
+  "sim_commit": "7cb65610682e4e8ed74bf958864138d2b225c704",
+  "side": "blue",
+  "native_gazebo": true,
+  "simulator_modified": false,
+  "source_hashes_verified": true,
+  "organizer_approval_received": false,
+  "match_score": 900,
+  "mode_hits": [
+    5,
+    5,
+    5,
+    5
   ],
-  "official_simulation_tested": false,
-  "real_hardware_tested": false,
-  "remote_repository_created": false
+  "penalty": 0,
+  "balls_fired": 23,
+  "modes": {
+    "fixed": {
+      "completed": true,
+      "valid_hits": 5,
+      "final_states": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "sim_time_s": 52.526,
+      "wall_s": 38.14241876700021
+    },
+    "random_fixed": {
+      "completed": true,
+      "valid_hits": 5,
+      "final_states": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "sim_time_s": 56.241,
+      "wall_s": 47.49595401899978
+    },
+    "small": {
+      "completed": true,
+      "valid_hits": 5,
+      "final_states": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "sim_time_s": 60.571,
+      "wall_s": 48.252899017000345
+    },
+    "big": {
+      "completed": true,
+      "valid_hits": 5,
+      "final_states": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "sim_time_s": 264.91,
+      "wall_s": 273.4240969419998
+    }
+  },
+  "tests": {
+    "host_passed": 50,
+    "ubuntu_initial_ran": 43,
+    "ubuntu_initial_passed": 42,
+    "ubuntu_initial_skipped": 1
+  },
+  "limitations": [
+    "蓝方原生四模式，红方仅独立几何/视觉测试",
+    "unlimited弹量，auto_advance=false",
+    "本地Git，远程仓库地址待队伍补充",
+    "比赛命中积分不等于中期70分制评分"
+  ],
+  "all_four_modes_log_crosschecked": true
 }

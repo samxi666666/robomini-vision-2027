@@ -78,7 +78,9 @@ class Detector:
                 continue
             (cx, cy), (w, h), _ = cv2.minAreaRect(contour)
             short, long = min(w, h), max(w, h)
-            if short < 1 or long < 4 or not 1.7 <= long / short <= 10:
+            # Official bars are 41 x 20 mm, only 2.05:1 when front-facing.
+            # Moderate camera pitch and pixel quantization shorten that ratio.
+            if short < 1 or long < 4 or not 1.4 <= long / short <= 10:
                 continue
             if area / max(w * h, 1) < 0.60:
                 continue
@@ -133,7 +135,13 @@ class Detector:
             lengths = [bars[k].length for k in ids]
             if min(lengths) / max(lengths) < 0.60:
                 continue
-            center = (p.center + q.center) / 2
+            # Under perspective the projected midpoints of opposite bars are
+            # not the target center. The intersection of their two lines is.
+            lines = np.column_stack([p.axis, -q.axis])
+            if abs(float(np.linalg.det(lines))) < 0.1:
+                continue
+            along = np.linalg.solve(lines, q.center - p.center)
+            center = p.center + along[0] * p.axis
             quality = float(np.clip(1 - 0.7 * offset - 0.3 * orthogonal
                                     - 0.3 * (1 - ratio), 0, 1))
             crosses.append((quality, ids, center))
