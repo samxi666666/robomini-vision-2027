@@ -1,0 +1,55 @@
+test_invalid_color (test_detector.DetectorTests.test_invalid_color) ... ok
+test_multiple_targets_no_cross_target_pairs (test_detector.DetectorTests.test_multiple_targets_no_cross_target_pairs) ... ok
+test_noise_and_round_blobs (test_detector.DetectorTests.test_noise_and_round_blobs) ... ok
+test_rotated_pending_and_activated (test_detector.DetectorTests.test_rotated_pending_and_activated) ... ok
+test_single_bar_or_dark_no_target (test_detector.DetectorTests.test_single_bar_or_dark_no_target) ... ok
+test_team_color (test_detector.DetectorTests.test_team_color) ... ok
+test_three_bars_abstain (test_detector.DetectorTests.test_three_bars_abstain) ... ok
+test_a_complete_new_round_after_reset_can_be_supported (test_evidence.EvidenceTests.test_a_complete_new_round_after_reset_can_be_supported) ... ok
+test_cached_score_before_clean_segment_cannot_be_inherited (test_evidence.EvidenceTests.test_cached_score_before_clean_segment_cannot_be_inherited) ... ok
+test_clock_reset_cannot_combine_hits (test_evidence.EvidenceTests.test_clock_reset_cannot_combine_hits) ... ok
+test_complete_round_with_callback_reordering (test_evidence.EvidenceTests.test_complete_round_with_callback_reordering) ... ok
+test_delayed_score_after_first_valid_hit_cannot_be_a_baseline (test_evidence.EvidenceTests.test_delayed_score_after_first_valid_hit_cannot_be_a_baseline) ... ok
+test_duplicate_target_and_late_confirmation_are_rejected (test_evidence.EvidenceTests.test_duplicate_target_and_late_confirmation_are_rejected) ... ok
+test_missing_start_clean_state_or_score_is_rejected (test_evidence.EvidenceTests.test_missing_start_clean_state_or_score_is_rejected) ... ok
+test_native_big_round_score_before_first_hit_is_a_valid_delayed_baseline (test_evidence.EvidenceTests.test_native_big_round_score_before_first_hit_is_a_valid_delayed_baseline) ... ok
+test_new_round_number_is_a_boundary (test_evidence.EvidenceTests.test_new_round_number_is_a_boundary) ... ok
+test_same_mode_reset_cannot_combine_hits (test_evidence.EvidenceTests.test_same_mode_reset_cannot_combine_hits) ... ok
+test_score_increment_and_session_identity_are_required (test_evidence.EvidenceTests.test_score_increment_and_session_identity_are_required) ... ok
+test_score_reset_without_state_reset_is_a_boundary (test_evidence.EvidenceTests.test_score_reset_without_state_reset_is_a_boundary) ... ok
+test_two_starts_cannot_combine_partial_runs (test_evidence.EvidenceTests.test_two_starts_cannot_combine_partial_runs) ... ok
+test_aim_sign_and_current_joint_increments (test_geometry_motion.GeometryTests.test_aim_sign_and_current_joint_increments) ... ok
+test_bad_observation_is_rejected (test_geometry_motion.GeometryTests.test_bad_observation_is_rejected) ... ok
+test_cross_cyclic_symmetry_preserves_center_translation (test_geometry_motion.GeometryTests.test_cross_cyclic_symmetry_preserves_center_translation) ... ok
+test_custom_measurement_points (test_geometry_motion.GeometryTests.test_custom_measurement_points) ... ok
+test_nonzero_camera_offset_and_yaw_wrap (test_geometry_motion.GeometryTests.test_nonzero_camera_offset_and_yaw_wrap) ... ok
+test_pnp_metric_translation_with_tilt_and_distortion (test_geometry_motion.GeometryTests.test_pnp_metric_translation_with_tilt_and_distortion) ... ok
+test_big_model_both_directions_with_switches (test_geometry_motion.MotionTests.test_big_model_both_directions_with_switches) ... ok
+test_clockwise_motion (test_geometry_motion.MotionTests.test_clockwise_motion) ... ok
+test_gap_jump_and_insufficient_history_inhibit_prediction (test_geometry_motion.MotionTests.test_gap_jump_and_insufficient_history_inhibit_prediction) ... ok
+test_invalid_horizon_and_sampling_bound (test_geometry_motion.MotionTests.test_invalid_horizon_and_sampling_bound) ... ok
+test_small_wrap_and_multiple_target_switches (test_geometry_motion.MotionTests.test_small_wrap_and_multiple_target_switches) ... ok
+test_stationary_observation_is_not_small_rotor (test_geometry_motion.MotionTests.test_stationary_observation_is_not_small_rotor) ... ok
+test_independent_noisy_rule_sequences_and_short_horizon_accuracy (test_motion_visual_regression.VisualMotionRegressionTests.test_independent_noisy_rule_sequences_and_short_horizon_accuracy) ... ok
+test_noise_allowance_does_not_bridge_ambiguous_gaps_or_big_jumps (test_motion_visual_regression.VisualMotionRegressionTests.test_noise_allowance_does_not_bridge_ambiguous_gaps_or_big_jumps) ... ok
+test_recorded_big_visual_trajectory_becomes_ready_before_first_switch (test_motion_visual_regression.VisualMotionRegressionTests.test_recorded_big_visual_trajectory_becomes_ready_before_first_switch) ... ok
+test_projected_activated_model_dimensions (test_official_visuals.OfficialAssetGeometryTests.test_projected_activated_model_dimensions) ... ok
+test_projected_pending_model_dimensions (test_official_visuals.OfficialAssetGeometryTests.test_projected_pending_model_dimensions) ... ok
+test_upstream_overview_dark_targets_no_pending (test_official_visuals.OfficialAssetGeometryTests.test_upstream_overview_dark_targets_no_pending) ... skipped 'Optional upstream overview image is not bundled in submission'
+test_active_lights_preserve_motion_but_never_authorize_fire (test_sim_controller.SimControllerTests.test_active_lights_preserve_motion_but_never_authorize_fire) ... ok
+test_both_sides_align_and_request_only_after_stability (test_sim_controller.SimControllerTests.test_both_sides_align_and_request_only_after_stability) ... ok
+test_disabled_fire_stale_and_lost_target_hold (test_sim_controller.SimControllerTests.test_disabled_fire_stale_and_lost_target_hold) ... ok
+test_new_big_mode_collects_history_instead_of_firing (test_sim_controller.SimControllerTests.test_new_big_mode_collects_history_instead_of_firing) ... ok
+test_ballistic_solution_matches_independent_projectile_equation (test_sim_geometry.SimulationGeometryTests.test_ballistic_solution_matches_independent_projectile_equation) ... ok
+test_intercept_closes_flight_time_and_angular_motion (test_sim_geometry.SimulationGeometryTests.test_intercept_closes_flight_time_and_angular_motion) ... ok
+test_interface_signs (test_sim_geometry.SimulationGeometryTests.test_interface_signs) ... ok
+test_known_zero_geometry_and_camera_to_muzzle (test_sim_geometry.SimulationGeometryTests.test_known_zero_geometry_and_camera_to_muzzle) ... ok
+test_observed_rotation_uses_world_plane_angle (test_sim_geometry.SimulationGeometryTests.test_observed_rotation_uses_world_plane_angle) ... ok
+test_plugin_hit_geometry_constants (test_sim_geometry.SimulationGeometryTests.test_plugin_hit_geometry_constants) ... ok
+test_projected_visual_lights_recover_world_center_both_teams (test_sim_geometry.SimulationGeometryTests.test_projected_visual_lights_recover_world_center_both_teams) ... ok
+test_unreachable_or_unknown_predictions_are_inhibited (test_sim_geometry.SimulationGeometryTests.test_unreachable_or_unknown_predictions_are_inhibited) ... ok
+
+----------------------------------------------------------------------
+Ran 50 tests in 3.035s
+
+OK (skipped=1)

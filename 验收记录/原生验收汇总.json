@@ -73,7 +73,10 @@
     "host_passed": 50,
     "ubuntu_initial_ran": 43,
     "ubuntu_initial_passed": 42,
-    "ubuntu_initial_skipped": 1
+    "ubuntu_initial_skipped": 1,
+    "ubuntu_final_ran": 50,
+    "ubuntu_final_passed": 49,
+    "ubuntu_final_skipped": 1
   },
   "limitations": [
     "蓝方原生四模式，红方仅独立几何/视觉测试",
