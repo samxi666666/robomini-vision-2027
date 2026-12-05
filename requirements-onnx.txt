@@ -1,0 +1,4 @@
+# CPU inference only; no Torch/Ultralytics needed by OnnxProposals.
+# Install OpenCV separately (Ubuntu ROS may use python3-opencv).
+numpy>=1.26,<3
+onnxruntime>=1.20,<2

@@ -1,0 +1,18 @@
+模型：rune_plate_harsh_v1，训练日期2026-12-03。
+类别0=rune_plate：真实机关中亮灯的完整物理靶盘；暗靶与背景假盘不是正例。
+YOLO给候选框，灯态与精确灯点由ROI传统CV处理，不直接用框中心当枪管目标。
+
+rune_plate_harsh_v1.onnx：默认CPU部署，静态1×3×640×640，FP32，opset13，输出1×5×8400，无内置NMS。
+需要onnxruntime；不需要Torch/Ultralytics。工程OnnxProposals实现letterbox/还原/NMS。
+rune_plate_harsh_v1.pt：Ultralytics训练权重，可用CPU或支持的Mac Metal；推理时rect=False。
+
+2026-12-05，算法0.3.2使用同一组冻结权重，原版简单与nightmare81压力场景分别完成蓝方四模式各5靶；每场景20发、900比赛积分、罚分0。独立事件核对支持，报告见YOLO_ROI_双场景改进版验收报告.pdf。
+历史首版nightmare81固定靶仅2/5、后续旧版大机关4/5失败记录保留。seed81用于过排障，本版通过属于指定压力场景回归，不是新布局盲测或全部真实赛场泛化证明。
+强过曝/模糊仍可抹掉灯点，真实相机、红方及Pico实机需另行验证。900比赛积分不等于70分制中期评分。
+第三方软件与预训练权重适用各自的许可，工程metadata中的license字段不替代第三方许可。
+
+rune_plate_harsh_v1.pt SHA256: ecc087c3d350f751220311d6f6ab63239a16a624cfb5a85ddb1e9338d0ff5023
+
+rune_plate_harsh_v1.onnx SHA256: 594d8603adaa81660b41d33ed32b2b282f5c86406cb52277f12e8022bbe68921
+
+训练45轮，验证mAP50-95最高的CSV epoch=35；测试集不用于选权重。

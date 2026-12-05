@@ -5,6 +5,7 @@ import cv2
 import numpy as np
 from energy_aim.sim_controller import SimController
 from energy_aim import simulation_geometry as sg
+from energy_aim.geometry import estimate_pose
 
 
 def render(team,target,yaw,pitch,state='pending'):
@@ -12,7 +13,8 @@ def render(team,target,yaw,pitch,state='pending'):
     K=sg.nominal_camera_matrix();pose=sg.camera_pose(team,yaw,pitch)
     side=-1 if team=='blue' else 1
     for j in range(4) if state=='pending' else [1,3]:
-        a=.3+j*math.pi/2
+        # Source lamps follow the rotor's radial/tangential directions.
+        a=math.atan2(target[2]-.928,target[0])+j*math.pi/2
         radial=np.array([math.cos(a),0,math.sin(a)])
         tangent=np.array([-math.sin(a),0,math.cos(a)])
         center=target+.0475*radial;center[1]=side*.128
@@ -76,6 +78,60 @@ class SimControllerTests(unittest.TestCase):
             self.assertIsNone(result.target_world)
         self.assertGreater(len(c.tracker.samples),20)
         self.assertIsNotNone(c.tracker.predict(.2,'small'))
+
+    def test_off_orbit_cross_does_not_block_unique_source_plate(self):
+        for side in ['blue','red']:
+            with self.subTest(side=side):
+                target,frame,K,fb=self.setup_target(side)
+                fake=np.array([.12*math.cos(2.),-.116 if side=='blue' else .116,
+                               .928+.12*math.sin(2.)])
+                fake_frame,_=render(side,fake,fb['yaw'],fb['pitch'])
+                combined=np.maximum(frame,fake_frame)
+                controller=SimController(side,True)
+                detected=controller.detector.detect(combined)
+                pending=[d for d in detected if d.state=='pending']
+                # Both crosses are strong visual matches; geometry, rather
+                # than confidence ranking or hidden target truth, separates.
+                self.assertEqual(len(pending),2)
+                self.assertTrue(all(d.confidence>=.8 for d in pending))
+                radii=[]
+                for detection in pending:
+                    self.assertIsNotNone(estimate_pose(detection.light_centers,K,np.zeros(5),.0475))
+                    point=controller.observed_target(detection.light_centers,K,np.zeros(5),fb)
+                    self.assertIsNotNone(point)
+                    radii.append(float(np.hypot(point[0],point[2]-.928)))
+                np.testing.assert_allclose(sorted(radii),[.12,.35],atol=.003)
+                for i in range(3):
+                    stamp=i/60;fb['stamp']=stamp
+                    result=controller.step(combined,stamp,stamp,K,np.zeros(5),fb,fb,'fixed')
+                    self.assertEqual(result.fire,i==2)
+                    self.assertLess(float(np.linalg.norm(result.target_world-target)),.003)
+
+    def test_multiple_on_orbit_pending_plates_still_never_authorize_fire(self):
+        for side in ['blue','red']:
+            with self.subTest(side=side):
+                _,frame,K,fb=self.setup_target(side)
+                other=np.array([.35*math.cos(2.),-.116 if side=='blue' else .116,
+                                .928+.35*math.sin(2.)])
+                other_frame,_=render(side,other,fb['yaw'],fb['pitch'])
+                combined=np.maximum(frame,other_frame)
+                controller=SimController(side,True)
+                pending=[d for d in controller.detector.detect(combined) if d.state=='pending']
+                self.assertEqual(len(pending),2)
+                self.assertTrue(all(d.confidence>=.8 for d in pending))
+                for detection in pending:
+                    self.assertIsNotNone(estimate_pose(detection.light_centers,K,np.zeros(5),.0475))
+                    point=controller.observed_target(detection.light_centers,K,np.zeros(5),fb)
+                    self.assertIsNotNone(point)
+                    self.assertAlmostEqual(float(np.hypot(point[0],point[2]-.928)),.35,delta=.003)
+                for i in range(5):
+                    stamp=i/60;fb['stamp']=stamp
+                    result=controller.step(combined,stamp,stamp,K,np.zeros(5),fb,fb,'fixed')
+                    self.assertFalse(result.fire)
+                    self.assertIsNone(result.target_world)
+                    self.assertEqual(result.reason,'no unique confident pending target')
+                    self.assertEqual(result.yaw,fb['yaw'])
+                    self.assertEqual(result.pitch,fb['pitch'])
 
 
 if __name__=='__main__':unittest.main()

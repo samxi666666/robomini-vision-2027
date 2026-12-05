@@ -1,0 +1,12 @@
+# 数据配置模板；本文件不包含训练图像、标签或下载脚本。
+# 先按录制会话/场景完成 train/val/test 划分并核查标签，
+# 再复制本文件、把 path 改为真实数据根目录的绝对路径。
+# 每个 images/<split>/xxx.jpg 对应 labels/<split>/xxx.txt。
+# 单类定义：每块可确认的待激活/已激活能量靶，框须覆盖可见灯条。
+# 格式参考：https://docs.ultralytics.com/datasets/detect/
+path: /ABSOLUTE/PATH/TO/rune_plate_dataset
+train: images/train
+val: images/val
+test: images/test
+names:
+  0: rune_plate

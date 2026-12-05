@@ -6,6 +6,7 @@ evidence-only: they cannot select targets, models, or trigger firing.
 """
 from collections import deque
 import json
+import hashlib
 from pathlib import Path
 from datetime import datetime, timezone
 from uuid import uuid4
@@ -21,8 +22,9 @@ from rclpy.qos import qos_profile_sensor_data, QoSProfile, ReliabilityPolicy
 from sensor_msgs.msg import Image, CameraInfo
 from std_msgs.msg import String
 from robomini_interfaces.msg import VisionToGimbal, GimbalToVision, RuneState, RuneHit, ScoreBoard
-from .sim_controller import SimController
-from .detector import annotate
+from .sim_controller import SimController, needs_visual_reacquisition
+from .detector_factory import create_detector
+from .feedback_sync import select_capture_feedback
 
 
 def image_to_bgr(msg):
@@ -45,11 +47,23 @@ class AimNode(Node):
     def __init__(self):
         super().__init__('robomini_aim')
         for key,value in [('side','blue'),('fire_enabled',False),('show',True),
-                          ('output_dir','runs/official'),('command_delay_s',.03),('rune_mode','fixed')]:
+                          ('output_dir','runs/official'),('command_delay_s',.03),('rune_mode','fixed'),
+                          ('detector_backend','cv'),('yolo_weights',''),('yolo_classes','rune_plate'),
+                          ('yolo_conf',.25),('yolo_imgsz',640),('yolo_device','cpu'),('roi_padding',.2)]:
             self.declare_parameter(key,value)
         self.side=str(self.get_parameter('side').value)
+        self.vision_config={key:self.get_parameter(key).value for key in
+                            ['detector_backend','yolo_weights','yolo_classes','yolo_conf',
+                             'yolo_imgsz','yolo_device','roi_padding']}
+        detector=create_detector(self.vision_config['detector_backend'],self.side,
+                                 weights=self.vision_config['yolo_weights'],classes=self.vision_config['yolo_classes'],
+                                 conf=self.vision_config['yolo_conf'],imgsz=self.vision_config['yolo_imgsz'],
+                                 device=self.vision_config['yolo_device'],padding=self.vision_config['roi_padding'])
+        if self.vision_config['yolo_weights']:
+            self.vision_config['weights_sha256']=hashlib.sha256(
+                Path(self.vision_config['yolo_weights']).expanduser().read_bytes()).hexdigest()
         self.controller=SimController(self.side,bool(self.get_parameter('fire_enabled').value),
-                                     float(self.get_parameter('command_delay_s').value))
+                                     float(self.get_parameter('command_delay_s').value),detector=detector)
         self.show=bool(self.get_parameter('show').value)
         self.session_id=datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ')+'_'+uuid4().hex[:8]
         self.out=Path(str(self.get_parameter('output_dir').value))/self.session_id
@@ -77,6 +91,7 @@ class AimNode(Node):
         self.last_score_logged=-1e9
         self.write('start',session_id=self.session_id,side=self.side,fire_enabled=self.controller.fire_enabled,
                    rune_mode=str(self.get_parameter('rune_mode').value),
+                   vision_config=self.vision_config,
                    simulator_commit='7cb65610682e4e8ed74bf958864138d2b225c704')
         self.get_logger().info('Visual controller ready; fire_enabled='+str(self.controller.fire_enabled))
 
@@ -144,17 +159,31 @@ class AimNode(Node):
             self.get_logger().error(str(e));return
         self.last_image_time=now
         feedback_snapshot=list(self.feedback)
-        capture=min(feedback_snapshot,key=lambda f:abs(f['stamp']-stamp))
         current=feedback_snapshot[-1]
+        nearest_capture=min(feedback_snapshot,key=lambda f:abs(f['stamp']-stamp))
+        capture=select_capture_feedback(feedback_snapshot,stamp)
+        if capture is None:
+            self.send(current['yaw'],current['pitch']);return
         if abs(capture['stamp']-stamp)>.15:
             self.send(current['yaw'],current['pitch']);return
+        def feedback_pose_record(value):
+            if value is None:return None
+            return dict(stamp=float(value['stamp']),yaw=float(value['yaw']),
+                        pitch=float(value['pitch']),q=list(value['q']) if value.get('q') is not None else None)
+        sync=capture.get('_sync',{})
+        raw_bracket_feedback=None
+        if sync.get('bracket_stamps_s') is not None:
+            raw_bracket_feedback=[]
+            for endpoint in sync['bracket_stamps_s']:
+                matches=[f for f in feedback_snapshot if abs(float(f['stamp'])-endpoint)<=1e-9]
+                raw_bracket_feedback.append(feedback_pose_record(matches[-1] if matches else None))
         try:
             decision=self.controller.step(frame,stamp,now,self.K,self.dist,capture,current,mode)
-        except (ValueError,cv2.error) as e:
+        except (ValueError,cv2.error,RuntimeError,ImportError,OSError) as e:
             self.send(current['yaw'],current['pitch']);self.write('rejected',reason=str(e));return
         # After a target switch the new lamp may be outside the current view.
         # Recenter after a short visual loss, without using referee target state.
-        if decision.reason=='no unique confident pending target':
+        if needs_visual_reacquisition(decision):
             if self.lost_since is None:self.lost_since=now
             if now-self.lost_since>=.35:
                 decision.yaw=0.;decision.pitch=.18
@@ -170,7 +199,11 @@ class AimNode(Node):
         # continue updating in the other executor thread during this calculation.
         invalid=(finished-stamp>.25 or finished-latest['stamp']>.2 or finished<stamp-.05)
         delay_mismatch=abs(elapsed-predicted_compute)>.04
-        if invalid:
+        if str(self.get_parameter('rune_mode').value)!=mode:
+            decision.yaw=latest['yaw'];decision.pitch=latest['pitch']
+            decision.yaw_vel=decision.pitch_vel=0.;decision.fire=False
+            decision.reason='mode changed during processing; hold'
+        elif invalid:
             decision.yaw=latest['yaw'];decision.pitch=latest['pitch']
             decision.yaw_vel=decision.pitch_vel=0.;decision.fire=False
             decision.reason='expired during processing; hold'
@@ -179,7 +212,7 @@ class AimNode(Node):
         elif max(abs(decision.yaw-latest['yaw']),abs(decision.pitch-latest['pitch']))>np.radians(.8):
             decision.fire=False
         decision.fire=self.send(decision.yaw,decision.pitch,decision.fire,decision.yaw_vel,decision.pitch_vel)
-        view=annotate(frame,decision.detections)
+        view=self.controller.detector.annotate(frame,decision.detections)
         pose=decision.pose
         line=f'{mode}: {decision.reason}  yaw={np.degrees(decision.yaw):+.2f} pitch={np.degrees(decision.pitch):+.2f}'
         cv2.putText(view,line,(12,24),cv2.FONT_HERSHEY_SIMPLEX,.48,(240,240,240),1)
@@ -187,6 +220,9 @@ class AimNode(Node):
         if pose is not None:
             cv2.putText(view,f'PnP xyz(m)={np.round(pose.tvec,3)} RMS={pose.reprojection_error:.2f}px',
                         (12,68),cv2.FONT_HERSHEY_SIMPLEX,.46,(240,240,240),1)
+        elif decision.geometry_method=='source_plane_three_lamp':
+            cv2.putText(view,f'PLANE3: 3 observed lamps; residual={decision.partial_residual_m*1000:.1f}mm',
+                        (12,68),cv2.FONT_HERSHEY_SIMPLEX,.46,(0,220,255),1)
         if self.writer is None:
             self.writer=cv2.VideoWriter(str(self.out/'annotated.mp4'),cv2.VideoWriter_fourcc(*'mp4v'),30,
                                        (msg.width,msg.height))
@@ -196,10 +232,26 @@ class AimNode(Node):
         self.status_pub.publish(String(data=line))
         self.write('frame',image_stamp_s=stamp,mode=mode,yaw_rad=decision.yaw,pitch_rad=decision.pitch,
                    current_yaw_rad=current['yaw'],current_pitch_rad=current['pitch'],fire_request=decision.fire,
+                   capture_feedback_sync=sync,
+                   paired_capture_feedback=feedback_pose_record(capture),
+                   nearest_capture_feedback=feedback_pose_record(nearest_capture),
+                   raw_bracket_feedback=raw_bracket_feedback,
                    yaw_vel_rad_s=decision.yaw_vel,pitch_vel_rad_s=decision.pitch_vel,
                    processing_sim_s=elapsed,
+                   detector_backend=self.vision_config['detector_backend'],
+                   roi_count=len(getattr(self.controller.detector,'last_rois',[])),
                    reason=decision.reason,flight_time_s=decision.flight_time,
                    pending_count=sum(d.state=='pending' for d in decision.detections),
+                   partial_pending_count=sum(d.state=='partial_pending' for d in decision.detections),
+                   geometry_method=decision.geometry_method,
+                   observed_lamp_centers_px=None if decision.observed_lamp_centers is None else decision.observed_lamp_centers.tolist(),
+                   partial_residual_m=decision.partial_residual_m,
+                   motion_reset_count=self.controller.tracker.reset_count,
+                   motion_reset_reason=self.controller.tracker.last_reset_reason,
+                   motion_observation_accepted=self.controller.tracker.last_update_accepted,
+                   motion_update_reason=self.controller.tracker.last_update_reason,
+                   motion_rejected_observations=self.controller.tracker.rejected_observations,
+                   motion_prediction=self.controller.tracker.prediction_diagnostics,
                    target_world_m=None if decision.target_world is None else decision.target_world.tolist(),
                    pnp_tvec_m=None if pose is None else pose.tvec.tolist(),
                    pnp_rvec_rad=None if pose is None else pose.rvec.tolist(),

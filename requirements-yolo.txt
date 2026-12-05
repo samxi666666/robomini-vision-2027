@@ -1,0 +1,3 @@
+# Optional front end. The CV baseline does not import these packages.
+-r requirements.txt
+ultralytics>=8.3,<9

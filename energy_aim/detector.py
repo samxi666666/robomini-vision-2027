@@ -182,7 +182,7 @@ class Detector:
 def annotate(frame: np.ndarray, detections: list[Detection]) -> np.ndarray:
     result = frame.copy()
     for det in detections:
-        color = (0, 230, 255) if det.state == "pending" else (80, 220, 80)
+        color = (0, 230, 255) if det.state in {"pending", "partial_pending"} else (80, 220, 80)
         c = tuple(np.rint(det.center).astype(int))
         radius = max(12, int(np.max(np.linalg.norm(det.light_centers - det.center, axis=1))) + 12)
         cv2.circle(result, c, radius, color, 1, cv2.LINE_AA)

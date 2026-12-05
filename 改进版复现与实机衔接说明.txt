@@ -1,0 +1,138 @@
+ROBOMINI 算法改进版：复现与实机衔接说明
+
+2026-12-05已核验：算法0.3.2在原版简单场景与nightmare81压力场景分别完成蓝方四模式各5个不同有效靶；每套20发、900比赛积分、罚分0，使用同一代码和冻结权重。具体会话、耗时与哈希见《双场景_最终验收汇总.json》和本版PDF。seed81已用于排障，这属于指定场景回归；900比赛积分不是70分制中期成绩。
+
+一、工程与运行环境
+
+工程目录指解压后的“机甲杯_算法中期考核”。当前虚拟机使用：
+  /home/samxrh/Documents/robomini_midterm/algorithm
+官方仿真固定commit：
+  7cb65610682e4e8ed74bf958864138d2b225c704
+
+Ubuntu使用24.04、系统Python 3.12、ROS 2 Jazzy、Gazebo Harmonic/gz-sim8。当前使用CPU ONNX推理，模型为models/rune_plate_harsh_v1.onnx；不需要为推理安装Torch或Ultralytics，不会自动下载通用模型。源码的requirements-onnx.txt列出NumPy和ONNX Runtime要求；本次部署使用ONNX Runtime 1.32.0。
+
+先确认已按官方说明安装ROS 2 Jazzy及其软件源。已有Jazzy软件源时，Ubuntu构建依赖可用：
+  sudo apt update
+  sudo apt install --no-install-recommends build-essential cmake python3-colcon-common-extensions python3-opencv python3-numpy python3-venv ros-jazzy-ros-gz
+
+在当前虚拟机设置路径；如果工程放在别处，只改这两行：
+  export ALG_ROOT="$HOME/Documents/robomini_midterm/algorithm"
+  export ROBOMINI_SIM_ROOT="$HOME/Documents/robomini_midterm/vendor/robomini_sim-7cb65610682e4e8ed74bf958864138d2b225c704"
+  cd "$ALG_ROOT"
+  /usr/bin/python3 --version
+  bash tools/build_ros.sh "$ROBOMINI_SIM_ROOT"
+
+脚本构建原版Gazebo插件、官方ROS接口和robomini_aim，编译并行数为2。更新算法源码后要重新执行构建。
+
+当前部署目录已有runtime_onnx时直接复用。若另建同架构Ubuntu环境且缺少该运行时，可单独安装已用依赖，不覆盖ROS的系统NumPy/OpenCV：
+  /usr/bin/python3 -m venv "$ALG_ROOT/.venv-onnx-installer"
+  "$ALG_ROOT/.venv-onnx-installer/bin/python" -m pip install --target "$ALG_ROOT/runtime_onnx" --no-deps onnxruntime==1.32.0 flatbuffers==25.12.19 protobuf==4.25.8 packaging
+
+Linux运行时不能用Mac二进制包替代。不要把Mac的依赖锁文件直接安装进ROS系统Python。
+
+二、每个Ubuntu终端都先执行的环境设置
+
+以下路径与上节一致。同一仿真实验的所有终端必须使用相同ROS_DOMAIN_ID和GZ_PARTITION：
+  export ALG_ROOT="$HOME/Documents/robomini_midterm/algorithm"
+  export ROBOMINI_SIM_ROOT="$HOME/Documents/robomini_midterm/vendor/robomini_sim-7cb65610682e4e8ed74bf958864138d2b225c704"
+  export ROS_DOMAIN_ID=57
+  export GZ_PARTITION=robomini_improved_repro
+  source /opt/ros/jazzy/setup.bash
+  source "$ROBOMINI_SIM_ROOT/ros2_ws/install/setup.bash"
+  source "$ALG_ROOT/ros_install/setup.bash"
+  export PYTHONPATH="$ALG_ROOT/runtime_onnx${PYTHONPATH:+:$PYTHONPATH}"
+  cd "$ALG_ROOT"
+  /usr/bin/python3 -c 'import sys, cv2, numpy, onnxruntime; print(sys.version); print(cv2.__version__, numpy.__version__, onnxruntime.__version__)'
+
+一次只运行下列两个场景中的一个。切换场景前先停火并结束旧算法节点和旧仿真。若需要并行多个实验，每个实验应另设独立的ROS_DOMAIN_ID和GZ_PARTITION，不能只隔离其中一个。
+
+三、原版场景与nightmare81场景的启动
+
+终端1，原版场景：
+  bash tools/run_yolo_sim.sh "$ROBOMINI_SIM_ROOT" sim blue
+
+或使用同一原版world生成独立nightmare81压力场景：
+  /usr/bin/python3 tools/make_complex_world.py --source "$ROBOMINI_SIM_ROOT/worlds/robomini.sdf" --output "$ALG_ROOT/training_worlds/nightmare81" --seed 81 --side blue --level nightmare
+
+生成文件：
+  training_worlds/nightmare81/training_world_81.sdf
+  training_worlds/nightmare81/training_world_81.manifest.json
+
+不要把生成文件写回原版world。nightmare81增加静态视觉、遮挡和照明干扰，属于压力场景；应与原版场景分别保存结果。原目标、裁判与规则不能为通过测试而改动。
+
+终端1，复杂场景必须显式启动该world：
+  ros2 launch robomini_sim sim.launch.py side:=blue world:="$ALG_ROOT/training_worlds/nightmare81/training_world_81.sdf" gui:=false render_backend:=cpu auto_advance:=false control_mode:=auto ammo_mode:=unlimited partition:="$GZ_PARTITION"
+
+当前tools/run_yolo_sim.sh不透传自定义world参数，因此不能把world:=直接追加到其sim命令后，声称已经切到复杂场景。
+
+四、先启动禁止发射的算法节点
+
+终端2，执行第二节环境设置后：
+  ros2 run robomini_aim robomini_aim --ros-args -p use_sim_time:=true -p side:=blue -p show:=false -p fire_enabled:=false -p rune_mode:=fixed -p detector_backend:=yolo-roi -p yolo_weights:="$ALG_ROOT/models/rune_plate_harsh_v1.onnx" -p yolo_device:=cpu -p output_dir:="$ALG_ROOT/runs/improved_repro"
+
+show:=false适合无桌面终端；在Ubuntu图形桌面中可改成show:=true查看标注。每次启动创建新的UTC时间与UUID会话目录，不追加旧实验。
+
+终端3可检查：
+  ros2 topic echo /gimbal_to_vision --once
+  ros2 topic echo /camera/camera_info --once
+  ros2 param get /rune_referee switch_interval
+
+原版换靶参数应为3.0秒。auto_advance=false仅关闭“五靶完成后自动进入下一阶段”，不关闭随机固定靶、小机关、大机关内部3秒换靶；固定靶未命中时本来就持续保持目标。单轮外部测试超时也不是放宽3秒规则。
+
+五、仅仿真的选关与开火顺序
+
+每次切换阶段先关发射，再切机关模式，再同步算法显式模式，确认就绪后才开。以小机关为例：
+  ros2 param set /robomini_aim fire_enabled false
+  ros2 service call /rune/set_mode robomini_interfaces/srv/SetRuneMode "{mode: small, a: 0.0, omega: 0.0}"
+  ros2 param set /robomini_aim rune_mode small
+  ros2 topic echo /rune/state --once
+  ros2 topic echo /score --once
+
+确认是本次模式的干净起点、图像/反馈正常，完成识别与所需运动拟合后：
+  ros2 param set /robomini_aim fire_enabled true
+
+停止发射：
+  ros2 param set /robomini_aim fire_enabled false
+
+四种模式名为fixed、random_fixed、small、big。其他阶段使用同一顺序，替换service中的mode和算法rune_mode，两者必须一致。service成功只表示选关成功，不表示五靶通过。
+
+同一轮要有五个不同有效命中、target_states全为2，并有本模式mode_hits增量5。重试的新轮不能把上一轮4/5和下一轮1/5拼成通过。最后一靶超时熄灭的上游问题应保留失败记录，不能改裁判或延长换靶时间掩盖。
+
+上述服务与参数流程仅供仿真选关和验收。实时识别/瞄准不读取裁判目标坐标、灯态、转速或方向真值；裁判话题用于独立记录结果。
+
+六、证据保存与核对
+
+本说明启动的节点数据位于：
+  $ALG_ROOT/runs/improved_repro/本次UTC_UUID会话/events.jsonl
+  $ALG_ROOT/runs/improved_repro/本次UTC_UUID会话/annotated.mp4
+
+终端4先执行第二节环境设置，可在开火前录制bag：
+  ros2 bag record -o "$ALG_ROOT/runs/evidence_repro_$(date -u +%Y%m%dT%H%M%SZ)" /clock /camera/image_raw /camera/camera_info /vision_to_gimbal /gimbal_to_vision /rune/state /rune/hit /score /vision/debug_image
+
+结束后，用实际会话目录替换下面的“本次UTC_UUID会话”：
+  /usr/bin/python3 tools/check_evidence.py "$ALG_ROOT/runs/improved_repro/本次UTC_UUID会话/events.jsonl"
+
+核对器要求同段干净起点、五个不同有效命中、末态五靶active与对应计数增量；它不是赛委认证，也不能认证日志真伪。若报告声称单会话四阶段成功，应核对会话、代码、模型及world版本一致。
+
+固定30fps的节点mp4不是墙钟录像，也不能用播放时长证明3秒换靶时序。准确时序看image header、/clock、events和bag。保存world manifest及代码/权重哈希，原版与压力场景分开归档；交付目录的最终汇总应注明真实完成与失败项。
+
+七、三灯、相机K与实物接入的边界
+
+改进版仍使用同一专用ONNX权重。YOLO提出完整靶盘ROI，传统CV使用原分辨率灯条像素；灯点加回ROI偏移后，继续使用原全图K。不能用YOLO框中心替代精确灯点。
+
+四灯分支可做PnP。三灯分支记录为source_plane_three_lamp：仅利用三个实际观察灯点及源仿真的平面、尺寸、径向/切向约束恢复中心位置，不虚构第四点，也不称完整PnP姿态。三灯需连续稳定确认，模糊或候选不唯一不能直接发射。两灯已激活靶只提供运动观测，不授权对该靶瞄准/发射。
+
+平面y=±0.128m、机关轴高0.928m、轨道半径0.350m、灯中心半径0.0475m及相关容差都是本固定仿真的先验。它们不能原样当作真实机器人标定。三灯几何也不能从逻辑上排除所有“已激活两灯+背景第三灯”的歧义。
+
+无畸变只表示畸变参数D可为0，不表示不需要相机内参K。仿真使用匹配图像的CameraInfo；未来厂家若提供当前分辨率、裁剪/输出模式对应的可靠内参，可直接使用，不强制先拍棋盘格。没有可靠K时先显示识别，不输出虚假的真实距离或位姿。改变缩放、裁剪或镜头设置后须同步更新内参。
+
+反馈插值只在真实反馈样本的有界时间括号内进行，不外推、不补虚构相位点；当前接口没有传感器原始时间戳，收到时间不能消除固定传输/采样延迟。真实系统仍需实测时间同步与延迟。
+
+Mac负责图像、ONNX、CV与预测；Pico 2W执行云台/供弹并反馈实际状态。当前ROS仿真成功不等于已完成Pico通信、真实相机或实弹闭环。实机还要核对角度单位、正负号、相机外参、枪口偏置、舵机/步进实际反馈、指令超时、无线控制与人工急停。ROS接口yaw/pitch为rad，普通相机CLI的--yaw/--pitch为度。
+
+Mac只做相机显示时，在Mac的工程目录执行以下命令建立Python3.12独立环境：
+  python3.12 -m venv .venv-camera
+  .venv-camera/bin/python -m pip install -r requirements.txt -r requirements-onnx.txt
+  ROBOMINI_PYTHON="$PWD/.venv-camera/bin/python" bash tools/run_yolo_camera.sh 0 --color blue
+
+这只是相机识别显示入口，不自动控制Pico。source-plane三灯定位不在真实相机显示入口冒充完整实物PnP。真实乒乓球的阻力、自旋和发射延迟也不能直接照搬仿真无阻力弹道。

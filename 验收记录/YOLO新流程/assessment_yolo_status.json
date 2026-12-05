@@ -1,0 +1,88 @@
+{
+  "status": "all_four_completed",
+  "state": {
+    "mode": "big",
+    "round": 2,
+    "states": [
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "stamp": 22.05
+  },
+  "score": {
+    "total": 900,
+    "mode_hits": [
+      5,
+      5,
+      5,
+      5
+    ],
+    "penalty": 0,
+    "balls_fired": 20
+  },
+  "completed": [
+    {
+      "mode": "fixed",
+      "mode_hits_increment": 5,
+      "final_states": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "wall_s": 18.35306444300022,
+      "sim_time_s": 4.409
+    },
+    {
+      "mode": "random_fixed",
+      "mode_hits_increment": 5,
+      "final_states": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "wall_s": 19.805256144999476,
+      "sim_time_s": 8.048
+    },
+    {
+      "mode": "small",
+      "mode_hits_increment": 5,
+      "final_states": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "wall_s": 27.18813017100001,
+      "sim_time_s": 12.987
+    },
+    {
+      "mode": "big",
+      "mode_hits_increment": 5,
+      "final_states": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "wall_s": 58.526858325999456,
+      "sim_time_s": 22.047
+    }
+  ],
+  "native_gazebo": true,
+  "simulator_modified": false,
+  "requested_modes": [
+    "fixed",
+    "random_fixed",
+    "small",
+    "big"
+  ]
+}

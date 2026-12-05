@@ -1,7 +1,7 @@
 from setuptools import setup, find_packages
 
 setup(
-    name='robomini_aim', version='0.2.0',
+    name='robomini_aim', version='0.3.2',
     packages=find_packages(include=['energy_aim', 'energy_aim.*']),
     data_files=[('share/ament_index/resource_index/packages',['resource/robomini_aim']),
                 ('share/robomini_aim',['package.xml'])],

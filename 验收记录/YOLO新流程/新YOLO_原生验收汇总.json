@@ -1,0 +1,113 @@
+{
+  "date": "2026-12-03",
+  "pipeline": "YOLO11n ONNX -> original-resolution ROI -> traditional CV -> source-calibrated PnP/trajectory/ballistics",
+  "sim_commit": "7cb65610682e4e8ed74bf958864138d2b225c704",
+  "side": "blue",
+  "ammo_mode": "unlimited",
+  "auto_advance": false,
+  "onnx_sha256": "e9a0a2fc93162bbc4cea3a8a2973329d653bb4cbcf7500c0491390d08bbb80f9",
+  "native_original": {
+    "status": "all_four_completed",
+    "score": 900,
+    "penalty": 0,
+    "balls_fired": 20,
+    "mode_hits": [
+      5,
+      5,
+      5,
+      5
+    ],
+    "single_session": true,
+    "simulator_modified": false,
+    "modes": {
+      "fixed": {
+        "valid_hits": 5,
+        "final_states": [
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "wall_s": 18.35306444300022
+      },
+      "random_fixed": {
+        "valid_hits": 5,
+        "final_states": [
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "wall_s": 19.805256144999476
+      },
+      "small": {
+        "valid_hits": 5,
+        "final_states": [
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "wall_s": 27.18813017100001
+      },
+      "big": {
+        "valid_hits": 5,
+        "final_states": [
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "wall_s": 58.526858325999456
+      }
+    }
+  },
+  "native_unseen_complex": {
+    "seed": 81,
+    "level": "nightmare",
+    "visuals": 155,
+    "mode": "fixed",
+    "status": "timeout_not_passed",
+    "valid_hits": 2,
+    "score": 60,
+    "penalty": 0,
+    "balls_fired": 2,
+    "timeout_wall_s": 120,
+    "rejection_reason": "target outside source-scene orbit prior",
+    "rejection_frames": 170,
+    "total_frames": 191,
+    "simulator_modified_for_stress": true
+  },
+  "tests": {
+    "mac_ran": 131,
+    "mac_passed": 131,
+    "ubuntu_ran": 131,
+    "ubuntu_passed": 130,
+    "ubuntu_skipped": 1
+  },
+  "log_crosscheck": true,
+  "limitations": [
+    "Match score is not the 70-point midterm grading.",
+    "Extreme glare/blur/occlusion are not all solved.",
+    "No physical camera or Pico hardware integration was tested.",
+    "Blue native run only; red native closed-loop not tested."
+  ],
+  "native_session_id": "20261203T080832Z_dac3cf63",
+  "weights_sha256_verified_in_native_start": true,
+  "video_decode": {
+    "yolo_native": {
+      "decoded_frames": 416,
+      "encoded_fps": 30,
+      "wall_clock_video": false
+    },
+    "yolo_complex": {
+      "decoded_frames": 191,
+      "encoded_fps": 30,
+      "wall_clock_video": false
+    }
+  }
+}

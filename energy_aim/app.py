@@ -8,7 +8,7 @@ from pathlib import Path
 import cv2
 import numpy as np
 
-from .detector import Detector, annotate
+from .detector_factory import add_detector_arguments, detector_from_arguments
 from .geometry import estimate_pose, aim_angles
 
 
@@ -22,6 +22,7 @@ def main():
     ap.add_argument('--log', help='CSV output file')
     ap.add_argument('--output', help='annotated mp4 output file')
     ap.add_argument('--headless', action='store_true')
+    add_detector_arguments(ap)
     args = ap.parse_args()
     source = int(args.source) if args.source.isdecimal() else args.source
     cfg = json.loads(Path(args.config).read_text()) if args.config else None
@@ -31,10 +32,13 @@ def main():
         missing = [k for k in ['K','dist','image_size','R_base_camera','t_base_camera_m'] if k not in cfg]
         if missing:
             ap.error('Incomplete calibration, missing: '+', '.join(missing))
+    try:
+        detector = detector_from_arguments(args)
+    except (ValueError, RuntimeError, FileNotFoundError, ImportError) as exc:
+        ap.error(str(exc))
     cap = cv2.VideoCapture(source)
     if not cap.isOpened():
         raise SystemExit(f'Cannot open {source!r}. Check camera permission/index or video path.')
-    detector = Detector(args.color)
     writer = None
     log_file = open(args.log, 'w', newline='') if args.log else None
     log = csv.DictWriter(log_file, fieldnames=['frame','time_s','pending_count','activated_count',
@@ -52,8 +56,11 @@ def main():
             if not ok:
                 break
             stamp = time.monotonic() - start if isinstance(source, int) else index/file_fps
-            detections = detector.detect(frame)
-            view = annotate(frame, detections)
+            try:
+                detections = detector.detect(frame)
+            except (ImportError, RuntimeError, OSError, ValueError) as exc:
+                raise SystemExit(f'{args.detector} detection failed: {exc}') from exc
+            view = detector.annotate(frame, detections)
             pending_all = [d for d in detections if d.state == 'pending']
             pending = pending_all if len(pending_all)==1 and pending_all[0].confidence>=0.8 else []
             row = dict(frame=index, time_s=stamp, pending_count=len(pending),
@@ -106,7 +113,8 @@ def main():
             log_file.close()
         if not args.headless:
             cv2.destroyAllWindows()
-    print(json.dumps({'frames':index,'input':args.source,'camera_measured':isinstance(source,int),
+    print(json.dumps({'frames':index,'input':args.source,'detector_backend':args.detector,
+                      'camera_measured':isinstance(source,int),
                       'official_simulation_tested':False}, ensure_ascii=False))
 
 

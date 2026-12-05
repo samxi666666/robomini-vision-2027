@@ -15,7 +15,10 @@ class PhaseTracker:
 
     Adjacent true rotor movement must be <36 degrees. With the rule's maximum
     2.09 rad/s, the default 0.25-second maximum gap stays inside that limit.
-    Larger gaps, invalid data, or implausible angular displacement reset history.
+    Larger gaps or invalid data reset history. An isolated impossible angular
+    displacement is rejected without replacing the last valid sample. Prediction
+    is disabled for that observation; a continued loss still reaches the same
+    maximum-gap reset, measured from the last accepted observation.
     Inter-frame displacement has a .025-radian measurement-noise allowance;
     differentiating noisy image angles without it spuriously resets fast motion.
     A target switch by k*72 degrees is removed only for motion fitting. The final
@@ -37,14 +40,23 @@ class PhaseTracker:
         self.samples = deque()
         self.latest_angle = None
         self.last_reset_reason = "initial"
+        self.reset_count = 0
+        self.prediction_diagnostics = {}
+        self.last_update_accepted = False
+        self.last_update_reason = 'initial'
+        self.rejected_observations = 0
 
     def reset(self, reason="manual"):
+        self.reset_count += 1
         self.samples.clear()
         self.latest_angle = None
         self.last_reset_reason = reason
+        self.last_update_accepted = False
+        self.last_update_reason = 'reset: '+reason
 
     def update(self, timestamp_s, angle_rad):
         """Add a measurement; return True iff it extends a valid history."""
+        self.last_update_accepted = False
         t, angle = float(timestamp_s), float(angle_rad)
         if not np.isfinite([t, angle]).all():
             self.reset("non-finite observation")
@@ -64,11 +76,16 @@ class PhaseTracker:
                 # extra physical angular speed. The separate sampling bound
                 # above still forbids ambiguous long-gap modulo continuation.
                 if abs(d) > self.max_speed*dt+self.angle_noise_tolerance:
-                    self.reset("implausible angular jump")
-                    continuing = False
+                    # Reject this observation rather than seed a new history
+                    # with a point that just failed the displacement gate.
+                    self.rejected_observations += 1
+                    self.last_update_reason = 'angular outlier rejected'
+                    return False
         phase = self.samples[-1][1] + d if self.samples else angle
         self.samples.append((t, phase))
         self.latest_angle = angle
+        self.last_update_accepted = True
+        self.last_update_reason = 'accepted' if continuing else 'accepted new history'
         while self.samples and t-self.samples[0][0] > self.history_s:
             self.samples.popleft()
         return continuing
@@ -87,12 +104,18 @@ class PhaseTracker:
             raise ValueError("prediction horizon must lie in [0, 1] seconds")
         if mode not in ("small", "big"):
             raise ValueError("mode must be small or big")
+        self.prediction_diagnostics = dict(reason='insufficient_samples', samples=len(self.samples),
+                                           span_s=0. if not self.samples else self.samples[-1][0]-self.samples[0][0])
+        if self.samples and not self.last_update_accepted:
+            self.prediction_diagnostics['reason'] = 'current_observation_rejected'
+            return None
         if len(self.samples) < 8:
             return None
         data = np.array(self.samples)
         t = data[:, 0] - data[0, 0]
         y = data[:, 1] - data[0, 1]
         if t[-1] < 0.3:
+            self.prediction_diagnostics['reason']='insufficient_span'
             return None
         slope = float(np.dot(t-t.mean(), y-y.mean()) / np.dot(t-t.mean(), t-t.mean()))
         direction = 1 if slope >= 0 else -1
@@ -100,9 +123,11 @@ class PhaseTracker:
             speed = direction * math.pi / 3
             fit = speed*t
             residual = float(np.sqrt(np.mean(((y-fit)-(y-fit).mean())**2)))
+            self.prediction_diagnostics.update(reason='small_fit_rejected', residual_rad=residual,slope_rad_s=slope)
             if abs(slope-speed) > 0.15 or residual > self.max_residual:
                 return None
             delta = speed*h
+            self.prediction_diagnostics['reason']='ready'
             return dict(angle_rad=self.latest_angle+delta, delta_rad=delta,
                         speed_rad_s=speed, residual_rad=residual,
                         samples=len(t), model="small", direction=direction)
@@ -111,20 +136,25 @@ class PhaseTracker:
         # switch caused visual loss. Short windows require an independent held-
         # out tail and agreement of two fits before they can authorize prediction.
         if len(t) < 30 or t[-1] < 1.5:
+            self.prediction_diagnostics['reason']='big_insufficient_history'
             return None
         model = _fit_big(t, direction*y)
+        self.prediction_diagnostics.update(reason='big_fit_residual',**model)
         if model["residual_rad"] > self.max_residual:
             return None
         validated_horizon = 1.0
         if t[-1] < 3.5:
             validated_horizon = .35
             if h > validated_horizon:
+                self.prediction_diagnostics['reason']='prediction_horizon_exceeded'
                 return None
             train = t <= t[-1]-.25
             if np.count_nonzero(train) < 15 or t[train][-1] < 1.0:
+                self.prediction_diagnostics['reason']='short_window_insufficient_train'
                 return None
             earlier = _fit_big(t[train], direction*y[train])
             if earlier["residual_rad"] > self.max_residual:
+                self.prediction_diagnostics['reason']='short_window_train_residual'
                 return None
             offset = float(np.mean(direction*y[train]-_big_angle(earlier, t[train])))
             validation = float(np.sqrt(np.mean((direction*y[~train]-offset-_big_angle(earlier, t[~train]))**2)))
@@ -132,6 +162,8 @@ class PhaseTracker:
             full_delta = float(_big_angle(model, now+.35)-_big_angle(model, now))
             earlier_delta = float(_big_angle(earlier, now+.35)-_big_angle(earlier, now))
             stability = abs(full_delta-earlier_delta)
+            self.prediction_diagnostics.update(reason='short_window_validation_rejected',
+                                              validation_rad=validation, stability_rad=stability)
             if validation > self.max_residual or stability > .03:
                 return None
             model["validation_holdout_rad"] = validation
@@ -140,6 +172,7 @@ class PhaseTracker:
         now = t[-1]
         delta = direction*((2.090-a)*h + a/w*(math.cos(w*now+phi)-math.cos(w*(now+h)+phi)))
         speed = direction*((2.090-a)+a*math.sin(w*now+phi))
+        self.prediction_diagnostics['reason']='ready'
         return dict(angle_rad=self.latest_angle+delta, delta_rad=delta,
                     speed_rad_s=speed, samples=len(t), model="big",
                     direction=direction, validated_horizon_s=validated_horizon, **model)
