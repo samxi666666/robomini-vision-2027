@@ -1,0 +1,4105 @@
+{
+  "generator": "make_complex_world.py",
+  "schema_version": 2,
+  "seed": 81,
+  "side": "blue",
+  "level": "nightmare",
+  "modified_for_training": true,
+  "competition_acceptance_world": false,
+  "source_world": "worlds/robomini.sdf",
+  "source_world_sha256": "3a79881e407b8dd48084756f52e43af80bd5539a0e364e4a757c03f17eb77c46",
+  "generated_world_sha256": "20e63fa7536d5f9d9ce0aa1616ceae44bd67b882f2f07a8c8af873d08053a21b",
+  "world_name": "robomini",
+  "original_rules_preserved": true,
+  "added_model_count": 19,
+  "actual_added_visual_count": 155,
+  "added_visual_count": 155,
+  "static_visuals_only": true,
+  "dynamic_obstacles": false,
+  "decoy_plate_objects": [
+    {
+      "name": "decoy_00",
+      "center_world_m": [
+        0.41519339758751694,
+        0.35,
+        0.6751622280084447
+      ],
+      "scale": 1.152864697990357,
+      "visual_names": [
+        "training_visual_decoy_00_plate",
+        "training_visual_decoy_00_lamp_0",
+        "training_visual_decoy_00_lamp_1",
+        "training_visual_decoy_00_lamp_2",
+        "training_visual_decoy_00_lamp_3"
+      ],
+      "actual_rune_target": false,
+      "intended_training_label": "background_decoy"
+    },
+    {
+      "name": "decoy_01",
+      "center_world_m": [
+        0.22469941253337244,
+        0.35,
+        0.936228100780735
+      ],
+      "scale": 1.0923533594186736,
+      "visual_names": [
+        "training_visual_decoy_01_plate",
+        "training_visual_decoy_01_lamp_0",
+        "training_visual_decoy_01_lamp_1",
+        "training_visual_decoy_01_lamp_2",
+        "training_visual_decoy_01_lamp_3"
+      ],
+      "actual_rune_target": false,
+      "intended_training_label": "background_decoy"
+    },
+    {
+      "name": "decoy_02",
+      "center_world_m": [
+        -0.509890371653073,
+        0.35,
+        0.41955570697374023
+      ],
+      "scale": 1.013779665628589,
+      "visual_names": [
+        "training_visual_decoy_02_plate",
+        "training_visual_decoy_02_lamp_0",
+        "training_visual_decoy_02_lamp_1",
+        "training_visual_decoy_02_lamp_2",
+        "training_visual_decoy_02_lamp_3"
+      ],
+      "actual_rune_target": false,
+      "intended_training_label": "background_decoy"
+    },
+    {
+      "name": "decoy_03",
+      "center_world_m": [
+        0.8925339693408633,
+        0.35,
+        1.2098339278538925
+      ],
+      "scale": 1.2367492833633404,
+      "visual_names": [
+        "training_visual_decoy_03_plate",
+        "training_visual_decoy_03_lamp_0",
+        "training_visual_decoy_03_lamp_1",
+        "training_visual_decoy_03_lamp_2",
+        "training_visual_decoy_03_lamp_3"
+      ],
+      "actual_rune_target": false,
+      "intended_training_label": "background_decoy"
+    },
+    {
+      "name": "decoy_04",
+      "center_world_m": [
+        -0.264535182697304,
+        0.35,
+        1.310028100192449
+      ],
+      "scale": 0.8795644830536653,
+      "visual_names": [
+        "training_visual_decoy_04_plate",
+        "training_visual_decoy_04_lamp_0",
+        "training_visual_decoy_04_lamp_1",
+        "training_visual_decoy_04_lamp_2",
+        "training_visual_decoy_04_lamp_3"
+      ],
+      "actual_rune_target": false,
+      "intended_training_label": "background_decoy"
+    },
+    {
+      "name": "decoy_05",
+      "center_world_m": [
+        -0.7671361453673551,
+        0.35,
+        0.981747640742509
+      ],
+      "scale": 1.094533698257668,
+      "visual_names": [
+        "training_visual_decoy_05_plate",
+        "training_visual_decoy_05_lamp_0",
+        "training_visual_decoy_05_lamp_1",
+        "training_visual_decoy_05_lamp_2",
+        "training_visual_decoy_05_lamp_3"
+      ],
+      "actual_rune_target": false,
+      "intended_training_label": "background_decoy"
+    },
+    {
+      "name": "decoy_06",
+      "center_world_m": [
+        0.08605316520384998,
+        0.35,
+        1.52660533987496
+      ],
+      "scale": 1.0272719774527852,
+      "visual_names": [
+        "training_visual_decoy_06_plate",
+        "training_visual_decoy_06_lamp_0",
+        "training_visual_decoy_06_lamp_1",
+        "training_visual_decoy_06_lamp_2",
+        "training_visual_decoy_06_lamp_3"
+      ],
+      "actual_rune_target": false,
+      "intended_training_label": "background_decoy"
+    }
+  ],
+  "added_light_count": 5,
+  "training_lights": [
+    {
+      "name": "training_visual_spot_00",
+      "position_m": [
+        -0.8038835712306779,
+        0.2,
+        1.5179661850750445
+      ],
+      "diffuse_rgb": [
+        0.6433865565136089,
+        0.8,
+        1.0
+      ]
+    },
+    {
+      "name": "training_visual_spot_01",
+      "position_m": [
+        -0.7202999690162186,
+        0.2,
+        1.4605087625279571
+      ],
+      "diffuse_rgb": [
+        1.0,
+        0.7394484756001118,
+        0.6608121458372166
+      ]
+    },
+    {
+      "name": "training_visual_spot_02",
+      "position_m": [
+        -0.910208267173475,
+        0.2,
+        1.1259476460340911
+      ],
+      "diffuse_rgb": [
+        0.672932453840104,
+        0.8,
+        1.0
+      ]
+    },
+    {
+      "name": "training_visual_spot_03",
+      "position_m": [
+        0.6275929990526624,
+        0.2,
+        0.8185337794986328
+      ],
+      "diffuse_rgb": [
+        1.0,
+        0.8499366839598859,
+        0.7707683064473787
+      ]
+    },
+    {
+      "name": "training_visual_spot_04",
+      "position_m": [
+        0.9349568572542231,
+        0.2,
+        1.310326835103237
+      ],
+      "diffuse_rgb": [
+        0.7907241112706129,
+        0.8,
+        1.0
+      ]
+    }
+  ],
+  "foreground_clear_x_m": [
+    -0.2,
+    0.2
+  ],
+  "ambient_rgb": [
+    0.2596264863660352,
+    0.2516545230336014,
+    0.2699357951273171
+  ],
+  "lights": [
+    {
+      "name": "sun",
+      "original": [
+        0.92,
+        0.92,
+        0.92,
+        1.0
+      ],
+      "diffuse_rgba": [
+        0.5891374783773226,
+        0.5891374783773226,
+        0.5891374783773226,
+        1.0
+      ]
+    },
+    {
+      "name": "fill",
+      "original": [
+        0.35,
+        0.36,
+        0.42,
+        1.0
+      ],
+      "diffuse_rgba": [
+        0.18347817670796737,
+        0.18872041032819503,
+        0.22017381204956085,
+        1.0
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "name": "training_visual_backdrop",
+      "kind": "box",
+      "position_m": [
+        0.0,
+        0.45,
+        0.95
+      ],
+      "dimensions_m": [
+        2.2,
+        0.015,
+        1.9
+      ],
+      "rotation_rpy_rad": [
+        0,
+        0,
+        0
+      ],
+      "color_rgb": [
+        0.3223761655080991,
+        0.30131388526585046,
+        0.3431883303270675
+      ],
+      "collision": false
+    },
+    {
+      "name": "training_visual_bar_00",
+      "kind": "box",
+      "position_m": [
+        -0.15514402164699403,
+        0.425,
+        1.3581157875148135
+      ],
+      "dimensions_m": [
+        0.16011663636789314,
+        0.012,
+        0.01159810531500647
+      ],
+      "rotation_rpy_rad": [
+        0.0,
+        -0.9877146055425271,
+        0.0
+      ],
+      "color_rgb": [
+        0.0,
+        0.25721984981146395,
+        0.9818280376525961
+      ],
+      "collision": false
+    },
+    {
+      "name": "training_visual_bar_01",
+      "kind": "box",
+      "position_m": [
+        -0.2616479382320121,
+        0.425,
+        0.5013305571376249
+      ],
+      "dimensions_m": [
+        0.16590983669363513,
+        0.012,
+        0.017952369054599605
+      ],
+      "rotation_rpy_rad": [
+        0.0,
+        -1.2315282261821936,
+        0.0
+      ],
+      "color_rgb": [
+        0.0,
+        0.22234309774370198,
+        0.9739587013998382
+      ],
+      "collision": false
+    },
+    {
+      "name": "training_visual_bar_02",
+      "kind": "box",
+      "position_m": [
+        -0.22641097748481231,
+        0.425,
+        0.8083710265554551
+      ],
+      "dimensions_m": [
+        0.11202683830168039,
+        0.012,
+        0.014016986997619664
+      ],
+      "rotation_rpy_rad": [
+        0.0,
+        1.1559741902209881,
+        0.0
+      ],
+      "color_rgb": [
+        0.0,
+        0.26179760589178525,
+        0.8736051634629081
+      ],
+      "collision": false
+    },
+    {
+      "name": "training_visual_bar_03",
+      "kind": "box",
+      "position_m": [
+        0.3102765308952057,
+        0.425,
+        1.3641782177115618
+      ],
+      "dimensions_m": [
+        0.14054962278728528,
+        0.012,
+        0.009883892219279726
+      ],
+      "rotation_rpy_rad": [
+        0.0,
+        -0.43691235375033055,
+        0.0
+      ],
+      "color_rgb": [
+        0.0,
+        0.26524570227088584,
+        0.9755511842992435
+      ],
+      "collision": false
+    },
+    {
+      "name": "training_visual_bar_04",
+      "kind": "box",
+      "position_m": [
+        0.5626534391322803,
+        0.425,
+        0.6136203858566494
+      ],
+      "dimensions_m": [
+        0.10508652343849882,
+        0.012,
+        0.017807410220252548
+      ],
+      "rotation_rpy_rad": [
+        0.0,
+        -1.1590484540403605,
+        0.0
+      ],
+      "color_rgb": [
+        0.0,
+        0.21381497268969737,
+        1.0
+      ],
+      "collision": false
+    },
+    {
+      "name": "training_visual_bar_05",
+      "kind": "box",
+      "position_m": [
+        0.047273999241777,
+        0.425,
+        0.5022617752011925
+      ],
+      "dimensions_m": [
+        0.1566310159310003,
+        0.012,
+        0.009137707205154026
+      ],
+      "rotation_rpy_rad": [
+        0.0,
+        1.0121207605408402,
+        0.0
+      ],
+      "color_rgb": [
+        0.0,
+        0.21804913265772458,
+        0.9749008044976457
+      ],
+      "collision": false
+    },
+    {
+      "name": "training_visual_bar_06",
+      "kind": "box",
+      "position_m": [
+        0.5398886640908142,
+        0.425,
+        0.8526363191972246
+      ],
+      "dimensions_m": [
+        0.08556947980229707,
+        0.012,
+        0.009240044331105979
+      ],
+      "rotation_rpy_rad": [
+        0.0,
+        -1.170779345089074,
+        0.0
+      ],
+      "color_rgb": [
+        0.0,
+        0.2710207266927094,
+        0.9280204500651584
+      ],
+      "collision": false
+    },
+    {
+      "name": "training_visual_bar_07",
+      "kind": "box",
+      "position_m": [
+        0.2562779023850925,
+        0.425,
+        0.7710976228312492
+      ],
+      "dimensions_m": [
+        0.11909625850816677,
+        0.012,
+        0.01249867903863866
+      ],
+      "rotation_rpy_rad": [
+        0.0,
+        -0.6165513465655704,
+        0.0
+      ],
+      "color_rgb": [
+        0.0,
+        0.259513768936692,
+        0.9411634240598423
+      ],
+      "collision": false
+    },
+    {
+      "name": "training_visual_bar_08",
+      "kind": "box",
+      "position_m": [
+        0.6162449520715257,
+        0.425,
+        1.331725918208084
+      ],
+      "dimensions_m": [
+        0.12704526014603817,
+        0.012,
+        0.017944177321297577
+      ],
+      "rotation_rpy_rad": [
+        0.0,
+        -0.2777850560572357,
+        0.0
+      ],
+      "color_rgb": [
+        0.0,
+        0.25135078473174566,
+        0.9627865569844642
+      ],
+      "collision": false
+    },
+    {
+      "name": "training_visual_bar_09",
+      "kind": "box",
+      "position_m": [
+        -0.38249942961168076,
+        0.425,
+        1.1743009372357256
+      ],
+      "dimensions_m": [
+        0.10286173654544284,
+        0.012,
+        0.016106120571651165
+      ],
+      "rotation_rpy_rad": [
+        0.0,
+        -0.9524474724415768,
+        0.0
+      ],
+      "color_rgb": [
+        0.0,
+        0.2746689866727664,
+        0.9197002477444413
+      ],
+      "collision": false
+    },
+    {
+      "name": "training_visual_clutter_00",
+      "kind": "box",
+      "position_m": [
+        -0.36374696930791384,
+        0.395,
+        1.1856342561323314
+      ],
+      "dimensions_m": [
+        0.14466471009477094,
+        0.025,
+        0.11403880819389423
+      ],
+      "rotation_rpy_rad": [
+        0,
+        0,
+        0
+      ],
+      "color_rgb": [
+        0.658871483237422,
+        0.16357991402671931,
+        0.3749499459599081
+      ],
+      "collision": false
+    },
+    {
+      "name": "training_visual_clutter_01",
+      "kind": "sphere",
+      "position_m": [
+        -0.5151194798174666,
+        0.395,
+        1.0957104521118968
+      ],
+      "dimensions_m": [
+        0.05780851175286556
+      ],
+      "rotation_rpy_rad": [
+        0,
+        0,
+        0
+      ],
+      "color_rgb": [
+        0.36556389435232955,
+        0.24337972709297,
+        0.27658976354041165
+      ],
+      "collision": false
+    },
+    {
+      "name": "training_visual_clutter_02",
+      "kind": "sphere",
+      "position_m": [
+        -0.4995791492925771,
+        0.395,
+        1.4367492908622168
+      ],
+      "dimensions_m": [
+        0.04458118213375711
+      ],
+      "rotation_rpy_rad": [
+        0,
+        0,
+        0
+      ],
+      "color_rgb": [
+        0.5639190689218243,
+        0.641121863040593,
+        0.7406056068273776
+      ],
+      "collision": false
+    },
+    {
+      "name": "training_visual_clutter_03",
+      "kind": "cylinder",
+      "position_m": [
+        0.6027009654055812,
+        0.395,
+        0.4713457006867323
+      ],
+      "dimensions_m": [
+        0.032069601826313174,
+        0.1847202048127624
+      ],
+      "rotation_rpy_rad": [
+        0,
+        0,
+        0
+      ],
+      "color_rgb": [
+        0.6027880277005583,
+        0.45602857203339703,
+        0.11344235215300594
+      ],
+      "collision": false
+    },
+    {
+      "name": "training_visual_clutter_04",
+      "kind": "sphere",
+      "position_m": [
+        -0.0970686094406008,
+        0.395,
+        0.8587986075326355
+      ],
+      "dimensions_m": [
+        0.06687158359768214
+      ],
+      "rotation_rpy_rad": [
+        0,
+        0,
+        0
+      ],
+      "color_rgb": [
+        0.2521824938476261,
+        0.8314741351718111,
+        0.1554492283385287
+      ],
+      "collision": false
+    },
+    {
+      "name": "training_visual_occluder_00",
+      "kind": "box",
+      "position_m": [
+        0.3057657979001166,
+        -0.35,
+        0.9295931417055695
+      ],
+      "dimensions_m": [
+        0.01664329429878819,
+        0.018,
+        0.40633309461673434
+      ],
+      "rotation_rpy_rad": [
+        0,
+        0,
+        0
+      ],
+      "color_rgb": [
+        0.25322359749820433,
+        0.25322359749820433,
+        0.25322359749820433
+      ],
+      "collision": false
+    },
+    {
+      "name": "training_visual_occluder_01",
+      "kind": "box",
+      "position_m": [
+        -0.3256292061534992,
+        -0.35,
+        1.083788812585985
+      ],
+      "dimensions_m": [
+        0.02179734757561808,
+        0.018,
+        0.431412426113816
+      ],
+      "rotation_rpy_rad": [
+        0,
+        0,
+        0
+      ],
+      "color_rgb": [
+        0.1831718154851179,
+        0.1831718154851179,
+        0.1831718154851179
+      ],
+      "collision": false
+    },
+    {
+      "name": "training_visual_wall_0_0",
+      "kind": "box",
+      "position_m": [
+        -0.8574999999999999,
+        0.437,
+        0.254
+      ],
+      "dimensions_m": [
+        0.24009999999999998,
+        0.006,
+        0.34103999999999995
+      ],
+      "rotation_rpy_rad": [
+        0,
+        0,
+        0
+      ],
+      "color_rgb": [
+        0.07284090284018063,
+        0.06815154726409771,
+        0.06810242791754509
+      ],
+      "collision": false
+    },
+    {
+      "name": "training_visual_wall_0_1",
+      "kind": "box",
+      "position_m": [
+        -0.6125,
+        0.437,
+        0.254
+      ],
+      "dimensions_m": [
+        0.24009999999999998,
+        0.006,
+        0.34103999999999995
+      ],
+      "rotation_rpy_rad": [
+        0,
+        0,
+        0
+      ],
+      "color_rgb": [
+        0.74382202518576,
+        0.8993221977180239,
+        0.819792576994941
+      ],
+      "collision": false
+    },
+    {
+      "name": "training_visual_wall_0_2",
+      "kind": "box",
+      "position_m": [
+        -0.36749999999999994,
+        0.437,
+        0.254
+      ],
+      "dimensions_m": [
+        0.24009999999999998,
+        0.006,
+        0.34103999999999995
+      ],
+      "rotation_rpy_rad": [
+        0,
+        0,
+        0
+      ],
+      "color_rgb": [
+        0.07284090284018063,
+        0.06815154726409771,
+        0.06810242791754509
+      ],
+      "collision": false
+    },
+    {
+      "name": "training_visual_wall_0_3",
+      "kind": "box",
+      "position_m": [
+        -0.12250000000000005,
+        0.437,
+        0.254
+      ],
+      "dimensions_m": [
+        0.24009999999999998,
+        0.006,
+        0.34103999999999995
+      ],
+      "rotation_rpy_rad": [
+        0,
+        0,
+        0
+      ],
+      "color_rgb": [
+        0.74382202518576,
+        0.8993221977180239,
+        0.819792576994941
+      ],
+      "collision": false
+    },
+    {
+      "name": "training_visual_wall_0_4",
+      "kind": "box",
+      "position_m": [
+        0.12250000000000005,
+        0.437,
+        0.254
+      ],
+      "dimensions_m": [
+        0.24009999999999998,
+        0.006,
+        0.34103999999999995
+      ],
+      "rotation_rpy_rad": [
+        0,
+        0,
+        0
+      ],
+      "color_rgb": [
+        0.07284090284018063,
+        0.06815154726409771,
+        0.06810242791754509
+      ],
+      "collision": false
+    },
+    {
+      "name": "training_visual_wall_0_5",
+      "kind": "box",
+      "position_m": [
+        0.36749999999999994,
+        0.437,
+        0.254
+      ],
+      "dimensions_m": [
+        0.24009999999999998,
+        0.006,
+        0.34103999999999995
+      ],
+      "rotation_rpy_rad": [
+        0,
+        0,
+        0
+      ],
+      "color_rgb": [
+        0.74382202518576,
+        0.8993221977180239,
+        0.819792576994941
+      ],
+      "collision": false
+    },
+    {
+      "name": "training_visual_wall_0_6",
+      "kind": "box",
+      "position_m": [
+        0.6125,
+        0.437,
+        0.254
+      ],
+      "dimensions_m": [
+        0.24009999999999998,
+        0.006,
+        0.34103999999999995
+      ],
+      "rotation_rpy_rad": [
+        0,
+        0,
+        0
+      ],
+      "color_rgb": [
+        0.07284090284018063,
+        0.06815154726409771,
+        0.06810242791754509
+      ],
+      "collision": false
+    },
+    {
+      "name": "training_visual_wall_0_7",
+      "kind": "box",
+      "position_m": [
+        0.8574999999999999,
+        0.437,
+        0.254
+      ],
+      "dimensions_m": [
+        0.24009999999999998,
+        0.006,
+        0.34103999999999995
+      ],
+      "rotation_rpy_rad": [
+        0,
+        0,
+        0
+      ],
+      "color_rgb": [
+        0.74382202518576,
+        0.8993221977180239,
+        0.819792576994941
+      ],
+      "collision": false
+    },
+    {
+      "name": "training_visual_wall_1_0",
+      "kind": "box",
+      "position_m": [
+        -0.8574999999999999,
+        0.437,
+        0.602
+      ],
+      "dimensions_m": [
+        0.24009999999999998,
+        0.006,
+        0.34103999999999995
+      ],
+      "rotation_rpy_rad": [
+        0,
+        0,
+        0
+      ],
+      "color_rgb": [
+        0.74382202518576,
+        0.8993221977180239,
+        0.819792576994941
+      ],
+      "collision": false
+    },
+    {
+      "name": "training_visual_wall_1_1",
+      "kind": "box",
+      "position_m": [
+        -0.6125,
+        0.437,
+        0.602
+      ],
+      "dimensions_m": [
+        0.24009999999999998,
+        0.006,
+        0.34103999999999995
+      ],
+      "rotation_rpy_rad": [
+        0,
+        0,
+        0
+      ],
+      "color_rgb": [
+        0.07284090284018063,
+        0.06815154726409771,
+        0.06810242791754509
+      ],
+      "collision": false
+    },
+    {
+      "name": "training_visual_wall_1_2",
+      "kind": "box",
+      "position_m": [
+        -0.36749999999999994,
+        0.437,
+        0.602
+      ],
+      "dimensions_m": [
+        0.24009999999999998,
+        0.006,
+        0.34103999999999995
+      ],
+      "rotation_rpy_rad": [
+        0,
+        0,
+        0
+      ],
+      "color_rgb": [
+        0.74382202518576,
+        0.8993221977180239,
+        0.819792576994941
+      ],
+      "collision": false
+    },
+    {
+      "name": "training_visual_wall_1_3",
+      "kind": "box",
+      "position_m": [
+        -0.12250000000000005,
+        0.437,
+        0.602
+      ],
+      "dimensions_m": [
+        0.24009999999999998,
+        0.006,
+        0.34103999999999995
+      ],
+      "rotation_rpy_rad": [
+        0,
+        0,
+        0
+      ],
+      "color_rgb": [
+        0.07284090284018063,
+        0.06815154726409771,
+        0.06810242791754509
+      ],
+      "collision": false
+    },
+    {
+      "name": "training_visual_wall_1_4",
+      "kind": "box",
+      "position_m": [
+        0.12250000000000005,
+        0.437,
+        0.602
+      ],
+      "dimensions_m": [
+        0.24009999999999998,
+        0.006,
+        0.34103999999999995
+      ],
+      "rotation_rpy_rad": [
+        0,
+        0,
+        0
+      ],
+      "color_rgb": [
+        0.74382202518576,
+        0.8993221977180239,
+        0.819792576994941
+      ],
+      "collision": false
+    },
+    {
+      "name": "training_visual_wall_1_5",
+      "kind": "box",
+      "position_m": [
+        0.36749999999999994,
+        0.437,
+        0.602
+      ],
+      "dimensions_m": [
+        0.24009999999999998,
+        0.006,
+        0.34103999999999995
+      ],
+      "rotation_rpy_rad": [
+        0,
+        0,
+        0
+      ],
+      "color_rgb": [
+        0.07284090284018063,
+        0.06815154726409771,
+        0.06810242791754509
+      ],
+      "collision": false
+    },
+    {
+      "name": "training_visual_wall_1_6",
+      "kind": "box",
+      "position_m": [
+        0.6125,
+        0.437,
+        0.602
+      ],
+      "dimensions_m": [
+        0.24009999999999998,
+        0.006,
+        0.34103999999999995
+      ],
+      "rotation_rpy_rad": [
+        0,
+        0,
+        0
+      ],
+      "color_rgb": [
+        0.74382202518576,
+        0.8993221977180239,
+        0.819792576994941
+      ],
+      "collision": false
+    },
+    {
+      "name": "training_visual_wall_1_7",
+      "kind": "box",
+      "position_m": [
+        0.8574999999999999,
+        0.437,
+        0.602
+      ],
+      "dimensions_m": [
+        0.24009999999999998,
+        0.006,
+        0.34103999999999995
+      ],
+      "rotation_rpy_rad": [
+        0,
+        0,
+        0
+      ],
+      "color_rgb": [
+        0.07284090284018063,
+        0.06815154726409771,
+        0.06810242791754509
+      ],
+      "collision": false
+    },
+    {
+      "name": "training_visual_wall_2_0",
+      "kind": "box",
+      "position_m": [
+        -0.8574999999999999,
+        0.437,
+        0.9499999999999998
+      ],
+      "dimensions_m": [
+        0.24009999999999998,
+        0.006,
+        0.34103999999999995
+      ],
+      "rotation_rpy_rad": [
+        0,
+        0,
+        0
+      ],
+      "color_rgb": [
+        0.07284090284018063,
+        0.06815154726409771,
+        0.06810242791754509
+      ],
+      "collision": false
+    },
+    {
+      "name": "training_visual_wall_2_1",
+      "kind": "box",
+      "position_m": [
+        -0.6125,
+        0.437,
+        0.9499999999999998
+      ],
+      "dimensions_m": [
+        0.24009999999999998,
+        0.006,
+        0.34103999999999995
+      ],
+      "rotation_rpy_rad": [
+        0,
+        0,
+        0
+      ],
+      "color_rgb": [
+        0.74382202518576,
+        0.8993221977180239,
+        0.819792576994941
+      ],
+      "collision": false
+    },
+    {
+      "name": "training_visual_wall_2_2",
+      "kind": "box",
+      "position_m": [
+        -0.36749999999999994,
+        0.437,
+        0.9499999999999998
+      ],
+      "dimensions_m": [
+        0.24009999999999998,
+        0.006,
+        0.34103999999999995
+      ],
+      "rotation_rpy_rad": [
+        0,
+        0,
+        0
+      ],
+      "color_rgb": [
+        0.07284090284018063,
+        0.06815154726409771,
+        0.06810242791754509
+      ],
+      "collision": false
+    },
+    {
+      "name": "training_visual_wall_2_3",
+      "kind": "box",
+      "position_m": [
+        -0.12250000000000005,
+        0.437,
+        0.9499999999999998
+      ],
+      "dimensions_m": [
+        0.24009999999999998,
+        0.006,
+        0.34103999999999995
+      ],
+      "rotation_rpy_rad": [
+        0,
+        0,
+        0
+      ],
+      "color_rgb": [
+        0.74382202518576,
+        0.8993221977180239,
+        0.819792576994941
+      ],
+      "collision": false
+    },
+    {
+      "name": "training_visual_wall_2_4",
+      "kind": "box",
+      "position_m": [
+        0.12250000000000005,
+        0.437,
+        0.9499999999999998
+      ],
+      "dimensions_m": [
+        0.24009999999999998,
+        0.006,
+        0.34103999999999995
+      ],
+      "rotation_rpy_rad": [
+        0,
+        0,
+        0
+      ],
+      "color_rgb": [
+        0.07284090284018063,
+        0.06815154726409771,
+        0.06810242791754509
+      ],
+      "collision": false
+    },
+    {
+      "name": "training_visual_wall_2_5",
+      "kind": "box",
+      "position_m": [
+        0.36749999999999994,
+        0.437,
+        0.9499999999999998
+      ],
+      "dimensions_m": [
+        0.24009999999999998,
+        0.006,
+        0.34103999999999995
+      ],
+      "rotation_rpy_rad": [
+        0,
+        0,
+        0
+      ],
+      "color_rgb": [
+        0.74382202518576,
+        0.8993221977180239,
+        0.819792576994941
+      ],
+      "collision": false
+    },
+    {
+      "name": "training_visual_wall_2_6",
+      "kind": "box",
+      "position_m": [
+        0.6125,
+        0.437,
+        0.9499999999999998
+      ],
+      "dimensions_m": [
+        0.24009999999999998,
+        0.006,
+        0.34103999999999995
+      ],
+      "rotation_rpy_rad": [
+        0,
+        0,
+        0
+      ],
+      "color_rgb": [
+        0.07284090284018063,
+        0.06815154726409771,
+        0.06810242791754509
+      ],
+      "collision": false
+    },
+    {
+      "name": "training_visual_wall_2_7",
+      "kind": "box",
+      "position_m": [
+        0.8574999999999999,
+        0.437,
+        0.9499999999999998
+      ],
+      "dimensions_m": [
+        0.24009999999999998,
+        0.006,
+        0.34103999999999995
+      ],
+      "rotation_rpy_rad": [
+        0,
+        0,
+        0
+      ],
+      "color_rgb": [
+        0.74382202518576,
+        0.8993221977180239,
+        0.819792576994941
+      ],
+      "collision": false
+    },
+    {
+      "name": "training_visual_wall_3_0",
+      "kind": "box",
+      "position_m": [
+        -0.8574999999999999,
+        0.437,
+        1.298
+      ],
+      "dimensions_m": [
+        0.24009999999999998,
+        0.006,
+        0.34103999999999995
+      ],
+      "rotation_rpy_rad": [
+        0,
+        0,
+        0
+      ],
+      "color_rgb": [
+        0.74382202518576,
+        0.8993221977180239,
+        0.819792576994941
+      ],
+      "collision": false
+    },
+    {
+      "name": "training_visual_wall_3_1",
+      "kind": "box",
+      "position_m": [
+        -0.6125,
+        0.437,
+        1.298
+      ],
+      "dimensions_m": [
+        0.24009999999999998,
+        0.006,
+        0.34103999999999995
+      ],
+      "rotation_rpy_rad": [
+        0,
+        0,
+        0
+      ],
+      "color_rgb": [
+        0.07284090284018063,
+        0.06815154726409771,
+        0.06810242791754509
+      ],
+      "collision": false
+    },
+    {
+      "name": "training_visual_wall_3_2",
+      "kind": "box",
+      "position_m": [
+        -0.36749999999999994,
+        0.437,
+        1.298
+      ],
+      "dimensions_m": [
+        0.24009999999999998,
+        0.006,
+        0.34103999999999995
+      ],
+      "rotation_rpy_rad": [
+        0,
+        0,
+        0
+      ],
+      "color_rgb": [
+        0.74382202518576,
+        0.8993221977180239,
+        0.819792576994941
+      ],
+      "collision": false
+    },
+    {
+      "name": "training_visual_wall_3_3",
+      "kind": "box",
+      "position_m": [
+        -0.12250000000000005,
+        0.437,
+        1.298
+      ],
+      "dimensions_m": [
+        0.24009999999999998,
+        0.006,
+        0.34103999999999995
+      ],
+      "rotation_rpy_rad": [
+        0,
+        0,
+        0
+      ],
+      "color_rgb": [
+        0.07284090284018063,
+        0.06815154726409771,
+        0.06810242791754509
+      ],
+      "collision": false
+    },
+    {
+      "name": "training_visual_wall_3_4",
+      "kind": "box",
+      "position_m": [
+        0.12250000000000005,
+        0.437,
+        1.298
+      ],
+      "dimensions_m": [
+        0.24009999999999998,
+        0.006,
+        0.34103999999999995
+      ],
+      "rotation_rpy_rad": [
+        0,
+        0,
+        0
+      ],
+      "color_rgb": [
+        0.74382202518576,
+        0.8993221977180239,
+        0.819792576994941
+      ],
+      "collision": false
+    },
+    {
+      "name": "training_visual_wall_3_5",
+      "kind": "box",
+      "position_m": [
+        0.36749999999999994,
+        0.437,
+        1.298
+      ],
+      "dimensions_m": [
+        0.24009999999999998,
+        0.006,
+        0.34103999999999995
+      ],
+      "rotation_rpy_rad": [
+        0,
+        0,
+        0
+      ],
+      "color_rgb": [
+        0.07284090284018063,
+        0.06815154726409771,
+        0.06810242791754509
+      ],
+      "collision": false
+    },
+    {
+      "name": "training_visual_wall_3_6",
+      "kind": "box",
+      "position_m": [
+        0.6125,
+        0.437,
+        1.298
+      ],
+      "dimensions_m": [
+        0.24009999999999998,
+        0.006,
+        0.34103999999999995
+      ],
+      "rotation_rpy_rad": [
+        0,
+        0,
+        0
+      ],
+      "color_rgb": [
+        0.74382202518576,
+        0.8993221977180239,
+        0.819792576994941
+      ],
+      "collision": false
+    },
+    {
+      "name": "training_visual_wall_3_7",
+      "kind": "box",
+      "position_m": [
+        0.8574999999999999,
+        0.437,
+        1.298
+      ],
+      "dimensions_m": [
+        0.24009999999999998,
+        0.006,
+        0.34103999999999995
+      ],
+      "rotation_rpy_rad": [
+        0,
+        0,
+        0
+      ],
+      "color_rgb": [
+        0.07284090284018063,
+        0.06815154726409771,
+        0.06810242791754509
+      ],
+      "collision": false
+    },
+    {
+      "name": "training_visual_wall_4_0",
+      "kind": "box",
+      "position_m": [
+        -0.8574999999999999,
+        0.437,
+        1.6460000000000001
+      ],
+      "dimensions_m": [
+        0.24009999999999998,
+        0.006,
+        0.34103999999999995
+      ],
+      "rotation_rpy_rad": [
+        0,
+        0,
+        0
+      ],
+      "color_rgb": [
+        0.07284090284018063,
+        0.06815154726409771,
+        0.06810242791754509
+      ],
+      "collision": false
+    },
+    {
+      "name": "training_visual_wall_4_1",
+      "kind": "box",
+      "position_m": [
+        -0.6125,
+        0.437,
+        1.6460000000000001
+      ],
+      "dimensions_m": [
+        0.24009999999999998,
+        0.006,
+        0.34103999999999995
+      ],
+      "rotation_rpy_rad": [
+        0,
+        0,
+        0
+      ],
+      "color_rgb": [
+        0.74382202518576,
+        0.8993221977180239,
+        0.819792576994941
+      ],
+      "collision": false
+    },
+    {
+      "name": "training_visual_wall_4_2",
+      "kind": "box",
+      "position_m": [
+        -0.36749999999999994,
+        0.437,
+        1.6460000000000001
+      ],
+      "dimensions_m": [
+        0.24009999999999998,
+        0.006,
+        0.34103999999999995
+      ],
+      "rotation_rpy_rad": [
+        0,
+        0,
+        0
+      ],
+      "color_rgb": [
+        0.07284090284018063,
+        0.06815154726409771,
+        0.06810242791754509
+      ],
+      "collision": false
+    },
+    {
+      "name": "training_visual_wall_4_3",
+      "kind": "box",
+      "position_m": [
+        -0.12250000000000005,
+        0.437,
+        1.6460000000000001
+      ],
+      "dimensions_m": [
+        0.24009999999999998,
+        0.006,
+        0.34103999999999995
+      ],
+      "rotation_rpy_rad": [
+        0,
+        0,
+        0
+      ],
+      "color_rgb": [
+        0.74382202518576,
+        0.8993221977180239,
+        0.819792576994941
+      ],
+      "collision": false
+    },
+    {
+      "name": "training_visual_wall_4_4",
+      "kind": "box",
+      "position_m": [
+        0.12250000000000005,
+        0.437,
+        1.6460000000000001
+      ],
+      "dimensions_m": [
+        0.24009999999999998,
+        0.006,
+        0.34103999999999995
+      ],
+      "rotation_rpy_rad": [
+        0,
+        0,
+        0
+      ],
+      "color_rgb": [
+        0.07284090284018063,
+        0.06815154726409771,
+        0.06810242791754509
+      ],
+      "collision": false
+    },
+    {
+      "name": "training_visual_wall_4_5",
+      "kind": "box",
+      "position_m": [
+        0.36749999999999994,
+        0.437,
+        1.6460000000000001
+      ],
+      "dimensions_m": [
+        0.24009999999999998,
+        0.006,
+        0.34103999999999995
+      ],
+      "rotation_rpy_rad": [
+        0,
+        0,
+        0
+      ],
+      "color_rgb": [
+        0.74382202518576,
+        0.8993221977180239,
+        0.819792576994941
+      ],
+      "collision": false
+    },
+    {
+      "name": "training_visual_wall_4_6",
+      "kind": "box",
+      "position_m": [
+        0.6125,
+        0.437,
+        1.6460000000000001
+      ],
+      "dimensions_m": [
+        0.24009999999999998,
+        0.006,
+        0.34103999999999995
+      ],
+      "rotation_rpy_rad": [
+        0,
+        0,
+        0
+      ],
+      "color_rgb": [
+        0.07284090284018063,
+        0.06815154726409771,
+        0.06810242791754509
+      ],
+      "collision": false
+    },
+    {
+      "name": "training_visual_wall_4_7",
+      "kind": "box",
+      "position_m": [
+        0.8574999999999999,
+        0.437,
+        1.6460000000000001
+      ],
+      "dimensions_m": [
+        0.24009999999999998,
+        0.006,
+        0.34103999999999995
+      ],
+      "rotation_rpy_rad": [
+        0,
+        0,
+        0
+      ],
+      "color_rgb": [
+        0.74382202518576,
+        0.8993221977180239,
+        0.819792576994941
+      ],
+      "collision": false
+    },
+    {
+      "name": "training_visual_dense_bar_00",
+      "kind": "box",
+      "position_m": [
+        -0.8926241018642802,
+        0.395,
+        0.588962097921679
+      ],
+      "dimensions_m": [
+        0.20324354796724192,
+        0.01,
+        0.011232039747296432
+      ],
+      "rotation_rpy_rad": [
+        0.0,
+        -0.484919908522603,
+        0.0
+      ],
+      "color_rgb": [
+        0.2921384726093917,
+        0.45619653978824115,
+        0.49024248440127116
+      ],
+      "collision": false
+    },
+    {
+      "name": "training_visual_dense_bar_01",
+      "kind": "box",
+      "position_m": [
+        -0.01747142152266501,
+        0.395,
+        0.6858704798675985
+      ],
+      "dimensions_m": [
+        0.19671541056857517,
+        0.01,
+        0.02236910921252672
+      ],
+      "rotation_rpy_rad": [
+        0.0,
+        0.8597044549194379,
+        0.0
+      ],
+      "color_rgb": [
+        0.0,
+        0.25,
+        1.0
+      ],
+      "collision": false
+    },
+    {
+      "name": "training_visual_dense_bar_02",
+      "kind": "box",
+      "position_m": [
+        -0.7642862782042674,
+        0.395,
+        1.208442580811687
+      ],
+      "dimensions_m": [
+        0.2267560455240652,
+        0.01,
+        0.011549352706287519
+      ],
+      "rotation_rpy_rad": [
+        0.0,
+        -1.4082485427369036,
+        0.0
+      ],
+      "color_rgb": [
+        0.0,
+        0.25,
+        1.0
+      ],
+      "collision": false
+    },
+    {
+      "name": "training_visual_dense_bar_03",
+      "kind": "box",
+      "position_m": [
+        0.7430410243869419,
+        0.395,
+        0.12080095997906164
+      ],
+      "dimensions_m": [
+        0.0900283145713079,
+        0.01,
+        0.011352017858918807
+      ],
+      "rotation_rpy_rad": [
+        0.0,
+        0.2855420661692998,
+        0.0
+      ],
+      "color_rgb": [
+        0.35442898231858355,
+        0.17853790531940672,
+        0.44201090689694467
+      ],
+      "collision": false
+    },
+    {
+      "name": "training_visual_dense_bar_04",
+      "kind": "box",
+      "position_m": [
+        0.42922251787876764,
+        0.395,
+        1.334373495245905
+      ],
+      "dimensions_m": [
+        0.3417654911239573,
+        0.01,
+        0.018594941053406415
+      ],
+      "rotation_rpy_rad": [
+        0.0,
+        2.2602234257989506,
+        0.0
+      ],
+      "color_rgb": [
+        0.0,
+        0.25,
+        1.0
+      ],
+      "collision": false
+    },
+    {
+      "name": "training_visual_dense_bar_05",
+      "kind": "box",
+      "position_m": [
+        -0.7402241171148154,
+        0.395,
+        0.769859313116609
+      ],
+      "dimensions_m": [
+        0.42840035320934544,
+        0.01,
+        0.02226770578043307
+      ],
+      "rotation_rpy_rad": [
+        0.0,
+        -0.6099078467151564,
+        0.0
+      ],
+      "color_rgb": [
+        0.0,
+        0.25,
+        1.0
+      ],
+      "collision": false
+    },
+    {
+      "name": "training_visual_dense_bar_06",
+      "kind": "box",
+      "position_m": [
+        -0.7905042506346553,
+        0.395,
+        1.423848822569005
+      ],
+      "dimensions_m": [
+        0.24986656146426867,
+        0.01,
+        0.025138813445296154
+      ],
+      "rotation_rpy_rad": [
+        0.0,
+        2.593829162071896,
+        0.0
+      ],
+      "color_rgb": [
+        0.38566643114437893,
+        0.876579093102594,
+        0.22183225316792765
+      ],
+      "collision": false
+    },
+    {
+      "name": "training_visual_dense_bar_07",
+      "kind": "box",
+      "position_m": [
+        0.29138442782860907,
+        0.395,
+        0.586654643007114
+      ],
+      "dimensions_m": [
+        0.28339871046001075,
+        0.01,
+        0.01321297802928864
+      ],
+      "rotation_rpy_rad": [
+        0.0,
+        2.030994965112537,
+        0.0
+      ],
+      "color_rgb": [
+        0.0,
+        0.25,
+        1.0
+      ],
+      "collision": false
+    },
+    {
+      "name": "training_visual_dense_bar_08",
+      "kind": "box",
+      "position_m": [
+        -0.9275945523614235,
+        0.395,
+        1.0116057713498676
+      ],
+      "dimensions_m": [
+        0.41148212534413803,
+        0.01,
+        0.02923101306653747
+      ],
+      "rotation_rpy_rad": [
+        0.0,
+        -0.650625905417693,
+        0.0
+      ],
+      "color_rgb": [
+        0.0,
+        0.25,
+        1.0
+      ],
+      "collision": false
+    },
+    {
+      "name": "training_visual_dense_bar_09",
+      "kind": "box",
+      "position_m": [
+        0.9412088724630052,
+        0.395,
+        1.406651183189887
+      ],
+      "dimensions_m": [
+        0.47622073390072894,
+        0.01,
+        0.021238680001142436
+      ],
+      "rotation_rpy_rad": [
+        0.0,
+        -2.920418913792407,
+        0.0
+      ],
+      "color_rgb": [
+        0.40970314865664914,
+        0.1971059675382441,
+        0.3312120033190285
+      ],
+      "collision": false
+    },
+    {
+      "name": "training_visual_dense_bar_10",
+      "kind": "box",
+      "position_m": [
+        0.7705383859110424,
+        0.395,
+        1.0192961514800292
+      ],
+      "dimensions_m": [
+        0.4125809680075527,
+        0.01,
+        0.008331740110487158
+      ],
+      "rotation_rpy_rad": [
+        0.0,
+        -1.0638583821845118,
+        0.0
+      ],
+      "color_rgb": [
+        0.0,
+        0.25,
+        1.0
+      ],
+      "collision": false
+    },
+    {
+      "name": "training_visual_dense_bar_11",
+      "kind": "box",
+      "position_m": [
+        -0.10318658419589921,
+        0.395,
+        0.5611038258600747
+      ],
+      "dimensions_m": [
+        0.3759398889689689,
+        0.01,
+        0.025322218665726877
+      ],
+      "rotation_rpy_rad": [
+        0.0,
+        2.095129659339773,
+        0.0
+      ],
+      "color_rgb": [
+        0.0,
+        0.25,
+        1.0
+      ],
+      "collision": false
+    },
+    {
+      "name": "training_visual_dense_bar_12",
+      "kind": "box",
+      "position_m": [
+        -0.3614213798514603,
+        0.395,
+        0.22455179230276082
+      ],
+      "dimensions_m": [
+        0.2131172199401618,
+        0.01,
+        0.013827305203046666
+      ],
+      "rotation_rpy_rad": [
+        0.0,
+        -3.128417792266662,
+        0.0
+      ],
+      "color_rgb": [
+        0.22354616902198843,
+        0.6140044359401114,
+        0.8626528885016561
+      ],
+      "collision": false
+    },
+    {
+      "name": "training_visual_dense_bar_13",
+      "kind": "box",
+      "position_m": [
+        -0.9602682982708854,
+        0.395,
+        1.463712377091949
+      ],
+      "dimensions_m": [
+        0.4519819510546638,
+        0.01,
+        0.025704564927277955
+      ],
+      "rotation_rpy_rad": [
+        0.0,
+        1.6601723099662662,
+        0.0
+      ],
+      "color_rgb": [
+        0.0,
+        0.25,
+        1.0
+      ],
+      "collision": false
+    },
+    {
+      "name": "training_visual_dense_bar_14",
+      "kind": "box",
+      "position_m": [
+        0.616812231998908,
+        0.395,
+        1.0370575718833104
+      ],
+      "dimensions_m": [
+        0.31695299163907664,
+        0.01,
+        0.008568208112437222
+      ],
+      "rotation_rpy_rad": [
+        0.0,
+        -0.21854159748851387,
+        0.0
+      ],
+      "color_rgb": [
+        0.0,
+        0.25,
+        1.0
+      ],
+      "collision": false
+    },
+    {
+      "name": "training_visual_dense_bar_15",
+      "kind": "box",
+      "position_m": [
+        0.04066191878473768,
+        0.395,
+        1.6193726563144604
+      ],
+      "dimensions_m": [
+        0.30387162152106245,
+        0.01,
+        0.01584179630090672
+      ],
+      "rotation_rpy_rad": [
+        0.0,
+        2.81592392594927,
+        0.0
+      ],
+      "color_rgb": [
+        0.19345741430327232,
+        0.4807039113684164,
+        0.9190100699616882
+      ],
+      "collision": false
+    },
+    {
+      "name": "training_visual_dense_bar_16",
+      "kind": "box",
+      "position_m": [
+        0.7114165799751184,
+        0.395,
+        1.2848701415535597
+      ],
+      "dimensions_m": [
+        0.4720959347278475,
+        0.01,
+        0.021025805044121392
+      ],
+      "rotation_rpy_rad": [
+        0.0,
+        1.5549944414257446,
+        0.0
+      ],
+      "color_rgb": [
+        0.0,
+        0.25,
+        1.0
+      ],
+      "collision": false
+    },
+    {
+      "name": "training_visual_dense_bar_17",
+      "kind": "box",
+      "position_m": [
+        0.3730008543358616,
+        0.395,
+        0.1574245514905251
+      ],
+      "dimensions_m": [
+        0.17680110482812297,
+        0.01,
+        0.024556487549390982
+      ],
+      "rotation_rpy_rad": [
+        0.0,
+        -1.4805817210868757,
+        0.0
+      ],
+      "color_rgb": [
+        0.0,
+        0.25,
+        1.0
+      ],
+      "collision": false
+    },
+    {
+      "name": "training_visual_dense_bar_18",
+      "kind": "box",
+      "position_m": [
+        -0.6886611718988029,
+        0.395,
+        1.136517378601818
+      ],
+      "dimensions_m": [
+        0.3733162151992683,
+        0.01,
+        0.012229358641890842
+      ],
+      "rotation_rpy_rad": [
+        0.0,
+        0.861608677078757,
+        0.0
+      ],
+      "color_rgb": [
+        0.6978463287784605,
+        0.9839478719059217,
+        0.2308394199048456
+      ],
+      "collision": false
+    },
+    {
+      "name": "training_visual_dense_bar_19",
+      "kind": "box",
+      "position_m": [
+        -0.6829750259748755,
+        0.395,
+        0.3695021630400637
+      ],
+      "dimensions_m": [
+        0.22769736205957192,
+        0.01,
+        0.021570885660122573
+      ],
+      "rotation_rpy_rad": [
+        0.0,
+        2.7998815833004986,
+        0.0
+      ],
+      "color_rgb": [
+        0.0,
+        0.25,
+        1.0
+      ],
+      "collision": false
+    },
+    {
+      "name": "training_visual_dense_bar_20",
+      "kind": "box",
+      "position_m": [
+        -0.033893777265929126,
+        0.395,
+        0.9500148562516805
+      ],
+      "dimensions_m": [
+        0.14155998028664718,
+        0.01,
+        0.02243882560839639
+      ],
+      "rotation_rpy_rad": [
+        0.0,
+        1.3044565571247366,
+        0.0
+      ],
+      "color_rgb": [
+        0.0,
+        0.25,
+        1.0
+      ],
+      "collision": false
+    },
+    {
+      "name": "training_visual_dense_bar_21",
+      "kind": "box",
+      "position_m": [
+        -0.801395486211161,
+        0.395,
+        0.8799428567146383
+      ],
+      "dimensions_m": [
+        0.25120083588637065,
+        0.01,
+        0.015205991452035546
+      ],
+      "rotation_rpy_rad": [
+        0.0,
+        2.955877938730821,
+        0.0
+      ],
+      "color_rgb": [
+        0.488631308589321,
+        0.8043276108190291,
+        0.2089101346042911
+      ],
+      "collision": false
+    },
+    {
+      "name": "training_visual_dense_bar_22",
+      "kind": "box",
+      "position_m": [
+        -0.08980731855033608,
+        0.395,
+        1.164962580088016
+      ],
+      "dimensions_m": [
+        0.19018770413957675,
+        0.01,
+        0.023788672396469656
+      ],
+      "rotation_rpy_rad": [
+        0.0,
+        1.5874022136015729,
+        0.0
+      ],
+      "color_rgb": [
+        0.0,
+        0.25,
+        1.0
+      ],
+      "collision": false
+    },
+    {
+      "name": "training_visual_dense_bar_23",
+      "kind": "box",
+      "position_m": [
+        0.20483126096657056,
+        0.395,
+        1.0258074840304467
+      ],
+      "dimensions_m": [
+        0.33328656818777075,
+        0.01,
+        0.008270002753302474
+      ],
+      "rotation_rpy_rad": [
+        0.0,
+        -0.6206638287792932,
+        0.0
+      ],
+      "color_rgb": [
+        0.0,
+        0.25,
+        1.0
+      ],
+      "collision": false
+    },
+    {
+      "name": "training_visual_dense_bar_24",
+      "kind": "box",
+      "position_m": [
+        -0.9705928878168284,
+        0.395,
+        0.5549497341539773
+      ],
+      "dimensions_m": [
+        0.23343694167878487,
+        0.01,
+        0.020771095269930817
+      ],
+      "rotation_rpy_rad": [
+        0.0,
+        0.47037360498774916,
+        0.0
+      ],
+      "color_rgb": [
+        0.6367603773086844,
+        0.4740808752798842,
+        0.638146505490245
+      ],
+      "collision": false
+    },
+    {
+      "name": "training_visual_dense_bar_25",
+      "kind": "box",
+      "position_m": [
+        0.8247477003876496,
+        0.395,
+        0.15909981611599022
+      ],
+      "dimensions_m": [
+        0.3584612451611086,
+        0.01,
+        0.025229404460264088
+      ],
+      "rotation_rpy_rad": [
+        0.0,
+        2.502454404764941,
+        0.0
+      ],
+      "color_rgb": [
+        0.0,
+        0.25,
+        1.0
+      ],
+      "collision": false
+    },
+    {
+      "name": "training_visual_dense_clutter_00",
+      "kind": "box",
+      "position_m": [
+        -0.8563081636161349,
+        0.375,
+        1.025104516274094
+      ],
+      "dimensions_m": [
+        0.14202559077277574,
+        0.035,
+        0.08881488289413306
+      ],
+      "rotation_rpy_rad": [
+        0.0,
+        -1.053237991170255,
+        0.0
+      ],
+      "color_rgb": [
+        0.8848806320819866,
+        0.521684648380305,
+        0.8791605479508888
+      ],
+      "collision": false
+    },
+    {
+      "name": "training_visual_dense_clutter_01",
+      "kind": "sphere",
+      "position_m": [
+        -0.25887387087638114,
+        0.375,
+        0.6340440176858178
+      ],
+      "dimensions_m": [
+        0.07984926289732117
+      ],
+      "rotation_rpy_rad": [
+        0.0,
+        0.01561242568243637,
+        0.0
+      ],
+      "color_rgb": [
+        0.11978746412663921,
+        0.9401150314866391,
+        0.7681632393524064
+      ],
+      "collision": false
+    },
+    {
+      "name": "training_visual_dense_clutter_02",
+      "kind": "cylinder",
+      "position_m": [
+        0.7674897753917096,
+        0.375,
+        1.7513239013202033
+      ],
+      "dimensions_m": [
+        0.07297487684133282,
+        0.014
+      ],
+      "rotation_rpy_rad": [
+        1.5707963267948966,
+        0.0,
+        0.0
+      ],
+      "color_rgb": [
+        0.9132495107401957,
+        0.13225739993557029,
+        0.30485103690627885
+      ],
+      "collision": false
+    },
+    {
+      "name": "training_visual_dense_clutter_03",
+      "kind": "box",
+      "position_m": [
+        0.14730770124051573,
+        0.375,
+        0.5429302937972542
+      ],
+      "dimensions_m": [
+        0.11403513453854515,
+        0.035,
+        0.08858813059090659
+      ],
+      "rotation_rpy_rad": [
+        0.0,
+        0.7886732677785664,
+        0.0
+      ],
+      "color_rgb": [
+        0.10125803732176444,
+        0.7574748025130563,
+        0.21392163554429522
+      ],
+      "collision": false
+    },
+    {
+      "name": "training_visual_dense_clutter_04",
+      "kind": "sphere",
+      "position_m": [
+        0.1845212734925321,
+        0.375,
+        1.6383576763671142
+      ],
+      "dimensions_m": [
+        0.06051639286646441
+      ],
+      "rotation_rpy_rad": [
+        0.0,
+        0.13771779297182518,
+        0.0
+      ],
+      "color_rgb": [
+        0.8201281154824539,
+        0.19671772318255537,
+        0.17293587019683654
+      ],
+      "collision": false
+    },
+    {
+      "name": "training_visual_dense_clutter_05",
+      "kind": "cylinder",
+      "position_m": [
+        0.6985277742037648,
+        0.375,
+        0.7214266990285337
+      ],
+      "dimensions_m": [
+        0.08540622195930145,
+        0.014
+      ],
+      "rotation_rpy_rad": [
+        1.5707963267948966,
+        0.0,
+        0.0
+      ],
+      "color_rgb": [
+        0.8395928046467758,
+        0.598577459009003,
+        0.7336490223409229
+      ],
+      "collision": false
+    },
+    {
+      "name": "training_visual_dense_clutter_06",
+      "kind": "box",
+      "position_m": [
+        -0.19424485690829463,
+        0.375,
+        1.0217006740956012
+      ],
+      "dimensions_m": [
+        0.08773557435461715,
+        0.035,
+        0.08878966692433324
+      ],
+      "rotation_rpy_rad": [
+        0.0,
+        -0.5723349146640615,
+        0.0
+      ],
+      "color_rgb": [
+        0.386733133264212,
+        0.70201302879491,
+        0.7847244107733531
+      ],
+      "collision": false
+    },
+    {
+      "name": "training_visual_dense_clutter_07",
+      "kind": "sphere",
+      "position_m": [
+        0.31470649906686,
+        0.375,
+        1.386377640667746
+      ],
+      "dimensions_m": [
+        0.05309880354849229
+      ],
+      "rotation_rpy_rad": [
+        0.0,
+        1.1926256734185732,
+        0.0
+      ],
+      "color_rgb": [
+        0.5314880866065851,
+        0.33814063321013055,
+        0.35739773462520985
+      ],
+      "collision": false
+    },
+    {
+      "name": "training_visual_dense_clutter_08",
+      "kind": "cylinder",
+      "position_m": [
+        0.6198378005038299,
+        0.375,
+        0.2732159255181308
+      ],
+      "dimensions_m": [
+        0.04861577900618798,
+        0.014
+      ],
+      "rotation_rpy_rad": [
+        1.5707963267948966,
+        0.0,
+        0.0
+      ],
+      "color_rgb": [
+        0.7827708507047537,
+        0.37368540977547476,
+        0.8923289587676408
+      ],
+      "collision": false
+    },
+    {
+      "name": "training_visual_dense_clutter_09",
+      "kind": "box",
+      "position_m": [
+        -0.6431567600654364,
+        0.375,
+        1.2800435500383929
+      ],
+      "dimensions_m": [
+        0.09124680135460891,
+        0.035,
+        0.10362889670583614
+      ],
+      "rotation_rpy_rad": [
+        0.0,
+        -0.6219454656299825,
+        0.0
+      ],
+      "color_rgb": [
+        0.663646416316957,
+        0.8839511689125125,
+        0.32051704403444026
+      ],
+      "collision": false
+    },
+    {
+      "name": "training_visual_dense_clutter_10",
+      "kind": "sphere",
+      "position_m": [
+        0.18534320725680176,
+        0.375,
+        0.27343260919528084
+      ],
+      "dimensions_m": [
+        0.054339937895038964
+      ],
+      "rotation_rpy_rad": [
+        0.0,
+        0.3509432528800398,
+        0.0
+      ],
+      "color_rgb": [
+        0.14131398042771967,
+        0.684442919099653,
+        0.6233491641801053
+      ],
+      "collision": false
+    },
+    {
+      "name": "training_visual_dense_clutter_11",
+      "kind": "cylinder",
+      "position_m": [
+        0.35049572798791084,
+        0.375,
+        1.4645017796850086
+      ],
+      "dimensions_m": [
+        0.10500134971459879,
+        0.014
+      ],
+      "rotation_rpy_rad": [
+        1.5707963267948966,
+        0.0,
+        0.0
+      ],
+      "color_rgb": [
+        0.8968297610699901,
+        0.7979242361012825,
+        0.5427603308049053
+      ],
+      "collision": false
+    },
+    {
+      "name": "training_visual_dense_clutter_12",
+      "kind": "box",
+      "position_m": [
+        -0.6716894550714803,
+        0.375,
+        0.19965268021189186
+      ],
+      "dimensions_m": [
+        0.12914499469665727,
+        0.035,
+        0.14902296376662935
+      ],
+      "rotation_rpy_rad": [
+        0.0,
+        -0.40381681188556684,
+        0.0
+      ],
+      "color_rgb": [
+        0.19137651065371308,
+        0.14926328992434407,
+        0.7380829423082088
+      ],
+      "collision": false
+    },
+    {
+      "name": "training_visual_dense_clutter_13",
+      "kind": "sphere",
+      "position_m": [
+        0.5951093985264484,
+        0.375,
+        0.6834994413569069
+      ],
+      "dimensions_m": [
+        0.051906816098204855
+      ],
+      "rotation_rpy_rad": [
+        0.0,
+        0.2844917180659603,
+        0.0
+      ],
+      "color_rgb": [
+        0.19250636717189812,
+        0.34296317718679603,
+        0.40336321806319253
+      ],
+      "collision": false
+    },
+    {
+      "name": "training_visual_dense_clutter_14",
+      "kind": "cylinder",
+      "position_m": [
+        0.16512874526731802,
+        0.375,
+        0.4646159490761509
+      ],
+      "dimensions_m": [
+        0.08063398916868784,
+        0.014
+      ],
+      "rotation_rpy_rad": [
+        1.5707963267948966,
+        0.0,
+        0.0
+      ],
+      "color_rgb": [
+        0.4314028795115424,
+        0.7321808064953543,
+        0.39276417441991107
+      ],
+      "collision": false
+    },
+    {
+      "name": "training_visual_dense_clutter_15",
+      "kind": "box",
+      "position_m": [
+        0.20188902375850648,
+        0.375,
+        1.5827412822457867
+      ],
+      "dimensions_m": [
+        0.12510081338385148,
+        0.035,
+        0.11518680500976505
+      ],
+      "rotation_rpy_rad": [
+        0.0,
+        -0.8148352085790646,
+        0.0
+      ],
+      "color_rgb": [
+        0.43498386692463026,
+        0.6730109725150468,
+        0.44062698328307737
+      ],
+      "collision": false
+    },
+    {
+      "name": "training_visual_decoy_00_plate",
+      "kind": "cylinder",
+      "position_m": [
+        0.41519339758751694,
+        0.35,
+        0.6751622280084447
+      ],
+      "dimensions_m": [
+        0.1124043080540598,
+        0.018
+      ],
+      "rotation_rpy_rad": [
+        1.5707963267948966,
+        0.0,
+        0.0
+      ],
+      "color_rgb": [
+        0.025,
+        0.025,
+        0.03
+      ],
+      "collision": false
+    },
+    {
+      "name": "training_visual_decoy_00_lamp_0",
+      "kind": "box",
+      "position_m": [
+        0.3604540600085783,
+        0.33599999999999997,
+        0.6736194854971692
+      ],
+      "dimensions_m": [
+        0.047267452617604636,
+        0.01,
+        0.02305729395980714
+      ],
+      "rotation_rpy_rad": [
+        0.0,
+        3.1134166780629404,
+        0.0
+      ],
+      "color_rgb": [
+        0.0,
+        0.25,
+        1.0
+      ],
+      "collision": false
+    },
+    {
+      "name": "training_visual_decoy_00_lamp_1",
+      "kind": "box",
+      "position_m": [
+        0.41673614009879245,
+        0.33599999999999997,
+        0.6204228904295062
+      ],
+      "dimensions_m": [
+        0.047267452617604636,
+        0.01,
+        0.02305729395980714
+      ],
+      "rotation_rpy_rad": [
+        0.0,
+        1.5426203512680439,
+        0.0
+      ],
+      "color_rgb": [
+        0.0,
+        0.25,
+        1.0
+      ],
+      "collision": false
+    },
+    {
+      "name": "training_visual_decoy_00_lamp_2",
+      "kind": "box",
+      "position_m": [
+        0.46993273516645556,
+        0.33599999999999997,
+        0.6767049705197202
+      ],
+      "dimensions_m": [
+        0.047267452617604636,
+        0.01,
+        0.02305729395980714
+      ],
+      "rotation_rpy_rad": [
+        0.0,
+        -0.028175975526852692,
+        0.0
+      ],
+      "color_rgb": [
+        0.0,
+        0.25,
+        1.0
+      ],
+      "collision": false
+    },
+    {
+      "name": "training_visual_decoy_00_lamp_3",
+      "kind": "box",
+      "position_m": [
+        0.41365065507624144,
+        0.33599999999999997,
+        0.7299015655873833
+      ],
+      "dimensions_m": [
+        0.047267452617604636,
+        0.01,
+        0.02305729395980714
+      ],
+      "rotation_rpy_rad": [
+        0.0,
+        -1.5989723023217493,
+        0.0
+      ],
+      "color_rgb": [
+        0.0,
+        0.25,
+        1.0
+      ],
+      "collision": false
+    },
+    {
+      "name": "training_visual_decoy_01_plate",
+      "kind": "cylinder",
+      "position_m": [
+        0.22469941253337244,
+        0.35,
+        0.936228100780735
+      ],
+      "dimensions_m": [
+        0.10650445254332068,
+        0.018
+      ],
+      "rotation_rpy_rad": [
+        1.5707963267948966,
+        0.0,
+        0.0
+      ],
+      "color_rgb": [
+        0.025,
+        0.025,
+        0.03
+      ],
+      "collision": false
+    },
+    {
+      "name": "training_visual_decoy_01_lamp_0",
+      "kind": "box",
+      "position_m": [
+        0.1759353202124233,
+        0.33599999999999997,
+        0.953956657218732
+      ],
+      "dimensions_m": [
+        0.04478648773616562,
+        0.01,
+        0.021847067188373474
+      ],
+      "rotation_rpy_rad": [
+        0.0,
+        -2.7928912155043744,
+        0.0
+      ],
+      "color_rgb": [
+        0.0,
+        0.25,
+        1.0
+      ],
+      "collision": false
+    },
+    {
+      "name": "training_visual_decoy_01_lamp_1",
+      "kind": "box",
+      "position_m": [
+        0.2069708560953754,
+        0.33599999999999997,
+        0.8874640084597859
+      ],
+      "dimensions_m": [
+        0.04478648773616562,
+        0.01,
+        0.021847067188373474
+      ],
+      "rotation_rpy_rad": [
+        0.0,
+        -4.363687542299271,
+        0.0
+      ],
+      "color_rgb": [
+        0.0,
+        0.25,
+        1.0
+      ],
+      "collision": false
+    },
+    {
+      "name": "training_visual_decoy_01_lamp_2",
+      "kind": "box",
+      "position_m": [
+        0.2734635048543216,
+        0.33599999999999997,
+        0.9184995443427381
+      ],
+      "dimensions_m": [
+        0.04478648773616562,
+        0.01,
+        0.021847067188373474
+      ],
+      "rotation_rpy_rad": [
+        0.0,
+        -5.9344838690941675,
+        0.0
+      ],
+      "color_rgb": [
+        0.0,
+        0.25,
+        1.0
+      ],
+      "collision": false
+    },
+    {
+      "name": "training_visual_decoy_01_lamp_3",
+      "kind": "box",
+      "position_m": [
+        0.24242796897136948,
+        0.33599999999999997,
+        0.9849921931016842
+      ],
+      "dimensions_m": [
+        0.04478648773616562,
+        0.01,
+        0.021847067188373474
+      ],
+      "rotation_rpy_rad": [
+        0.0,
+        -7.505280195889064,
+        0.0
+      ],
+      "color_rgb": [
+        0.0,
+        0.25,
+        1.0
+      ],
+      "collision": false
+    },
+    {
+      "name": "training_visual_decoy_02_plate",
+      "kind": "cylinder",
+      "position_m": [
+        -0.509890371653073,
+        0.35,
+        0.41955570697374023
+      ],
+      "dimensions_m": [
+        0.09884351739878743,
+        0.018
+      ],
+      "rotation_rpy_rad": [
+        1.5707963267948966,
+        0.0,
+        0.0
+      ],
+      "color_rgb": [
+        0.025,
+        0.025,
+        0.03
+      ],
+      "collision": false
+    },
+    {
+      "name": "training_visual_decoy_02_lamp_0",
+      "kind": "box",
+      "position_m": [
+        -0.47841657287039974,
+        0.33599999999999997,
+        0.38311041720609557
+      ],
+      "dimensions_m": [
+        0.041564966290772144,
+        0.01,
+        0.02027559331257178
+      ],
+      "rotation_rpy_rad": [
+        0.0,
+        0.8584651127587462,
+        0.0
+      ],
+      "color_rgb": [
+        0.0,
+        0.25,
+        1.0
+      ],
+      "collision": false
+    },
+    {
+      "name": "training_visual_decoy_02_lamp_1",
+      "kind": "box",
+      "position_m": [
+        -0.4734450818854284,
+        0.33599999999999997,
+        0.45102950575641354
+      ],
+      "dimensions_m": [
+        0.041564966290772144,
+        0.01,
+        0.02027559331257178
+      ],
+      "rotation_rpy_rad": [
+        0.0,
+        -0.7123312140361504,
+        0.0
+      ],
+      "color_rgb": [
+        0.0,
+        0.25,
+        1.0
+      ],
+      "collision": false
+    },
+    {
+      "name": "training_visual_decoy_02_lamp_2",
+      "kind": "box",
+      "position_m": [
+        -0.5413641704357464,
+        0.33599999999999997,
+        0.45600099674138495
+      ],
+      "dimensions_m": [
+        0.041564966290772144,
+        0.01,
+        0.02027559331257178
+      ],
+      "rotation_rpy_rad": [
+        0.0,
+        -2.283127540831047,
+        0.0
+      ],
+      "color_rgb": [
+        0.0,
+        0.25,
+        1.0
+      ],
+      "collision": false
+    },
+    {
+      "name": "training_visual_decoy_02_lamp_3",
+      "kind": "box",
+      "position_m": [
+        -0.5463356614207178,
+        0.33599999999999997,
+        0.3880819081910669
+      ],
+      "dimensions_m": [
+        0.041564966290772144,
+        0.01,
+        0.02027559331257178
+      ],
+      "rotation_rpy_rad": [
+        0.0,
+        -3.8539238676259435,
+        0.0
+      ],
+      "color_rgb": [
+        0.0,
+        0.25,
+        1.0
+      ],
+      "collision": false
+    },
+    {
+      "name": "training_visual_decoy_03_plate",
+      "kind": "cylinder",
+      "position_m": [
+        0.8925339693408633,
+        0.35,
+        1.2098339278538925
+      ],
+      "dimensions_m": [
+        0.12058305512792569,
+        0.018
+      ],
+      "rotation_rpy_rad": [
+        1.5707963267948966,
+        0.0,
+        0.0
+      ],
+      "color_rgb": [
+        0.025,
+        0.025,
+        0.03
+      ],
+      "collision": false
+    },
+    {
+      "name": "training_visual_decoy_03_lamp_0",
+      "kind": "box",
+      "position_m": [
+        0.9454049930873671,
+        0.33599999999999997,
+        1.2354405540511857
+      ],
+      "dimensions_m": [
+        0.05070672061789696,
+        0.01,
+        0.02473498566726681
+      ],
+      "rotation_rpy_rad": [
+        0.0,
+        -0.4510271287955234,
+        0.0
+      ],
+      "color_rgb": [
+        0.0,
+        0.25,
+        1.0
+      ],
+      "collision": false
+    },
+    {
+      "name": "training_visual_decoy_03_lamp_1",
+      "kind": "box",
+      "position_m": [
+        0.8669273431435701,
+        0.33599999999999997,
+        1.2627049516003965
+      ],
+      "dimensions_m": [
+        0.05070672061789696,
+        0.01,
+        0.02473498566726681
+      ],
+      "rotation_rpy_rad": [
+        0.0,
+        -2.02182345559042,
+        0.0
+      ],
+      "color_rgb": [
+        0.0,
+        0.25,
+        1.0
+      ],
+      "collision": false
+    },
+    {
+      "name": "training_visual_decoy_03_lamp_2",
+      "kind": "box",
+      "position_m": [
+        0.8396629455943594,
+        0.33599999999999997,
+        1.1842273016565994
+      ],
+      "dimensions_m": [
+        0.05070672061789696,
+        0.01,
+        0.02473498566726681
+      ],
+      "rotation_rpy_rad": [
+        0.0,
+        -3.5926197823853165,
+        0.0
+      ],
+      "color_rgb": [
+        0.0,
+        0.25,
+        1.0
+      ],
+      "collision": false
+    },
+    {
+      "name": "training_visual_decoy_03_lamp_3",
+      "kind": "box",
+      "position_m": [
+        0.9181405955381564,
+        0.33599999999999997,
+        1.1569629041073886
+      ],
+      "dimensions_m": [
+        0.05070672061789696,
+        0.01,
+        0.02473498566726681
+      ],
+      "rotation_rpy_rad": [
+        0.0,
+        -5.163416109180213,
+        0.0
+      ],
+      "color_rgb": [
+        0.0,
+        0.25,
+        1.0
+      ],
+      "collision": false
+    },
+    {
+      "name": "training_visual_decoy_04_plate",
+      "kind": "cylinder",
+      "position_m": [
+        -0.264535182697304,
+        0.35,
+        1.310028100192449
+      ],
+      "dimensions_m": [
+        0.08575753709773237,
+        0.018
+      ],
+      "rotation_rpy_rad": [
+        1.5707963267948966,
+        0.0,
+        0.0
+      ],
+      "color_rgb": [
+        0.025,
+        0.025,
+        0.03
+      ],
+      "collision": false
+    },
+    {
+      "name": "training_visual_decoy_04_lamp_0",
+      "kind": "box",
+      "position_m": [
+        -0.2861377287367967,
+        0.33599999999999997,
+        1.274267213811209
+      ],
+      "dimensions_m": [
+        0.03606214380520028,
+        0.01,
+        0.017591289661073307
+      ],
+      "rotation_rpy_rad": [
+        0.0,
+        2.1142126772135548,
+        0.0
+      ],
+      "color_rgb": [
+        0.0,
+        0.25,
+        1.0
+      ],
+      "collision": false
+    },
+    {
+      "name": "training_visual_decoy_04_lamp_1",
+      "kind": "box",
+      "position_m": [
+        -0.22877429631606416,
+        0.33599999999999997,
+        1.2884255541529563
+      ],
+      "dimensions_m": [
+        0.03606214380520028,
+        0.01,
+        0.017591289661073307
+      ],
+      "rotation_rpy_rad": [
+        0.0,
+        0.5434163504186582,
+        0.0
+      ],
+      "color_rgb": [
+        0.0,
+        0.25,
+        1.0
+      ],
+      "collision": false
+    },
+    {
+      "name": "training_visual_decoy_04_lamp_2",
+      "kind": "box",
+      "position_m": [
+        -0.24293263665781137,
+        0.33599999999999997,
+        1.3457889865736887
+      ],
+      "dimensions_m": [
+        0.03606214380520028,
+        0.01,
+        0.017591289661073307
+      ],
+      "rotation_rpy_rad": [
+        0.0,
+        -1.0273799763762383,
+        0.0
+      ],
+      "color_rgb": [
+        0.0,
+        0.25,
+        1.0
+      ],
+      "collision": false
+    },
+    {
+      "name": "training_visual_decoy_04_lamp_3",
+      "kind": "box",
+      "position_m": [
+        -0.3002960690785439,
+        0.33599999999999997,
+        1.3316306462319416
+      ],
+      "dimensions_m": [
+        0.03606214380520028,
+        0.01,
+        0.017591289661073307
+      ],
+      "rotation_rpy_rad": [
+        0.0,
+        -2.598176303171135,
+        0.0
+      ],
+      "color_rgb": [
+        0.0,
+        0.25,
+        1.0
+      ],
+      "collision": false
+    },
+    {
+      "name": "training_visual_decoy_05_plate",
+      "kind": "cylinder",
+      "position_m": [
+        -0.7671361453673551,
+        0.35,
+        0.981747640742509
+      ],
+      "dimensions_m": [
+        0.10671703558012265,
+        0.018
+      ],
+      "rotation_rpy_rad": [
+        1.5707963267948966,
+        0.0,
+        0.0
+      ],
+      "color_rgb": [
+        0.025,
+        0.025,
+        0.03
+      ],
+      "collision": false
+    },
+    {
+      "name": "training_visual_decoy_05_lamp_0",
+      "kind": "box",
+      "position_m": [
+        -0.7153259461502591,
+        0.33599999999999997,
+        0.977423311940564
+      ],
+      "dimensions_m": [
+        0.044875881628564394,
+        0.01,
+        0.021890673965153363
+      ],
+      "rotation_rpy_rad": [
+        0.0,
+        0.08327180745612006,
+        0.0
+      ],
+      "color_rgb": [
+        0.0,
+        0.25,
+        1.0
+      ],
+      "collision": false
+    },
+    {
+      "name": "training_visual_decoy_05_lamp_1",
+      "kind": "box",
+      "position_m": [
+        -0.7628118165654101,
+        0.33599999999999997,
+        1.033557839959605
+      ],
+      "dimensions_m": [
+        0.044875881628564394,
+        0.01,
+        0.021890673965153363
+      ],
+      "rotation_rpy_rad": [
+        0.0,
+        -1.4875245193387765,
+        0.0
+      ],
+      "color_rgb": [
+        0.0,
+        0.25,
+        1.0
+      ],
+      "collision": false
+    },
+    {
+      "name": "training_visual_decoy_05_lamp_2",
+      "kind": "box",
+      "position_m": [
+        -0.818946344584451,
+        0.33599999999999997,
+        0.9860719695444541
+      ],
+      "dimensions_m": [
+        0.044875881628564394,
+        0.01,
+        0.021890673965153363
+      ],
+      "rotation_rpy_rad": [
+        0.0,
+        -3.058320846133673,
+        0.0
+      ],
+      "color_rgb": [
+        0.0,
+        0.25,
+        1.0
+      ],
+      "collision": false
+    },
+    {
+      "name": "training_visual_decoy_05_lamp_3",
+      "kind": "box",
+      "position_m": [
+        -0.7714604741693001,
+        0.33599999999999997,
+        0.929937441525413
+      ],
+      "dimensions_m": [
+        0.044875881628564394,
+        0.01,
+        0.021890673965153363
+      ],
+      "rotation_rpy_rad": [
+        0.0,
+        -4.62911717292857,
+        0.0
+      ],
+      "color_rgb": [
+        0.0,
+        0.25,
+        1.0
+      ],
+      "collision": false
+    },
+    {
+      "name": "training_visual_decoy_06_plate",
+      "kind": "cylinder",
+      "position_m": [
+        0.08605316520384998,
+        0.35,
+        1.52660533987496
+      ],
+      "dimensions_m": [
+        0.10015901780164656,
+        0.018
+      ],
+      "rotation_rpy_rad": [
+        1.5707963267948966,
+        0.0,
+        0.0
+      ],
+      "color_rgb": [
+        0.025,
+        0.025,
+        0.03
+      ],
+      "collision": false
+    },
+    {
+      "name": "training_visual_decoy_06_lamp_0",
+      "kind": "box",
+      "position_m": [
+        0.06329037353465841,
+        0.33599999999999997,
+        1.5697660653540608
+      ],
+      "dimensions_m": [
+        0.04211815107556419,
+        0.01,
+        0.020545439549055706
+      ],
+      "rotation_rpy_rad": [
+        0.0,
+        -2.0561197289483237,
+        0.0
+      ],
+      "color_rgb": [
+        0.0,
+        0.25,
+        1.0
+      ],
+      "collision": false
+    },
+    {
+      "name": "training_visual_decoy_06_lamp_1",
+      "kind": "box",
+      "position_m": [
+        0.04289243972474911,
+        0.33599999999999997,
+        1.5038425482057685
+      ],
+      "dimensions_m": [
+        0.04211815107556419,
+        0.01,
+        0.020545439549055706
+      ],
+      "rotation_rpy_rad": [
+        0.0,
+        -3.6269160557432203,
+        0.0
+      ],
+      "color_rgb": [
+        0.0,
+        0.25,
+        1.0
+      ],
+      "collision": false
+    },
+    {
+      "name": "training_visual_decoy_06_lamp_2",
+      "kind": "box",
+      "position_m": [
+        0.10881595687304155,
+        0.33599999999999997,
+        1.483444614395859
+      ],
+      "dimensions_m": [
+        0.04211815107556419,
+        0.01,
+        0.020545439549055706
+      ],
+      "rotation_rpy_rad": [
+        0.0,
+        -5.197712382538117,
+        0.0
+      ],
+      "color_rgb": [
+        0.0,
+        0.25,
+        1.0
+      ],
+      "collision": false
+    },
+    {
+      "name": "training_visual_decoy_06_lamp_3",
+      "kind": "box",
+      "position_m": [
+        0.12921389068295086,
+        0.33599999999999997,
+        1.5493681315441514
+      ],
+      "dimensions_m": [
+        0.04211815107556419,
+        0.01,
+        0.020545439549055706
+      ],
+      "rotation_rpy_rad": [
+        0.0,
+        -6.768508709333013,
+        0.0
+      ],
+      "color_rgb": [
+        0.0,
+        0.25,
+        1.0
+      ],
+      "collision": false
+    },
+    {
+      "name": "training_visual_dense_occluder_00",
+      "kind": "box",
+      "position_m": [
+        -0.38471731869028863,
+        -0.35,
+        1.0413043131000699
+      ],
+      "dimensions_m": [
+        0.011827862941975183,
+        0.02,
+        0.5688724379395427
+      ],
+      "rotation_rpy_rad": [
+        0,
+        0,
+        0
+      ],
+      "color_rgb": [
+        0.6789071070175361,
+        0.6789071070175361,
+        0.6789071070175361
+      ],
+      "collision": false
+    },
+    {
+      "name": "training_visual_dense_occluder_01",
+      "kind": "box",
+      "position_m": [
+        -0.46581477429338736,
+        -0.35,
+        0.9069312865145273
+      ],
+      "dimensions_m": [
+        0.013276451800989054,
+        0.02,
+        0.7411483985820653
+      ],
+      "rotation_rpy_rad": [
+        0,
+        0,
+        0
+      ],
+      "color_rgb": [
+        0.7456667668243446,
+        0.7456667668243446,
+        0.7456667668243446
+      ],
+      "collision": false
+    },
+    {
+      "name": "training_visual_dense_occluder_02",
+      "kind": "box",
+      "position_m": [
+        -0.3585995454274922,
+        -0.35,
+        1.0627532045036534
+      ],
+      "dimensions_m": [
+        0.019970077759755067,
+        0.02,
+        0.42171006921357074
+      ],
+      "rotation_rpy_rad": [
+        0,
+        0,
+        0
+      ],
+      "color_rgb": [
+        0.2958153935670962,
+        0.2958153935670962,
+        0.2958153935670962
+      ],
+      "collision": false
+    },
+    {
+      "name": "training_visual_dense_occluder_03",
+      "kind": "box",
+      "position_m": [
+        0.6236292174818967,
+        -0.35,
+        0.7286080984732206
+      ],
+      "dimensions_m": [
+        0.011334424323942605,
+        0.02,
+        0.8066924955122952
+      ],
+      "rotation_rpy_rad": [
+        0,
+        0,
+        0
+      ],
+      "color_rgb": [
+        0.28073022897371314,
+        0.28073022897371314,
+        0.28073022897371314
+      ],
+      "collision": false
+    },
+    {
+      "name": "training_visual_dense_occluder_04",
+      "kind": "box",
+      "position_m": [
+        0.3018124848135022,
+        -0.35,
+        1.0297500649529112
+      ],
+      "dimensions_m": [
+        0.023890996365981902,
+        0.02,
+        0.5197124255549187
+      ],
+      "rotation_rpy_rad": [
+        0,
+        0,
+        0
+      ],
+      "color_rgb": [
+        0.28859162660193877,
+        0.28859162660193877,
+        0.28859162660193877
+      ],
+      "collision": false
+    },
+    {
+      "name": "training_visual_dense_occluder_05",
+      "kind": "box",
+      "position_m": [
+        0.5390211346242308,
+        -0.35,
+        0.7077645941576942
+      ],
+      "dimensions_m": [
+        0.015535602768082721,
+        0.02,
+        0.7092458376771964
+      ],
+      "rotation_rpy_rad": [
+        0,
+        0,
+        0
+      ],
+      "color_rgb": [
+        0.02897606397459428,
+        0.02897606397459428,
+        0.02897606397459428
+      ],
+      "collision": false
+    },
+    {
+      "name": "training_visual_dense_occluder_06",
+      "kind": "box",
+      "position_m": [
+        0.4250493639414073,
+        -0.35,
+        1.1142769259233878
+      ],
+      "dimensions_m": [
+        0.02190243474653296,
+        0.02,
+        0.3958089500134221
+      ],
+      "rotation_rpy_rad": [
+        0,
+        0,
+        0
+      ],
+      "color_rgb": [
+        0.5816714053582036,
+        0.5816714053582036,
+        0.5816714053582036
+      ],
+      "collision": false
+    },
+    {
+      "name": "training_visual_dense_occluder_07",
+      "kind": "box",
+      "position_m": [
+        -0.6742726034339287,
+        -0.35,
+        1.0539558499942425
+      ],
+      "dimensions_m": [
+        0.011165331150745769,
+        0.02,
+        0.7847180063035515
+      ],
+      "rotation_rpy_rad": [
+        0,
+        0,
+        0
+      ],
+      "color_rgb": [
+        0.2750159868834112,
+        0.2750159868834112,
+        0.2750159868834112
+      ],
+      "collision": false
+    },
+    {
+      "name": "training_visual_glare_patch_00",
+      "kind": "box",
+      "position_m": [
+        0.3303247957337334,
+        0.33,
+        0.38521279788562324
+      ],
+      "dimensions_m": [
+        0.055536838399602065,
+        0.006,
+        0.0709144738173442
+      ],
+      "rotation_rpy_rad": [
+        0,
+        0,
+        0
+      ],
+      "color_rgb": [
+        0.8734375921850567,
+        0.9108255382680339,
+        0.9047162283752042
+      ],
+      "collision": false
+    },
+    {
+      "name": "training_visual_glare_patch_01",
+      "kind": "box",
+      "position_m": [
+        0.7936362387458182,
+        0.33,
+        0.10679376686128118
+      ],
+      "dimensions_m": [
+        0.03928376152747017,
+        0.006,
+        0.10655331043395383
+      ],
+      "rotation_rpy_rad": [
+        0,
+        0,
+        0
+      ],
+      "color_rgb": [
+        0.7744212444740549,
+        0.7914269312781609,
+        0.9641467868410014
+      ],
+      "collision": false
+    },
+    {
+      "name": "training_visual_glare_patch_02",
+      "kind": "box",
+      "position_m": [
+        0.023875752143855955,
+        0.33,
+        0.27690369168702234
+      ],
+      "dimensions_m": [
+        0.0863616862625215,
+        0.006,
+        0.09859448009301128
+      ],
+      "rotation_rpy_rad": [
+        0,
+        0,
+        0
+      ],
+      "color_rgb": [
+        0.8181800399866231,
+        0.847190593000511,
+        0.8229555900004525
+      ],
+      "collision": false
+    },
+    {
+      "name": "training_visual_glare_patch_03",
+      "kind": "box",
+      "position_m": [
+        0.9270687461472626,
+        0.33,
+        1.2195534101488728
+      ],
+      "dimensions_m": [
+        0.08022116313088334,
+        0.006,
+        0.08280037324882232
+      ],
+      "rotation_rpy_rad": [
+        0,
+        0,
+        0
+      ],
+      "color_rgb": [
+        0.989395717957851,
+        0.9628670591484307,
+        0.8668318832995185
+      ],
+      "collision": false
+    },
+    {
+      "name": "training_visual_glare_patch_04",
+      "kind": "box",
+      "position_m": [
+        -0.8266763688138346,
+        0.33,
+        1.6857544919923453
+      ],
+      "dimensions_m": [
+        0.15840480247943478,
+        0.006,
+        0.09895142295918138
+      ],
+      "rotation_rpy_rad": [
+        0,
+        0,
+        0
+      ],
+      "color_rgb": [
+        0.8677239729127586,
+        0.773979973386458,
+        0.9646745492890041
+      ],
+      "collision": false
+    },
+    {
+      "name": "training_visual_glare_patch_05",
+      "kind": "box",
+      "position_m": [
+        -0.5198933587219368,
+        0.33,
+        1.1125770717022765
+      ],
+      "dimensions_m": [
+        0.1637112354324465,
+        0.006,
+        0.07873430376619397
+      ],
+      "rotation_rpy_rad": [
+        0,
+        0,
+        0
+      ],
+      "color_rgb": [
+        0.9660828230117102,
+        0.8612117466175739,
+        0.8940778587046453
+      ],
+      "collision": false
+    },
+    {
+      "name": "training_visual_glare_patch_06",
+      "kind": "box",
+      "position_m": [
+        0.03650971322938057,
+        0.33,
+        0.7407600385618689
+      ],
+      "dimensions_m": [
+        0.09758864389723193,
+        0.006,
+        0.09448381462673966
+      ],
+      "rotation_rpy_rad": [
+        0,
+        0,
+        0
+      ],
+      "color_rgb": [
+        0.9757734941748809,
+        0.880864487848627,
+        0.9311602009627442
+      ],
+      "collision": false
+    },
+    {
+      "name": "training_visual_glare_patch_07",
+      "kind": "box",
+      "position_m": [
+        -0.07585986703164971,
+        0.33,
+        1.7073270760029349
+      ],
+      "dimensions_m": [
+        0.053686049776174236,
+        0.006,
+        0.10658469221665662
+      ],
+      "rotation_rpy_rad": [
+        0,
+        0,
+        0
+      ],
+      "color_rgb": [
+        0.9766776292778838,
+        0.8022484016637097,
+        0.9510379634864334
+      ],
+      "collision": false
+    },
+    {
+      "name": "training_visual_glare_patch_08",
+      "kind": "box",
+      "position_m": [
+        -0.3290473297863137,
+        0.33,
+        1.0846416379408779
+      ],
+      "dimensions_m": [
+        0.09510344477822505,
+        0.006,
+        0.09981644749729399
+      ],
+      "rotation_rpy_rad": [
+        0,
+        0,
+        0
+      ],
+      "color_rgb": [
+        0.7974809591869806,
+        0.9804758174196886,
+        0.8465849585523095
+      ],
+      "collision": false
+    },
+    {
+      "name": "training_visual_glare_patch_09",
+      "kind": "box",
+      "position_m": [
+        -0.8020781524212546,
+        0.33,
+        1.0423849622897812
+      ],
+      "dimensions_m": [
+        0.1738723970476726,
+        0.006,
+        0.04514217926857804
+      ],
+      "rotation_rpy_rad": [
+        0,
+        0,
+        0
+      ],
+      "color_rgb": [
+        0.8498107281699234,
+        0.8043900007067816,
+        0.8870683319011597
+      ],
+      "collision": false
+    },
+    {
+      "name": "training_visual_glare_patch_10",
+      "kind": "box",
+      "position_m": [
+        0.2066252086682998,
+        0.33,
+        0.41618446998203695
+      ],
+      "dimensions_m": [
+        0.1566979148612742,
+        0.006,
+        0.09394337045670831
+      ],
+      "rotation_rpy_rad": [
+        0,
+        0,
+        0
+      ],
+      "color_rgb": [
+        0.9482247515470417,
+        0.8699104848426968,
+        0.9884437523290821
+      ],
+      "collision": false
+    },
+    {
+      "name": "training_visual_glare_patch_11",
+      "kind": "box",
+      "position_m": [
+        0.9301165756308682,
+        0.33,
+        0.21817699499429963
+      ],
+      "dimensions_m": [
+        0.04446833298912555,
+        0.006,
+        0.04754471008243405
+      ],
+      "rotation_rpy_rad": [
+        0,
+        0,
+        0
+      ],
+      "color_rgb": [
+        0.7568088791259862,
+        0.8836769020804552,
+        0.8668821672460502
+      ],
+      "collision": false
+    }
+  ],
+  "note": "Static visual complexity only; no dynamic obstacles. Decoy four-lamp plates are intentional background negatives, not real rune targets. Visual occlusion is for image training; added geometry has no collisions. Use the unmodified original world for competition acceptance."
+}

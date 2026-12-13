@@ -16,7 +16,7 @@ if [ ! -f "$SIM_ROOT/worlds/robomini.sdf" ]; then
   echo "Not a complete robomini_sim tree: $SIM_ROOT" >&2
   exit 1
 fi
-cmake -S "$SIM_ROOT/gz_plugins" -B "$SIM_ROOT/gz_plugins/build" -DCMAKE_BUILD_TYPE=RelWithDebInfo
+cmake -S "$SIM_ROOT/gz_plugins" -B "$SIM_ROOT/gz_plugins/build" -DCMAKE_BUILD_TYPE=RelWithDebInfo -DCMAKE_INSTALL_PREFIX="$SIM_ROOT/gz_plugins/install"
 # Limit compilation concurrency for the existing 6 GB virtual machine.
 cmake --build "$SIM_ROOT/gz_plugins/build" -j2
 cmake --install "$SIM_ROOT/gz_plugins/build"

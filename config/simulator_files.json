@@ -1,0 +1,17 @@
+{
+  "reference_commit": "7cb65610682e4e8ed74bf958864138d2b225c704",
+  "upstream_files": {
+    "assets/models/energy_rune/model.sdf": "7c960223980e2d603ad5937a9c29a11e7d9b522884f0337c437705ac74c7bd36",
+    "assets/models/launcher/model.sdf": "f0fa7a2acf43557c8bbe13a033f2fb6ef1961633acad3f2239b97b99aadcd4cb",
+    "assets/models/pingpong_ball/model.sdf": "ae2c3b483aa22206a2a15eb2e6b8d99a426a39d4663486edb69cdf3e511a509c",
+    "assets/models/robomini_field/model.sdf": "a2928f41104d3467aad312274f40e7b7839cc43a459d43828fbd1be241392ab7",
+    "gz_plugins/src/RobominiSim.cc": "0a4b279a6910f731c3548ae8323496d956a2b0d900df3599e2ad151f56e05b03",
+    "gz_plugins/src/RobominiSim.hh": "a475a655b805d3e91f1a15a4736c149beb8e9e290d93907d15bdc7ff7d7dd84a",
+    "gz_plugins/src/json_lite.hh": "3433e95c7e835677d5d7aadd49ff54cf04ca5275350ec05c39ff911de5357dd2",
+    "ros2_ws/src/robomini_sim/robomini_sim/rune_referee.py": "25a57cb5a01ff8af979e49dc69c8d56a21c77b52808560f90aef3bff450852b7",
+    "ros2_ws/src/robomini_sim/robomini_sim/rune_state_machine.py": "61405c0615e3a36433a903d37743f29e87bb8df45e4cc227140eca95db55bbc8",
+    "worlds/robomini.sdf": "3a79881e407b8dd48084756f52e43af80bd5539a0e364e4a757c03f17eb77c46"
+  },
+  "complex_world_sha256": "20e63fa7536d5f9d9ce0aa1616ceae44bd67b882f2f07a8c8af873d08053a21b",
+  "onnx_sha256": "594d8603adaa81660b41d33ed32b2b282f5c86406cb52277f12e8022bbe68921"
+}

@@ -1,0 +1,8 @@
+{
+  "purpose": "isolated_local_DDS_delivery_check",
+  "frames": "1280x720x3 bytes of synthetic data",
+  "sample_duration_s": 4,
+  "default_segment": {"sent": 44, "best_effort": 2, "reliable": 44},
+  "config_fastdds_local_xml": {"sent": 44, "best_effort": 44, "reliable": 44},
+  "scope": "Local transport test only. This does not measure camera FPS or detector accuracy."
+}

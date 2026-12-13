@@ -20,6 +20,7 @@ import numpy as np
 
 from .detector import Detection, Detector, annotate as annotate_geometry
 from .partial_detection import detect_partial_pending
+from .roi_recovery import recover_lamps
 
 
 @dataclass(frozen=True)
@@ -145,7 +146,8 @@ class HybridDetector:
     """
     def __init__(self, color: str = "blue", *,
                  proposal_provider: Callable[[np.ndarray], Iterable[Proposal]],
-                 padding: float = .2, classes: Sequence[str] = ("rune_plate",)):
+                 padding: float = .2, classes: Sequence[str] = ("rune_plate",),
+                 adaptive_roi: bool = True):
         if not callable(proposal_provider):
             raise TypeError("proposal_provider must be callable")
         if not math.isfinite(float(padding)) or float(padding) < 0:
@@ -155,6 +157,8 @@ class HybridDetector:
         self.padding = float(padding)
         self.classes = _classes(classes)
         self.refiner = Detector(color)
+        self.adaptive_roi = adaptive_roi
+        self.recovered_count = 0
         self.last_rois: list[tuple[int, int, int, int]] = []
         self.last_roi_proposals: list[Proposal] = []
 
@@ -206,6 +210,7 @@ class HybridDetector:
     def detect(self, frame: np.ndarray) -> list[Detection]:
         if frame is None or frame.ndim != 3 or frame.shape[2] != 3:
             raise ValueError("frame must be a BGR HxWx3 image")
+        self.recovered_count = 0
         self.last_rois = []
         self.last_roi_proposals = []
         h, w = frame.shape[:2]
@@ -247,6 +252,7 @@ class HybridDetector:
             # been misassembled away from the proposed plate's center.
             if not centered_standard:
                 refined += detect_partial_pending(roi, self.refiner, refined)
+            before = len(candidates)
             for detection in refined:
                 if not self._complete_lamps(detection, self.refiner.last_mask):
                     continue
@@ -257,6 +263,12 @@ class HybridDetector:
                     continue
                 candidates.append(Detection(detection.state, center,
                     detection.light_centers + offset, detection.confidence))
+            if self.adaptive_roi and len(candidates) == before and proposal.confidence >= .35:
+                extra = recover_lamps(roi, self.color, proposal_center - offset, min(bw, bh), self.refiner)
+                if extra is not None:
+                    candidates.append(Detection(extra.state, extra.center + offset,
+                                                extra.light_centers + offset, extra.confidence))
+                    self.recovered_count += 1
         # Do not suppress proposal boxes using IoU: overlapping padded boxes can
         # contain separate neighboring plates. Deduplicate the refined lamps.
         results: list[Detection] = []

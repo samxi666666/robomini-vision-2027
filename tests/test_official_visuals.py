@@ -70,8 +70,7 @@ class OfficialAssetGeometryTests(unittest.TestCase):
 
     def test_upstream_overview_dark_targets_no_pending(self):
         here = Path(__file__).resolve()
-        source = (here.parents[3] / "work/vendor/robomini_sim-"
-                  "7cb65610682e4e8ed74bf958864138d2b225c704/demo/field_overview.png")
+        source = here.parent / "data" / "field_overview.png"
         if not source.exists():
             self.skipTest("Optional upstream overview image is not bundled in submission")
         frame = cv2.imread(str(source))

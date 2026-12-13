@@ -4,7 +4,7 @@ from .detector import Detector
 
 
 def create_detector(backend="cv", color="blue", *, weights=None,
-                    classes="rune_plate", conf=.25, imgsz=640, device="cpu", padding=.2):
+                    classes="rune_plate", conf=.25, imgsz=640, device="cpu", padding=.2, adaptive_roi=True):
     if backend == "cv":
         if weights:
             raise ValueError("Set --detector yolo-roi when providing YOLO weights")
@@ -22,7 +22,7 @@ def create_detector(backend="cv", color="blue", *, weights=None,
         provider = OnnxProposals(weights, classes=names, conf=conf, imgsz=imgsz, device=device or None)
     else:
         provider = UltralyticsProposals(weights, classes=names, conf=conf, imgsz=imgsz, device=device or None)
-    return HybridDetector(color=color, proposal_provider=provider, padding=padding, classes=names)
+    return HybridDetector(color=color, proposal_provider=provider, padding=padding, classes=names, adaptive_roi=adaptive_roi)
 
 
 def add_detector_arguments(parser):
@@ -32,10 +32,11 @@ def add_detector_arguments(parser):
     parser.add_argument("--yolo-conf", type=float, default=.25)
     parser.add_argument("--yolo-imgsz", type=int, default=640)
     parser.add_argument("--yolo-device", default="cpu", help="Ultralytics device, e.g. cpu or mps")
+    parser.add_argument("--classic-roi", action="store_true", help="Use the 0.3.2 ROI pass only")
     parser.add_argument("--roi-padding", type=float, default=.2, help="fraction added on each ROI side")
 
 
 def detector_from_arguments(args):
     return create_detector(args.detector, args.color, weights=args.yolo_weights,
                            classes=args.yolo_classes, conf=args.yolo_conf, imgsz=args.yolo_imgsz,
-                           device=args.yolo_device, padding=args.roi_padding)
+                           device=args.yolo_device, padding=args.roi_padding, adaptive_roi=not getattr(args, "classic_roi", False))

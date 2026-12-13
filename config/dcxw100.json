@@ -1,0 +1,10 @@
+{
+  "model": "DCXW100",
+  "nominal_megapixels": 1,
+  "image_size": [1280, 720],
+  "rectified_output": true,
+  "K": null,
+  "dist": null,
+  "calibration_status": "not_measured",
+  "note": "720p capture profile only. No additional remapping, no inferred focal length."
+}

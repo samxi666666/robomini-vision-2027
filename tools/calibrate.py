@@ -42,8 +42,8 @@ def main():
     data=dict(image_size=list(size),K=K.tolist(),dist=dist.ravel().tolist(),
               calibration_rms_px=rms,per_view_rms_px=per_view,source_images=filenames,
               demonstration_only=False,
-              next_step='Add measured object_points_m, R_base_camera and t_base_camera_m before app pose use.')
+              next_step='Archive K and dist with the matching camera mode. Preview does not use calibration.')
     p=Path(args.output);p.parent.mkdir(parents=True,exist_ok=True);p.write_text(json.dumps(data,indent=2))
-    print(f'Saved {p}; RMS {rms:.4f}px from {len(objects)} views. Extrinsics/target geometry still required.')
+    print(f'Saved {p}; RMS {rms:.4f}px from {len(objects)} views.')
 
 if __name__=='__main__': main()

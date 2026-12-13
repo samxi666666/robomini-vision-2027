@@ -4,6 +4,7 @@ No subscriptions to simulator-internal IMU, target positions or rotation truth.
 Explicit rune_mode parameter selects the motion model. Referee subscriptions are
 evidence-only: they cannot select targets, models, or trigger firing.
 """
+import os
 from collections import deque
 import json
 import hashlib
@@ -16,8 +17,9 @@ import cv2
 import numpy as np
 import rclpy
 from rclpy.node import Node
+from rclpy.signals import SignalHandlerOptions
 from rclpy.callback_groups import MutuallyExclusiveCallbackGroup
-from rclpy.executors import MultiThreadedExecutor
+from rclpy.executors import MultiThreadedExecutor, ExternalShutdownException
 from rclpy.qos import qos_profile_sensor_data, QoSProfile, ReliabilityPolicy
 from sensor_msgs.msg import Image, CameraInfo
 from std_msgs.msg import String
@@ -49,16 +51,17 @@ class AimNode(Node):
         for key,value in [('side','blue'),('fire_enabled',False),('show',True),
                           ('output_dir','runs/official'),('command_delay_s',.03),('rune_mode','fixed'),
                           ('detector_backend','cv'),('yolo_weights',''),('yolo_classes','rune_plate'),
-                          ('yolo_conf',.25),('yolo_imgsz',640),('yolo_device','cpu'),('roi_padding',.2)]:
+                          ('yolo_conf',.25),('yolo_imgsz',640),('yolo_device','cpu'),('roi_padding',.2),('adaptive_roi',True)]:
             self.declare_parameter(key,value)
         self.side=str(self.get_parameter('side').value)
         self.vision_config={key:self.get_parameter(key).value for key in
                             ['detector_backend','yolo_weights','yolo_classes','yolo_conf',
-                             'yolo_imgsz','yolo_device','roi_padding']}
+                             'yolo_imgsz','yolo_device','roi_padding','adaptive_roi']}
         detector=create_detector(self.vision_config['detector_backend'],self.side,
                                  weights=self.vision_config['yolo_weights'],classes=self.vision_config['yolo_classes'],
                                  conf=self.vision_config['yolo_conf'],imgsz=self.vision_config['yolo_imgsz'],
-                                 device=self.vision_config['yolo_device'],padding=self.vision_config['roi_padding'])
+                                 device=self.vision_config['yolo_device'],padding=self.vision_config['roi_padding'],
+                                 adaptive_roi=self.vision_config['adaptive_roi'])
         if self.vision_config['yolo_weights']:
             self.vision_config['weights_sha256']=hashlib.sha256(
                 Path(self.vision_config['yolo_weights']).expanduser().read_bytes()).hexdigest()
@@ -72,6 +75,7 @@ class AimNode(Node):
         self.K=None;self.dist=None;self.size=None;self.feedback=deque(maxlen=300)
         self.last_referee=None;self.last_image_time=-1e9;self.writer=None;self.frames=0
         self.display_frame=None;self.processing_sim_s=0.
+        self.samples=set()
         self.lost_since=None
         self.pub=self.create_publisher(VisionToGimbal,'/vision_to_gimbal',10)
         self.debug_pub=self.create_publisher(Image,'/vision/debug_image',qos_profile_sensor_data)
@@ -92,7 +96,9 @@ class AimNode(Node):
         self.write('start',session_id=self.session_id,side=self.side,fire_enabled=self.controller.fire_enabled,
                    rune_mode=str(self.get_parameter('rune_mode').value),
                    vision_config=self.vision_config,
-                   simulator_commit='7cb65610682e4e8ed74bf958864138d2b225c704')
+                   simulator_commit=os.environ.get('ROBOMINI_CHECKED_REF'),
+                   scene=os.environ.get('ROBOMINI_SCENE','unspecified'),
+                   dds_profile=Path(os.environ.get('FASTRTPS_DEFAULT_PROFILES_FILE','')).name)
         self.get_logger().info('Visual controller ready; fire_enabled='+str(self.controller.fire_enabled))
 
     def now_s(self):return self.get_clock().now().nanoseconds*1e-9
@@ -215,6 +221,9 @@ class AimNode(Node):
         view=self.controller.detector.annotate(frame,decision.detections)
         pose=decision.pose
         line=f'{mode}: {decision.reason}  yaw={np.degrees(decision.yaw):+.2f} pitch={np.degrees(decision.pitch):+.2f}'
+        # Shade the telemetry header so all text is readable on a bright sky.
+        header=view[:77, :min(view.shape[1], 890)]
+        cv2.addWeighted(header,.26,np.full_like(header,(43,30,18)),.74,0,dst=header)
         cv2.putText(view,line,(12,24),cv2.FONT_HERSHEY_SIMPLEX,.48,(240,240,240),1)
         cv2.putText(view,'Image-based targeting; explicit mode; referee evidence only',(12,46),cv2.FONT_HERSHEY_SIMPLEX,.48,(0,210,255),1)
         if pose is not None:
@@ -226,11 +235,12 @@ class AimNode(Node):
         if self.writer is None:
             self.writer=cv2.VideoWriter(str(self.out/'annotated.mp4'),cv2.VideoWriter_fourcc(*'mp4v'),30,
                                        (msg.width,msg.height))
-        if self.writer.isOpened():self.writer.write(view)
-        debug=Image();debug.header=msg.header;debug.height=msg.height;debug.width=msg.width
-        debug.encoding='bgr8';debug.step=msg.width*3;debug.data=view.tobytes();self.debug_pub.publish(debug)
-        self.status_pub.publish(String(data=line))
-        self.write('frame',image_stamp_s=stamp,mode=mode,yaw_rad=decision.yaw,pitch_rad=decision.pitch,
+        if not self.writer.isOpened():
+            self.write('recording_error',reason='cannot open annotated.mp4')
+            raise RuntimeError('Cannot open video output in '+str(self.out))
+        self.writer.write(view)
+        self.write('frame',video_index=self.frames,image_stamp_s=stamp,
+                   roi_recoveries=int(getattr(self.controller.detector,'recovered_count',0)),mode=mode,yaw_rad=decision.yaw,pitch_rad=decision.pitch,
                    current_yaw_rad=current['yaw'],current_pitch_rad=current['pitch'],fire_request=decision.fire,
                    capture_feedback_sync=sync,
                    paired_capture_feedback=feedback_pose_record(capture),
@@ -256,18 +266,28 @@ class AimNode(Node):
                    pnp_tvec_m=None if pose is None else pose.tvec.tolist(),
                    pnp_rvec_rad=None if pose is None else pose.rvec.tolist(),
                    reprojection_px=None if pose is None else pose.reprojection_error)
-        self.display_frame=view
+        if mode in ('fixed','random_fixed','small','big') and mode not in self.samples and decision.detections:
+            name=f'{mode}_{self.frames:05d}.png'
+            if cv2.imwrite(str(self.out/name),frame,[cv2.IMWRITE_PNG_COMPRESSION,1]):
+                self.samples.add(mode)
         self.frames+=1
+        debug=Image();debug.header=msg.header;debug.height=msg.height;debug.width=msg.width
+        debug.encoding='bgr8';debug.step=msg.width*3;debug.data=view.tobytes();self.debug_pub.publish(debug)
+        self.status_pub.publish(String(data=line))
+        self.display_frame=view
 
     def close(self):
-        if self.feedback:self.send(self.feedback[-1]['yaw'],self.feedback[-1]['pitch'])
+        if self.feedback and rclpy.ok():self.send(self.feedback[-1]['yaw'],self.feedback[-1]['pitch'])
         if self.writer:self.writer.release()
         self.log.close()
         if self.show:cv2.destroyAllWindows()
 
 
 def main(args=None):
-    rclpy.init(args=args);node=None;executor=None
+    # Drain pending callbacks before closing the context on Ctrl-C.
+    # rclpy's default interrupt handler invalidates publishers immediately.
+    rclpy.init(args=args, signal_handler_options=SignalHandlerOptions.NO)
+    node=None;executor=None
     try:
         node=AimNode();executor=MultiThreadedExecutor(num_threads=2);executor.add_node(node)
         while rclpy.ok():
@@ -275,8 +295,12 @@ def main(args=None):
             if node.show and node.display_frame is not None:
                 cv2.imshow('ROBOMINI visual aiming',node.display_frame)
                 if cv2.waitKey(1)&255==ord('q'):break
-    except KeyboardInterrupt:pass
+    except (KeyboardInterrupt, ExternalShutdownException):pass
     finally:
         if executor:executor.shutdown(wait_for_threads=True)
         if node:node.close();node.destroy_node()
         if rclpy.ok():rclpy.shutdown()
+
+
+if __name__ == '__main__':
+    main()
