@@ -11,7 +11,8 @@ import hashlib
 from pathlib import Path
 from datetime import datetime, timezone
 from uuid import uuid4
-from threading import Lock
+import signal
+from threading import Event, Lock
 import time
 import cv2
 import numpy as np
@@ -288,9 +289,13 @@ def main(args=None):
     # rclpy's default interrupt handler invalidates publishers immediately.
     rclpy.init(args=args, signal_handler_options=SignalHandlerOptions.NO)
     node=None;executor=None
+    stop_requested = Event()
+    def stop(signum, frame):
+        stop_requested.set()
+    old_handlers = {sig:signal.signal(sig, stop) for sig in (signal.SIGINT,signal.SIGTERM)}
     try:
         node=AimNode();executor=MultiThreadedExecutor(num_threads=2);executor.add_node(node)
-        while rclpy.ok():
+        while rclpy.ok() and not stop_requested.is_set():
             executor.spin_once(timeout_sec=.02)
             if node.show and node.display_frame is not None:
                 cv2.imshow('ROBOMINI visual aiming',node.display_frame)
@@ -300,6 +305,8 @@ def main(args=None):
         if executor:executor.shutdown(wait_for_threads=True)
         if node:node.close();node.destroy_node()
         if rclpy.ok():rclpy.shutdown()
+        for sig, handler in old_handlers.items():
+            signal.signal(sig, handler)
 
 
 if __name__ == '__main__':
