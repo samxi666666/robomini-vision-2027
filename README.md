@@ -1,4 +1,4 @@
-# ROBOMINI 2027 机甲杯 · 视觉算法 0.4.0
+# ROBOMINI 2027 机甲杯 · 视觉算法 0.5.0
 
 本目录为算法工程根目录。默认路径为 YOLO11n ONNX → 原图 ROI → 传统 CV。相机入口显示灯态，相机和视频入口均不发送控制消息。比赛四阶段验证只在 robomini_sim 中运行。
 
@@ -25,9 +25,23 @@ python -m energy_aim.app --source 0 --color blue
 python -m energy_aim.app --source 0 --output runs/camera.mp4 --log runs/camera.csv
 ```
 
-首次运行需系统相机权限。设备序号可换为 1 等，按 Q 或 Esc 结束。程序主动请求 1280×720，并按实际读回图像核对分辨率。驱动只给出其他尺寸时默认报错，--allow-native-size 可保留原尺寸进行预览。输入可改为本地视频。为避免误覆盖，输出文件须为新路径。录像使用设备报告帧率或 30 fps 编码，处理时间见 CSV。可用 --classic-roi 仅运行旧版裁剪后处理。
+项目为 Windows 准备了便携入口，也可在安装上述依赖后直接运行下列命令。
 
-配置 config/dcxw100.json 使用用户指定的无畸变输出，不再二次重映射。像素规格无法确定 fx、fy、cx、cy。参数未实测时保持为空，相机窗口只显示灯态。tools/calibrate.py 可独立记录棋盘格标定结果。config/demo.json 仅为早期合成回放参数。仿真从 CameraInfo 读取对应图像的 K 和 D，独立于实物模组。
+```bash
+python preview.py
+python tools/audit_camera.py --check
+python -m energy_aim.app --source ../evidence/camera/sample.mp4 --engine opencv
+```
+
+菜单 1 选择相机编号和队伍颜色。关闭占用相机的软件，授予相机权限，遮挡外接镜头确认设备。画面显示 LIVE、尺寸、平均处理帧率和各类灯态数量。按 Q 或 Esc 正常结束并保存 recordings 下的 preview.mp4 和 frames.csv。菜单 2 回放八张棋盘照片和八张仿真样帧，标记 REPLAY。未对 Windows 真机帧率或实物灯效做现场验收。默认 ONNX Runtime 与便携入口 OpenCV DNN 共用同一份 ONNX 和前后处理。
+
+相机请求 1280×720 并核对读回尺寸。--allow-native-size 只供预览其他分辨率。--output 和 --log 要使用新路径。实时录像依据采样时刻对齐固定编码时钟（上限 30 fps），不足处保持前一幅画面。CSV 每行对应一次处理，video_index 为 -1 表示同一编码时隙未重复写画面。显示的处理帧率与编码帧率不同。
+
+config/dcxw100.json 已导入 20261216_214833_055640 批次的复算结果。原始 50 张，按每张重投影误差的中位数加三倍稳健标准差单次剔除第 18、19、20 张，47 张拟合 RMS 0.786 px。连续五折留出 RMS 由 1.294 变为 1.291 px。实拍棋盘格估计边长 22.75 mm，画面右侧覆盖偏少。releases/dcxw100 保存原参数、50 组角点、照片摘要和误差明细。audit_camera.py 可基于角点复算，有原始会话目录时加 --photos 路径可额外复核照片。复算不覆盖配置。
+
+标配保留原画面。仅对相同模组、焦距与采集模式的未校正画面选用 --undistort，文件须另带 --camera-video。切勿把标定套在混合样片、已校正流或其他设备上。RAW K 表示分辨率与配置相符，不核验设备身份。仿真始终从 CameraInfo 读取 K 和 D。实物预览不接入仿真控制。
+
+本包 evidence 为 2026 年 12 月 13 日 v0.4.1 归档的双场景会话及 12 月 16 日实拍样本。v0.5.0 对原仿真录像与事件逐帧复核，没有重新运行 Gazebo。checks/v0.4.1 为原环境日志，checks/camera 为新增实拍与回放核查。若需重建样片，使用 python tools/make_preview.py ../evidence new_sample.mp4。
 
 ## 仿真复现
 

@@ -1,0 +1,693 @@
+{
+  "opencv": "4.12.0",
+  "numpy": "2.2.6",
+  "corner_source": "OpenCV 4.12.0 findChessboardCornersSB",
+  "full_refit_rms_px": 1.246733797191754,
+  "original_rms_px": 1.2467890565267263,
+  "threshold_px": 1.6531876159757375,
+  "excluded": [
+    "view_018.png",
+    "view_019.png",
+    "view_020.png"
+  ],
+  "profile": {
+    "model": "DCXW100",
+    "nominal_megapixels": 1,
+    "image_size": [
+      1280,
+      720
+    ],
+    "K": [
+      [
+        722.0587817003616,
+        0.0,
+        693.9394505481034
+      ],
+      [
+        0.0,
+        719.7555101351478,
+        376.7318572127026
+      ],
+      [
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "dist": [
+      0.1400873476650534,
+      -0.2616621765171058,
+      -0.0006578832436434695,
+      0.0005011772604658552,
+      0.10553941950556187
+    ],
+    "calibration_status": "measured_filtered",
+    "calibration_rms_px": 0.785607913206328,
+    "used_views": 47,
+    "total_views": 50,
+    "session": "20261216_214833_055640",
+    "square_size_mm": [
+      22.75,
+      22.75
+    ],
+    "square_size_source": "photo_estimate_uniform_scale",
+    "inner_corners": [
+      9,
+      6
+    ],
+    "distortion_model": "opencv_k1_k2_p1_p2_k3",
+    "remap_by_default": false,
+    "note": "Estimated on the delivered 720p stream. Do not apply two corrections."
+  },
+  "held_out_full": {
+    "median_px": 0.7885309159755707,
+    "mean_px": 0.951078992486,
+    "rms_px": 1.2937705054973072
+  },
+  "held_out_filtered": {
+    "median_px": 0.7387837171554565,
+    "mean_px": 0.9488910233974457,
+    "rms_px": 1.2906023065818824
+  },
+  "folds": [
+    {
+      "test": [
+        "view_001.png",
+        "view_002.png",
+        "view_003.png",
+        "view_004.png",
+        "view_005.png",
+        "view_006.png",
+        "view_007.png",
+        "view_008.png",
+        "view_009.png",
+        "view_010.png"
+      ],
+      "excluded_train": [
+        "view_018.png",
+        "view_019.png",
+        "view_020.png"
+      ],
+      "cutoff_px": 1.7307329331040382,
+      "full_and_filtered_px": [
+        [
+          0.5171107649803162,
+          0.6063361763954163
+        ],
+        [
+          0.36893194913864136,
+          0.3584119975566864
+        ],
+        [
+          0.6781136989593506,
+          0.6814466714859009
+        ],
+        [
+          0.41066569089889526,
+          0.43948790431022644
+        ],
+        [
+          1.1226667165756226,
+          1.058769702911377
+        ],
+        [
+          0.7996748089790344,
+          0.7815712690353394
+        ],
+        [
+          0.6357064247131348,
+          0.6821741461753845
+        ],
+        [
+          0.3319646418094635,
+          0.30628639459609985
+        ],
+        [
+          1.0641428232192993,
+          1.0259759426116943
+        ],
+        [
+          0.6462787389755249,
+          0.6025056838989258
+        ]
+      ]
+    },
+    {
+      "test": [
+        "view_011.png",
+        "view_012.png",
+        "view_013.png",
+        "view_014.png",
+        "view_015.png",
+        "view_016.png",
+        "view_017.png",
+        "view_018.png",
+        "view_019.png",
+        "view_020.png"
+      ],
+      "excluded_train": [
+        "view_021.png",
+        "view_023.png"
+      ],
+      "cutoff_px": 1.4991962549865245,
+      "full_and_filtered_px": [
+        [
+          0.9349936246871948,
+          0.9403621554374695
+        ],
+        [
+          0.7945608496665955,
+          0.8244186043739319
+        ],
+        [
+          0.4799577295780182,
+          0.49193432927131653
+        ],
+        [
+          0.4528569281101227,
+          0.4531101882457733
+        ],
+        [
+          0.8254786729812622,
+          0.857175886631012
+        ],
+        [
+          0.6754142642021179,
+          0.7022203803062439
+        ],
+        [
+          0.47608986496925354,
+          0.524099588394165
+        ],
+        [
+          6.2416582107543945,
+          6.252028942108154
+        ],
+        [
+          2.3137359619140625,
+          2.3190603256225586
+        ],
+        [
+          2.114339590072632,
+          2.1114625930786133
+        ]
+      ]
+    },
+    {
+      "test": [
+        "view_021.png",
+        "view_022.png",
+        "view_023.png",
+        "view_024.png",
+        "view_025.png",
+        "view_026.png",
+        "view_027.png",
+        "view_028.png",
+        "view_029.png",
+        "view_030.png"
+      ],
+      "excluded_train": [
+        "view_018.png",
+        "view_019.png",
+        "view_020.png"
+      ],
+      "cutoff_px": 1.4206778698384763,
+      "full_and_filtered_px": [
+        [
+          1.5262200832366943,
+          1.6625086069107056
+        ],
+        [
+          1.5256239175796509,
+          1.4061505794525146
+        ],
+        [
+          1.5491204261779785,
+          1.4502865076065063
+        ],
+        [
+          1.4610846042633057,
+          1.3511122465133667
+        ],
+        [
+          0.36933302879333496,
+          0.3754124045372009
+        ],
+        [
+          0.9060946702957153,
+          1.0313310623168945
+        ],
+        [
+          1.0383918285369873,
+          0.9275347590446472
+        ],
+        [
+          1.1071746349334717,
+          1.2666876316070557
+        ],
+        [
+          0.7834593653678894,
+          0.7298339009284973
+        ],
+        [
+          0.6957847476005554,
+          0.6223247647285461
+        ]
+      ]
+    },
+    {
+      "test": [
+        "view_031.png",
+        "view_032.png",
+        "view_033.png",
+        "view_034.png",
+        "view_035.png",
+        "view_036.png",
+        "view_037.png",
+        "view_038.png",
+        "view_039.png",
+        "view_040.png"
+      ],
+      "excluded_train": [
+        "view_018.png",
+        "view_019.png",
+        "view_020.png"
+      ],
+      "cutoff_px": 1.8719354165166617,
+      "full_and_filtered_px": [
+        [
+          0.823309600353241,
+          0.8489721417427063
+        ],
+        [
+          0.793602466583252,
+          0.7477335333824158
+        ],
+        [
+          0.3696129322052002,
+          0.4003851115703583
+        ],
+        [
+          1.258973479270935,
+          1.2180473804473877
+        ],
+        [
+          1.1511307954788208,
+          1.1207033395767212
+        ],
+        [
+          0.38808485865592957,
+          0.39180195331573486
+        ],
+        [
+          1.0103402137756348,
+          0.965833842754364
+        ],
+        [
+          0.6605150699615479,
+          0.6090712547302246
+        ],
+        [
+          0.8518721461296082,
+          0.800606906414032
+        ],
+        [
+          0.8979503512382507,
+          0.8476765751838684
+        ]
+      ]
+    },
+    {
+      "test": [
+        "view_041.png",
+        "view_042.png",
+        "view_043.png",
+        "view_044.png",
+        "view_045.png",
+        "view_046.png",
+        "view_047.png",
+        "view_048.png",
+        "view_049.png",
+        "view_050.png"
+      ],
+      "excluded_train": [
+        "view_018.png",
+        "view_019.png",
+        "view_020.png"
+      ],
+      "cutoff_px": 1.9225389228522778,
+      "full_and_filtered_px": [
+        [
+          0.44424355030059814,
+          0.46431246399879456
+        ],
+        [
+          1.3269180059432983,
+          1.3349430561065674
+        ],
+        [
+          0.4913421869277954,
+          0.48262956738471985
+        ],
+        [
+          0.4910754859447479,
+          0.5074535012245178
+        ],
+        [
+          0.5467581748962402,
+          0.56595778465271
+        ],
+        [
+          1.3638718128204346,
+          1.365029215812683
+        ],
+        [
+          0.5428649187088013,
+          0.5784475803375244
+        ],
+        [
+          0.26712337136268616,
+          0.2824353277683258
+        ],
+        [
+          0.3271813988685608,
+          0.3489609360694885
+        ],
+        [
+          0.7005495429039001,
+          0.7215283513069153
+        ]
+      ]
+    }
+  ],
+  "corner_min": [
+    23.14792823791504,
+    15.962505340576172
+  ],
+  "corner_max": [
+    938.8021850585938,
+    663.2725219726562
+  ],
+  "views": [
+    {
+      "name": "view_001.png",
+      "included": true,
+      "original_rms_px": 0.5135636925697327,
+      "filtered_model_rms_px": 0.5671908259391785
+    },
+    {
+      "name": "view_002.png",
+      "included": true,
+      "original_rms_px": 0.33141374588012695,
+      "filtered_model_rms_px": 0.32205867767333984
+    },
+    {
+      "name": "view_003.png",
+      "included": true,
+      "original_rms_px": 0.6474526524543762,
+      "filtered_model_rms_px": 0.6509246230125427
+    },
+    {
+      "name": "view_004.png",
+      "included": true,
+      "original_rms_px": 0.43081438541412354,
+      "filtered_model_rms_px": 0.45970556139945984
+    },
+    {
+      "name": "view_005.png",
+      "included": true,
+      "original_rms_px": 1.0800076723098755,
+      "filtered_model_rms_px": 1.0300214290618896
+    },
+    {
+      "name": "view_006.png",
+      "included": true,
+      "original_rms_px": 0.7918751239776611,
+      "filtered_model_rms_px": 0.7805140018463135
+    },
+    {
+      "name": "view_007.png",
+      "included": true,
+      "original_rms_px": 0.655146062374115,
+      "filtered_model_rms_px": 0.6869977116584778
+    },
+    {
+      "name": "view_008.png",
+      "included": true,
+      "original_rms_px": 0.3189994692802429,
+      "filtered_model_rms_px": 0.3013569712638855
+    },
+    {
+      "name": "view_009.png",
+      "included": true,
+      "original_rms_px": 1.038277268409729,
+      "filtered_model_rms_px": 1.0118544101715088
+    },
+    {
+      "name": "view_010.png",
+      "included": true,
+      "original_rms_px": 0.6392072439193726,
+      "filtered_model_rms_px": 0.6118401885032654
+    },
+    {
+      "name": "view_011.png",
+      "included": true,
+      "original_rms_px": 0.910442054271698,
+      "filtered_model_rms_px": 0.9143803119659424
+    },
+    {
+      "name": "view_012.png",
+      "included": true,
+      "original_rms_px": 0.7225534915924072,
+      "filtered_model_rms_px": 0.7064006328582764
+    },
+    {
+      "name": "view_013.png",
+      "included": true,
+      "original_rms_px": 0.45685574412345886,
+      "filtered_model_rms_px": 0.42921116948127747
+    },
+    {
+      "name": "view_014.png",
+      "included": true,
+      "original_rms_px": 0.42014485597610474,
+      "filtered_model_rms_px": 0.386592835187912
+    },
+    {
+      "name": "view_015.png",
+      "included": true,
+      "original_rms_px": 0.7372103929519653,
+      "filtered_model_rms_px": 0.7436413764953613
+    },
+    {
+      "name": "view_016.png",
+      "included": true,
+      "original_rms_px": 0.6640974879264832,
+      "filtered_model_rms_px": 0.657415509223938
+    },
+    {
+      "name": "view_017.png",
+      "included": true,
+      "original_rms_px": 0.4372677803039551,
+      "filtered_model_rms_px": 0.43292567133903503
+    },
+    {
+      "name": "view_018.png",
+      "included": false,
+      "original_rms_px": 6.209003925323486,
+      "filtered_model_rms_px": 6.217013835906982
+    },
+    {
+      "name": "view_019.png",
+      "included": false,
+      "original_rms_px": 2.332327127456665,
+      "filtered_model_rms_px": 2.3421454429626465
+    },
+    {
+      "name": "view_020.png",
+      "included": false,
+      "original_rms_px": 2.1453559398651123,
+      "filtered_model_rms_px": 2.168262243270874
+    },
+    {
+      "name": "view_021.png",
+      "included": true,
+      "original_rms_px": 1.627869963645935,
+      "filtered_model_rms_px": 1.6888116598129272
+    },
+    {
+      "name": "view_022.png",
+      "included": true,
+      "original_rms_px": 1.4316444396972656,
+      "filtered_model_rms_px": 1.3782386779785156
+    },
+    {
+      "name": "view_023.png",
+      "included": true,
+      "original_rms_px": 1.5025840997695923,
+      "filtered_model_rms_px": 1.4570848941802979
+    },
+    {
+      "name": "view_024.png",
+      "included": true,
+      "original_rms_px": 1.386528730392456,
+      "filtered_model_rms_px": 1.3386729955673218
+    },
+    {
+      "name": "view_025.png",
+      "included": true,
+      "original_rms_px": 0.3531188666820526,
+      "filtered_model_rms_px": 0.3704122304916382
+    },
+    {
+      "name": "view_026.png",
+      "included": true,
+      "original_rms_px": 0.9744181632995605,
+      "filtered_model_rms_px": 1.0323821306228638
+    },
+    {
+      "name": "view_027.png",
+      "included": true,
+      "original_rms_px": 0.914383590221405,
+      "filtered_model_rms_px": 0.8643291592597961
+    },
+    {
+      "name": "view_028.png",
+      "included": true,
+      "original_rms_px": 1.1729140281677246,
+      "filtered_model_rms_px": 1.2450319528579712
+    },
+    {
+      "name": "view_029.png",
+      "included": true,
+      "original_rms_px": 0.5495222210884094,
+      "filtered_model_rms_px": 0.512564480304718
+    },
+    {
+      "name": "view_030.png",
+      "included": true,
+      "original_rms_px": 0.6376534104347229,
+      "filtered_model_rms_px": 0.6148014664649963
+    },
+    {
+      "name": "view_031.png",
+      "included": true,
+      "original_rms_px": 0.6977347731590271,
+      "filtered_model_rms_px": 0.7319148778915405
+    },
+    {
+      "name": "view_032.png",
+      "included": true,
+      "original_rms_px": 0.4476064145565033,
+      "filtered_model_rms_px": 0.4373684227466583
+    },
+    {
+      "name": "view_033.png",
+      "included": true,
+      "original_rms_px": 0.4973805546760559,
+      "filtered_model_rms_px": 0.5124132633209229
+    },
+    {
+      "name": "view_034.png",
+      "included": true,
+      "original_rms_px": 0.9142513275146484,
+      "filtered_model_rms_px": 0.9094881415367126
+    },
+    {
+      "name": "view_035.png",
+      "included": true,
+      "original_rms_px": 0.8361073136329651,
+      "filtered_model_rms_px": 0.8348681330680847
+    },
+    {
+      "name": "view_036.png",
+      "included": true,
+      "original_rms_px": 0.5825792551040649,
+      "filtered_model_rms_px": 0.592950701713562
+    },
+    {
+      "name": "view_037.png",
+      "included": true,
+      "original_rms_px": 0.6593066453933716,
+      "filtered_model_rms_px": 0.6478695273399353
+    },
+    {
+      "name": "view_038.png",
+      "included": true,
+      "original_rms_px": 0.3794122338294983,
+      "filtered_model_rms_px": 0.365142822265625
+    },
+    {
+      "name": "view_039.png",
+      "included": true,
+      "original_rms_px": 0.501615583896637,
+      "filtered_model_rms_px": 0.4874092638492584
+    },
+    {
+      "name": "view_040.png",
+      "included": true,
+      "original_rms_px": 0.5320345759391785,
+      "filtered_model_rms_px": 0.519667387008667
+    },
+    {
+      "name": "view_041.png",
+      "included": true,
+      "original_rms_px": 0.3297024071216583,
+      "filtered_model_rms_px": 0.3340419828891754
+    },
+    {
+      "name": "view_042.png",
+      "included": true,
+      "original_rms_px": 1.1798818111419678,
+      "filtered_model_rms_px": 1.1872453689575195
+    },
+    {
+      "name": "view_043.png",
+      "included": true,
+      "original_rms_px": 0.45561835169792175,
+      "filtered_model_rms_px": 0.44739973545074463
+    },
+    {
+      "name": "view_044.png",
+      "included": true,
+      "original_rms_px": 0.3926125168800354,
+      "filtered_model_rms_px": 0.40359535813331604
+    },
+    {
+      "name": "view_045.png",
+      "included": true,
+      "original_rms_px": 0.5337123870849609,
+      "filtered_model_rms_px": 0.5459538102149963
+    },
+    {
+      "name": "view_046.png",
+      "included": true,
+      "original_rms_px": 1.2525776624679565,
+      "filtered_model_rms_px": 1.253906011581421
+    },
+    {
+      "name": "view_047.png",
+      "included": true,
+      "original_rms_px": 0.5595117211341858,
+      "filtered_model_rms_px": 0.5871790051460266
+    },
+    {
+      "name": "view_048.png",
+      "included": true,
+      "original_rms_px": 0.24082525074481964,
+      "filtered_model_rms_px": 0.24874399602413177
+    },
+    {
+      "name": "view_049.png",
+      "included": true,
+      "original_rms_px": 0.2343882918357849,
+      "filtered_model_rms_px": 0.2505294382572174
+    },
+    {
+      "name": "view_050.png",
+      "included": true,
+      "original_rms_px": 0.6998648047447205,
+      "filtered_model_rms_px": 0.7189458608627319
+    }
+  ]
+}

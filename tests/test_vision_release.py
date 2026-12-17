@@ -30,8 +30,11 @@ class CameraProfileTests(TestCase):
     def test_capture_profile_has_no_invented_intrinsics(self):
         p=json.loads(PROFILE.read_text())
         self.assertEqual(p['image_size'], [1280,720])
-        self.assertIsNone(p['K'])
-        self.assertIsNone(p['dist'])
+        record=json.loads((PROFILE.parents[1]/'releases/dcxw100/audit.json').read_text())
+        self.assertEqual(p,record['profile'])
+        self.assertEqual(p['used_views'],47)
+        self.assertEqual(len(p['dist']),5)
+        self.assertFalse(p['remap_by_default'])
 
     def test_capture_requests_correct_size(self):
         cap=Mock()

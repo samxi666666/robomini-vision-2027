@@ -11,3 +11,4 @@ build/
 install/
 log/
 runtime_onnx/
+recordings/

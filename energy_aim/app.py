@@ -4,9 +4,11 @@ import csv
 import json
 from pathlib import Path
 import time
+import sys
 
 import cv2
 
+from .camera_profile import CameraProfile, portable_detector
 from .detector_factory import add_detector_arguments, detector_from_arguments
 
 
@@ -34,6 +36,28 @@ def verify_size(frame, expected):
     return actual
 
 
+def open_source(source, live, size, flexible):
+    backends = [cv2.CAP_DSHOW, cv2.CAP_MSMF] if live and sys.platform=='win32' else [cv2.CAP_ANY]
+    errors = []
+    for backend in backends:
+        cap = cv2.VideoCapture(source, backend)
+        try:
+            if not cap.isOpened():
+                raise RuntimeError('cannot open')
+            if live:
+                configure_camera(cap,size)
+            for _ in range(8 if live else 1):
+                ok, first = cap.read()
+                if ok and first is not None:
+                    verify_size(first,size if live and not flexible else None)
+                    return cap, first
+            raise RuntimeError('empty input')
+        except (RuntimeError, ValueError, cv2.error) as exc:
+            errors.append(str(exc))
+            cap.release()
+    raise RuntimeError(f'Input {source!r}: '+', '.join(errors))
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument('--source', default='0', help='camera index or video filename')
@@ -44,12 +68,20 @@ def main():
     ap.add_argument('--output', type=Path, help='annotated MP4')
     ap.add_argument('--headless', action='store_true')
     ap.add_argument('--frames', type=int, help='process at most N frames')
+    ap.add_argument('--engine', choices=['default','opencv'], default='default',
+                    help='opencv uses the bundled ONNX via OpenCV DNN on CPU')
+    ap.add_argument('--undistort', action='store_true', help='Explicitly remap the calibrated 720p stream once')
+    ap.add_argument('--camera-video', action='store_true', help='Input is a recording from the calibrated camera')
     add_detector_arguments(ap)
     ap.set_defaults(detector='yolo-roi')
     args = ap.parse_args()
     if args.detector == 'yolo-roi' and not args.yolo_weights:
         args.yolo_weights = str(PROFILE.parents[1]/'models/rune_plate_harsh_v1.onnx')
     source, live = source_type(args.source)
+    if args.undistort and not (live or args.camera_video):
+        ap.error('For a file, use --camera-video only with recordings from the same camera')
+    if args.undistort and args.allow_native_size:
+        ap.error('Cannot apply a fixed calibration at a different resolution')
     dests = [p.resolve() for p in (args.log, args.output) if p]
     if len(set(dests)) != len(dests) or Path(args.source).resolve() in dests:
         ap.error('Use separate paths for source, log and output.')
@@ -61,35 +93,40 @@ def main():
         ap.error('--output requires .mp4')
     try:
         profile = json.loads(args.profile.read_text(encoding='utf-8'))
-        size = profile['image_size']
-        if len(size) != 2 or not all(isinstance(v, int) and v > 0 for v in size):
-            raise ValueError('Invalid profile image_size')
-        detector = detector_from_arguments(args)
+        geometry = CameraProfile(profile)
+        size = geometry.size
+        detector = portable_detector(args) if args.engine=='opencv' else detector_from_arguments(args)
     except (KeyError, ValueError, OSError, RuntimeError, ImportError) as exc:
         ap.error(str(exc))
     for path in dests:
         path.parent.mkdir(parents=True, exist_ok=True)
-    cap = cv2.VideoCapture(source)
+    cap, first = open_source(source, live, size, args.allow_native_size)
     writer = log_file = None
     index = 0
+    last_slot = -1
+    first_time = None
     expected = size if live and not args.allow_native_size else None
     try:
-        if not cap.isOpened():
-            raise RuntimeError(f'Could not open {source!r}. Check camera permission or video path.')
-        if live:
-            configure_camera(cap, size)
         fps = cap.get(cv2.CAP_PROP_FPS)
         fps = fps if 0 < fps < 500 else 30.
+        if live:
+            fps = min(fps,30.)
+        last_view = None
         started = time.monotonic()
         while args.frames is None or index < args.frames:
             tick = time.monotonic()
-            ok, frame = cap.read()
+            ok, frame = (True, first) if index==0 else cap.read()
             if not ok or frame is None:
                 if index == 0 or live:
                     raise RuntimeError(f'No camera/video frame available at index {index}.')
                 break
             actual = verify_size(frame, expected)
             expected = actual
+            matched = (live or args.camera_video) and actual==size
+            if args.camera_video and not matched:
+                raise ValueError('Recording does not match the calibrated resolution')
+            if args.undistort:
+                frame = geometry.correct(frame)
             stamp = time.monotonic() - started if live else index/fps
             detections = detector.detect(frame)
             view = detector.annotate(frame, detections)
@@ -98,9 +135,14 @@ def main():
             row = dict(frame=index, time_s=round(stamp, 6), width=actual[0], height=actual[1],
                        **counts, roi_count=len(getattr(detector, 'last_rois', [])),
                        recovered_rois=getattr(detector, 'recovered_count', 0))
+            row.update(input_kind='camera' if live else 'replay', profile_match=int(matched),
+                       remapped=int(args.undistort), engine=args.engine,
+                       elapsed_ms=round(1000*(time.monotonic()-tick),2))
             rate = (index+1)/max(1e-6, time.monotonic()-started)
-            title = f"{profile['model']+' profile' if live else 'VIDEO'}   {actual[0]}x{actual[1]}   " \
+            title = f"{'LIVE' if live else 'REPLAY'}   {actual[0]}x{actual[1]}   " \
                     f"{args.detector}   {rate:.1f} fps   ROI {row['roi_count']}"
+            label = 'CORRECTED' if args.undistort else ('RAW K' if matched else 'RAW')
+            title += f"   {label}   t={stamp:.2f}s"
             info = f"PENDING {row['pending']}    ACTIVE {row['activated']}    " \
                    f"PARTIAL {row['partial_pending']}    RECOVERED ROI {row['recovered_rois']}"
             for y, text in ((24, title),(49, info)):
@@ -111,7 +153,20 @@ def main():
                     writer = cv2.VideoWriter(str(args.output), cv2.VideoWriter_fourcc(*'mp4v'), fps, actual)
                     if not writer.isOpened():
                         raise RuntimeError('VideoWriter failed. Check available codecs and output path.')
-                writer.write(view)
+                if first_time is None:
+                    first_time = stamp
+                # Live MP4 has a constant clock. Hold the last image until the next
+                # real sample. Do not invent CSV rows for the held frames.
+                slot = round((stamp-first_time)*fps) if live else index
+                previous = last_slot
+                if slot>last_slot:
+                    for _ in range(last_slot+1, slot):
+                        writer.write(last_view)
+                    writer.write(view)
+                    last_slot = slot
+                    last_view = view.copy()
+                row.update(video_index=slot if slot>previous else -1,
+                           encoded_fps=fps)
             if args.log:
                 if log_file is None:
                     log_file = args.log.open('x', newline='', encoding='utf-8')
@@ -122,7 +177,8 @@ def main():
             if not args.headless:
                 cv2.imshow('ROBOMINI | Lamp states', view)
                 wait_ms = 1 if live else max(1, round(1000*(1/fps-(time.monotonic()-tick))))
-                if cv2.waitKey(wait_ms) & 255 in (ord('q'),27):
+                if (cv2.waitKey(wait_ms) & 255 in (ord('q'),ord('Q'),27)
+                    or cv2.getWindowProperty('ROBOMINI | Lamp states',cv2.WND_PROP_VISIBLE)==0):
                     break
     finally:
         cap.release()
@@ -133,7 +189,7 @@ def main():
         if not args.headless:
             cv2.destroyAllWindows()
     print(json.dumps(dict(frames=index, input=args.source, image_size=actual, camera_input=live,
-                          detector_backend=args.detector, calibrated=False), ensure_ascii=False))
+                          detector_backend=args.detector, calibrated=matched, remapped=args.undistort, engine=args.engine), ensure_ascii=False))
 
 
 if __name__ == '__main__':

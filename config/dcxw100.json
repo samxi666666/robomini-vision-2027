@@ -1,10 +1,49 @@
 {
   "model": "DCXW100",
   "nominal_megapixels": 1,
-  "image_size": [1280, 720],
-  "rectified_output": true,
-  "K": null,
-  "dist": null,
-  "calibration_status": "not_measured",
-  "note": "720p capture profile only. No additional remapping, no inferred focal length."
+  "image_size": [
+    1280,
+    720
+  ],
+  "K": [
+    [
+      722.0587817003616,
+      0.0,
+      693.9394505481034
+    ],
+    [
+      0.0,
+      719.7555101351478,
+      376.7318572127026
+    ],
+    [
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "dist": [
+    0.1400873476650534,
+    -0.2616621765171058,
+    -0.0006578832436434695,
+    0.0005011772604658552,
+    0.10553941950556187
+  ],
+  "calibration_status": "measured_filtered",
+  "calibration_rms_px": 0.785607913206328,
+  "used_views": 47,
+  "total_views": 50,
+  "session": "20261216_214833_055640",
+  "square_size_mm": [
+    22.75,
+    22.75
+  ],
+  "square_size_source": "photo_estimate_uniform_scale",
+  "inner_corners": [
+    9,
+    6
+  ],
+  "distortion_model": "opencv_k1_k2_p1_p2_k3",
+  "remap_by_default": false,
+  "note": "Estimated on the delivered 720p stream. Do not apply two corrections."
 }
