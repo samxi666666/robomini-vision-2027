@@ -95,7 +95,7 @@ def run(start, count, folder):
             frame, refs = sample(start+k, condition, k>=count)
             boxes = provider(frame)
             for i, adaptive in enumerate((False, True)):
-                det = HybridDetector(proposal_provider=lambda _: boxes, adaptive_roi=adaptive)
+                det = HybridDetector(proposal_provider=lambda _: boxes, adaptive_roi=adaptive, sector_check=False)
                 found = det.detect(frame)
                 scores[i].update(evaluate(found, refs))
                 if k == 0:

@@ -21,6 +21,7 @@ import numpy as np
 from .detector import Detection, Detector, annotate as annotate_geometry
 from .partial_detection import detect_partial_pending
 from .roi_recovery import recover_lamps
+from .sector_check import proposal_view, sector_lamps
 
 
 @dataclass(frozen=True)
@@ -147,7 +148,7 @@ class HybridDetector:
     def __init__(self, color: str = "blue", *,
                  proposal_provider: Callable[[np.ndarray], Iterable[Proposal]],
                  padding: float = .2, classes: Sequence[str] = ("rune_plate",),
-                 adaptive_roi: bool = True):
+                 adaptive_roi: bool = True, sector_check: bool = True):
         if not callable(proposal_provider):
             raise TypeError("proposal_provider must be callable")
         if not math.isfinite(float(padding)) or float(padding) < 0:
@@ -158,6 +159,9 @@ class HybridDetector:
         self.classes = _classes(classes)
         self.refiner = Detector(color)
         self.adaptive_roi = adaptive_roi
+        self.sector_check = bool(adaptive_roi and sector_check)
+        self.view_mode = "raw"
+        self.sector_count = self.pair_vetoes = 0
         self.recovered_count = 0
         self.last_rois: list[tuple[int, int, int, int]] = []
         self.last_roi_proposals: list[Proposal] = []
@@ -215,7 +219,9 @@ class HybridDetector:
         self.last_roi_proposals = []
         h, w = frame.shape[:2]
         candidates = []
-        for proposal in self.proposal_provider(frame):
+        self.sector_count = self.pair_vetoes = 0
+        view, self.view_mode = proposal_view(frame) if self.sector_check else (frame, 'raw')
+        for proposal in self.proposal_provider(view):
             if not isinstance(proposal, Proposal):
                 raise TypeError("proposal_provider must yield Proposal instances")
             if proposal.class_name not in self.classes:
@@ -269,6 +275,20 @@ class HybridDetector:
                     candidates.append(Detection(extra.state, extra.center + offset,
                                                 extra.light_centers + offset, extra.confidence))
                     self.recovered_count += 1
+            if (self.view_mode != 'raw' and proposal.confidence >= .35
+                    and min(bw,bh) >= .65*max(bw,bh)):
+                # Compare only observations belonging to this specific proposal.
+                local = candidates[before:]
+                if any(d.state == 'pending' for d in local):
+                    continue
+                extra, veto = sector_lamps(roi,self.color,proposal_center-offset,min(bw,bh))
+                if veto:
+                    self.pair_vetoes += sum(d.state=='activated' for d in local)
+                    candidates[before:] = [d for d in local if d.state != 'activated']
+                if extra is not None and (extra.state=='pending' or not local):
+                    candidates[before:] = [Detection(extra.state,extra.center+offset,
+                                                      extra.light_centers+offset,extra.confidence)]
+                    self.sector_count += 1
         # Do not suppress proposal boxes using IoU: overlapping padded boxes can
         # contain separate neighboring plates. Deduplicate the refined lamps.
         results: list[Detection] = []

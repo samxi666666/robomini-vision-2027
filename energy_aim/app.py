@@ -135,6 +135,9 @@ def main():
             row = dict(frame=index, time_s=round(stamp, 6), width=actual[0], height=actual[1],
                        **counts, roi_count=len(getattr(detector, 'last_rois', [])),
                        recovered_rois=getattr(detector, 'recovered_count', 0))
+            row.update(proposal_view=getattr(detector,'view_mode','raw'),
+                       sector_candidates=getattr(detector,'sector_count',0),
+                       vetoed_pairs=getattr(detector,'pair_vetoes',0))
             row.update(input_kind='camera' if live else 'replay', profile_match=int(matched),
                        remapped=int(args.undistort), engine=args.engine,
                        elapsed_ms=round(1000*(time.monotonic()-tick),2))
@@ -144,7 +147,7 @@ def main():
             label = 'CORRECTED' if args.undistort else ('RAW K' if matched else 'RAW')
             title += f"   {label}   t={stamp:.2f}s"
             info = f"PENDING {row['pending']}    ACTIVE {row['activated']}    " \
-                   f"PARTIAL {row['partial_pending']}    RECOVERED ROI {row['recovered_rois']}"
+                   f"PARTIAL {row['partial_pending']}    VIEW {row['proposal_view']}    SECTOR {row['sector_candidates']}"
             for y, text in ((24, title),(49, info)):
                 cv2.putText(view,text,(12,y),0,.55,(18,22,22),3,cv2.LINE_AA)
                 cv2.putText(view,text,(12,y),0,.55,(248,250,245),1,cv2.LINE_AA)

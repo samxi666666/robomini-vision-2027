@@ -241,6 +241,9 @@ class AimNode(Node):
             raise RuntimeError('Cannot open video output in '+str(self.out))
         self.writer.write(view)
         self.write('frame',video_index=self.frames,image_stamp_s=stamp,
+                   proposal_view=getattr(self.controller.detector,'view_mode','raw'),
+                   sector_candidates=int(getattr(self.controller.detector,'sector_count',0)),
+                   vetoed_pairs=int(getattr(self.controller.detector,'pair_vetoes',0)),
                    roi_recoveries=int(getattr(self.controller.detector,'recovered_count',0)),mode=mode,yaw_rad=decision.yaw,pitch_rad=decision.pitch,
                    current_yaw_rad=current['yaw'],current_pitch_rad=current['pitch'],fire_request=decision.fire,
                    capture_feedback_sync=sync,

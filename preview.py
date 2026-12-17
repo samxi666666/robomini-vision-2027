@@ -22,7 +22,7 @@ def main():
     import cv2
     cv2.setNumThreads(3)
     os.chdir(ROOT)
-    print('ROBOMINI    |    DCXW100    |    YOLO + ROI + CV    |    0.5.0')
+    print('ROBOMINI    |    DCXW100    |    YOLO + ROI + CV    |    0.6.0')
     print('关闭系统“相机”等占用镜头的程序。实机模式会在本地保存带标注录像与帧日志。')
     print('按 Q 或 Esc 结束。录像只用于记录本次画面，请避开个人信息。')
     while True:

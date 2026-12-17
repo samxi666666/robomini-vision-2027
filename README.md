@@ -1,6 +1,14 @@
-# ROBOMINI 2027 机甲杯 · 视觉算法 0.5.0
+# ROBOMINI 2027 机甲杯 · 视觉算法 0.6.0
 
 本目录为算法工程根目录。默认路径为 YOLO11n ONNX → 原图 ROI → 传统 CV。相机入口显示灯态，相机和视频入口均不发送控制消息。比赛四阶段验证只在 robomini_sim 中运行。
+
+## 本版变更
+
+已装入 720P 标定配置和冻结 ONNX。默认每帧只运行一次 YOLO，先判断是否需要对候选检测图进行降噪或曝光补偿。灯效分组始终在输入图像的原始分辨率进行。退化图增加四方向色差复核，三灯观测保留部分状态，不用合成的灯点补齐。新功能仅用于图像识别和记录。相机和视频预览不发送控制消息。
+
+- app 和仿真帧日志增加 proposal_view（raw、gain、denoise）、sector_candidates（新增候选）、vetoed_pairs（否决两灯次数）。候选数在最终去重前计算。
+- 采用依据和原文链接见 REFERENCES.md。旧版回退可用 Git 标签 v0.5.0。构造 HybridDetector 时 sector_check=False 可重现上一版检测路径。--classic-roi 关闭两层退化补查，供更早的基线对照。
+- 评估只读取合成图像。状态正确且中心偏差不超过参考半径的 40% 才算一一匹配。三灯不算完整命中。固定模型和置信度，前后版本输入相同的图像，若预处理有变化，分别运行同一模型。
 
 ## 阅读与复查
 
@@ -13,10 +21,12 @@ python -m pip install -r requirements.lock.txt
 python -m unittest discover -s tests -v
 python tools/verify_delivery.py ../evidence
 python tools/replay_samples.py --headless
-python tools/compare_lights.py --output runs/comparison
+python tools/check_benchmark.py ../checks
+python tools/benchmark_perception.py runs/regression
+python tools/benchmark_perception.py runs/holdout --seed 871293
 ```
 
-单独克隆算法仓库时，日志和视频在提交包 evidence 目录中，复查时按实际位置传入。replay_samples.py 按两场各四张无标注图生成低帧率样片，重新执行检测，保存 preview.mp4 和 observations.csv。重新运行时请用 --out 指定新的空目录。去掉 --headless 可打开显示窗口。compare_lights.py 用独立生成的对照图测试两种 ROI 处理，默认复现 releases/comparison.json。额外训练依赖见 requirements-yolo.txt，推理不需要 PyTorch。
+单独克隆算法仓库时，日志和视频在提交包 evidence 目录中，复查时按实际位置传入。replay_samples.py 按两场各四张无标注图生成低帧率样片，重新执行检测，保存 preview.mp4 和 observations.csv。重新运行时请用 --out 指定新的空目录。去掉 --headless 可打开显示窗口。benchmark_perception.py 输出每帧计数和前后对照图，输出目录须不存在。文件名中 0 为上一版，1 为新版。两批各 300 张，后一批更换种子并沿用同一生成器，不能代表实景准确率。compare_lights.py 保留更早的对照，可复现 releases/comparison.json。额外训练依赖见 requirements-yolo.txt，推理不需要 PyTorch。
 
 ## DCXW100 无畸变模组
 
@@ -25,7 +35,7 @@ python -m energy_aim.app --source 0 --color blue
 python -m energy_aim.app --source 0 --output runs/camera.mp4 --log runs/camera.csv
 ```
 
-项目为 Windows 准备了便携入口，也可在安装上述依赖后直接运行下列命令。
+提交包提供 Python 入口。Windows 使用 Python 3.12，执行 py -3.12 -m venv .venv，在命令提示符执行 .venv\Scripts\activate.bat，再运行上方 pip 安装命令。双击 start.cmd 可使用本目录的虚拟环境启动预览菜单。也可直接运行下列命令。
 
 ```bash
 python preview.py
@@ -41,7 +51,7 @@ config/dcxw100.json 已导入 20261216_214833_055640 批次的复算结果。原
 
 标配保留原画面。仅对相同模组、焦距与采集模式的未校正画面选用 --undistort，文件须另带 --camera-video。切勿把标定套在混合样片、已校正流或其他设备上。RAW K 表示分辨率与配置相符，不核验设备身份。仿真始终从 CameraInfo 读取 K 和 D。实物预览不接入仿真控制。
 
-本包 evidence 为 2026 年 12 月 13 日 v0.4.1 归档的双场景会话及 12 月 16 日实拍样本。v0.5.0 对原仿真录像与事件逐帧复核，没有重新运行 Gazebo。checks/v0.4.1 为原环境日志，checks/camera 为新增实拍与回放核查。若需重建样片，使用 python tools/make_preview.py ../evidence new_sample.mp4。
+本包 evidence 为 2026 年 12 月 13 日 v0.4.1 归档的双场景会话及 12 月 16 日实拍样本。v0.6.0 对原仿真录像与事件逐帧复核，没有重新运行 Gazebo。checks/v0.4.1 为原环境日志，checks/camera 为新增实拍与回放核查。若需重建样片，使用 python tools/make_preview.py ../evidence new_sample.mp4。
 
 ## 仿真复现
 
