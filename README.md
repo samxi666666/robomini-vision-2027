@@ -51,7 +51,7 @@ config/dcxw100.json 已导入 20261216_214833_055640 批次的复算结果。原
 
 标配保留原画面。仅对相同模组、焦距与采集模式的未校正画面选用 --undistort，文件须另带 --camera-video。切勿把标定套在混合样片、已校正流或其他设备上。RAW K 表示分辨率与配置相符，不核验设备身份。仿真始终从 CameraInfo 读取 K 和 D。实物预览不接入仿真控制。
 
-本包 evidence 为 2026 年 12 月 13 日 v0.4.1 归档的双场景会话及 12 月 16 日实拍样本。v0.6.0 对原仿真录像与事件逐帧复核，没有重新运行 Gazebo。checks/v0.4.1 为原环境日志，checks/camera 为新增实拍与回放核查。若需重建样片，使用 python tools/make_preview.py ../evidence new_sample.mp4。
+本次复测包的 evidence 包括 2026 年 12 月 17 日 v0.6.0 两场独立 Gazebo 会话及 12 月 16 日实拍样本。复测使用 v0.6.0 标签下的原始算法。release/vision-0.6.0-retest 在该标签上仅更新本说明。两场的完整计分、模式确认和录像核验见 checks/verification.json，运行环境见 checks/复测说明.txt。参数筛选见 checks/tuning，额外随机布局和独立复查入口见 checks/extra。自建 Nightmare 81 是已知布局的视觉压力测试。相机样图为棋盘照片。若需重建样片，使用 python tools/make_preview.py ../evidence new_sample.mp4。
 
 ## 仿真复现
 
