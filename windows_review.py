@@ -1,9 +1,5 @@
 """Windows offline preview, recording, audit and hand-off. No ROS or network I/O."""
 
-from pathlib import Path, PurePosixPath
-from datetime import datetime
-from urllib.parse import urlsplit
-from types import SimpleNamespace
 import csv
 import hashlib
 import json
@@ -11,6 +7,10 @@ import os
 import sys
 import time
 import zipfile
+from datetime import datetime
+from pathlib import Path, PurePosixPath
+from types import SimpleNamespace
+from urllib.parse import urlsplit
 
 SRC = Path(__file__).resolve().parent
 sys.path.insert(0, str(SRC))
@@ -118,15 +118,15 @@ class Recording:
             raise RuntimeError(
                 "不能创建 MP4。请检查剩余空间或将解压目录移到本地可写文件夹。"
             )
-        self.meta = dict(
-            source="live_camera",
-            camera_index=index,
-            backend=backend,
-            color=color,
-            width=1280,
-            height=720,
-            start_local=datetime.now().astimezone().isoformat(),
-        )
+        self.meta = {
+            "source": "live_camera",
+            "camera_index": index,
+            "backend": backend,
+            "color": color,
+            "width": 1280,
+            "height": 720,
+            "start_local": datetime.now().astimezone().isoformat(),
+        }
         self.last = None
         self.slot = -1
         self.observed = 0
@@ -290,7 +290,7 @@ def audit():
     files = entries()
     print(f"{len(files)} 个材料文件通过 SHA-256 校验。")
     sys.path.insert(0, str(SRC / "tools"))
-    from verify_delivery import verify, check_scene
+    from verify_delivery import check_scene, verify
 
     result = verify(Path(os.path.relpath(ROOT / "evidence")))
     spec = json.loads((SRC / "config/simulator_files.json").read_text(encoding="utf-8"))
