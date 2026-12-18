@@ -2,6 +2,12 @@
 
 本目录为算法工程根目录。默认路径为 YOLO11n ONNX → 原图 ROI → 传统 CV。相机入口显示灯态，相机和视频入口均不发送控制消息。比赛四阶段验证只在 robomini_sim 中运行。
 
+## Windows 便携版补充（2026 年 12 月 18 日）
+
+release/windows-review 增加 windows_review.py 及本节，保留 v0.6.0 算法和模型。使用完整便携工具时双击最外层 START.cmd，菜单 2 回放 16 帧，1 选择相机（R 开始、Q 保存、Esc 放弃），3 对照已有三场证据，4 回看指定录像并在本地构建 ZIP。打包前需由操作者确认机位和本队仓库地址。只录画面，无声音。相机状态识别用 OpenCV DNN CPU，直接处理原始 720p 帧。
+
+对提交材料进行独立复查时，在 algorithm 目录使用 Python 3.12 和 requirements.lock.txt 指定的 NumPy、OpenCV，执行 `python -B -X utf8 windows_review.py --self-test`。需要保留同级 evidence、checks 和上层校验清单。单独克隆仓库时不带录像，仍可从本目录运行 `python -m energy_aim.app --source 0 --engine opencv`。下文的 preview.py 和目录内 start.cmd 是原开发环境的预览入口，操作键与便携版有区别。
+
 ## 本版变更
 
 已装入 720P 标定配置和冻结 ONNX。默认每帧只运行一次 YOLO，先判断是否需要对候选检测图进行降噪或曝光补偿。灯效分组始终在输入图像的原始分辨率进行。退化图增加四方向色差复核，三灯观测保留部分状态，不用合成的灯点补齐。新功能仅用于图像识别和记录。相机和视频预览不发送控制消息。
