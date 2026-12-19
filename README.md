@@ -1,8 +1,40 @@
-# ROBOMINI 2027 机甲杯 · 视觉算法 0.6.0
+# ROBOMINI 2027 · 能量机关视觉算法
 
-本目录为算法工程根目录。识别路径为 YOLO11n ONNX → 原图 ROI → 传统 CV。识别入口显示灯态，实拍采集入口只记录画面。两者均不发送控制消息。比赛四阶段验证只在 robomini_sim 中运行。
+YOLO11n 提取候选区域，传统视觉在原始分辨率上识别灯态。提供 720P 相机预览、录像与 Gazebo 仿真复现代码。
 
-## 评审入口（2026 年 12 月 18 日）
+## 评审快速入口
+
+| 内容 | 位置 |
+| --- | --- |
+| 灯效识别 | [候选框推理](energy_aim/onnx_detector.py) · [ROI 检测](energy_aim/hybrid_detector.py) |
+| 相机 | [标定参数](config/dcxw100.json) · [实拍采集](record_20s.py) |
+| 仿真 | [位姿解算](energy_aim/simulation_geometry.py) · [测试入口](tools/assess.sh) |
+| 版本 | [参考项目](REFERENCES.md) · [模型说明](models/说明.txt) |
+
+在仓库根目录使用 Python 3.12 运行自检。实际相机预览可选，设备编号按本机调整。
+
+```bash
+python -m pip install -r requirements.lock.txt
+python -m unittest discover -s tests -v
+python -m energy_aim.app --source 0 --engine opencv
+```
+
+## 公开版和提交包
+
+公开分支为 `main`。公开历史保留 12 条开发提交的先后关系，模型元数据和训练日志中的个人目录已匿名化，相关提交编号和文件摘要随之变化。公开标签带有 `-public` 后缀。原始离线分支为 `release/offline-camera`，提交号为 `2afb16e`。实拍录像和评审材料仅随参赛包提供。
+
+ONNX 文件只在描述字段中的训练目录处变化，模型结构和数值参数保持一致。对 16 帧混合样片与 23 帧仿真录像抽样进行 CPU 对照，两版 ONNX Runtime 输出逐元素一致。此对照只验证导出模型的一致性。
+
+持有提交包时，可在公开仓库运行以下命令，将参数改为解压后的材料目录。建议以 LF 换行符克隆，方便逐字节核对。
+
+```bash
+python tools/compare_delivery.py ../ROBOMINI_2027
+python tools/verify_live.py ../ROBOMINI_2027
+```
+
+历史仿真日志记录的是当时的模型文件摘要。复核原始计分证据和回归测试时，请在提交包的 `algorithm` 目录执行下文命令，保留该目录中的原始模型与校验配置。
+
+## 提交包复查（2026 年 12 月 18 日）
 
 本次交付分支为 `release/offline-camera`。算法沿用 `v0.6.0`。提交包根目录含技术报告、02 视觉与仿真展示、03 连续相机录像。单独克隆仓库只得到代码、模型、配置与测试数据。原始实拍、仿真证据与统计表保留在提交包内。
 
@@ -30,7 +62,7 @@ release/windows-review 增加 windows_review.py 及本节，保留 v0.6.0 算法
 已装入 720P 标定配置和冻结 ONNX。默认每帧只运行一次 YOLO，先判断是否需要对候选检测图进行降噪或曝光补偿。灯效分组始终在输入图像的原始分辨率进行。退化图增加四方向色差复核，三灯观测保留部分状态，不用合成的灯点补齐。新功能仅用于图像识别和记录。相机和视频预览不发送控制消息。
 
 - app 和仿真帧日志增加 proposal_view（raw、gain、denoise）、sector_candidates（新增候选）、vetoed_pairs（否决两灯次数）。候选数在最终去重前计算。
-- 采用依据和原文链接见 REFERENCES.md。旧版回退可用 Git 标签 v0.5.0。构造 HybridDetector 时 sector_check=False 可重现上一版检测路径。--classic-roi 关闭两层退化补查，供更早的基线对照。
+- 采用依据和原文链接见 REFERENCES.md。公开版旧标签为 v0.5.0-public。构造 HybridDetector 时 sector_check=False 可重现上一版检测路径。--classic-roi 关闭两层退化补查，供更早的基线对照。
 - 评估只读取合成图像。状态正确且中心偏差不超过参考半径的 40% 才算一一匹配。三灯不算完整命中。固定模型和置信度，前后版本输入相同的图像，若预处理有变化，分别运行同一模型。
 
 ## 阅读与复查
